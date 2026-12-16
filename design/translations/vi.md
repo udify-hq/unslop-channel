@@ -226,7 +226,7 @@ Flags, config names and file names (`--transcripts`, `maxDistance`, `pitch.yaml`
 | `html.card.ofRules` | of {n} measured rules flagged | trong {n} quy tắc đã đo báo lỗi |
 | `html.card.footer` | Checked with Unslop, open source · {date} · v{version} | Kiểm tra bằng Unslop, mã nguồn mở · {date} · v{version} |
 | `html.card.notYouTube` | Not YouTube data. Not affiliated with YouTube. | Không phải dữ liệu của YouTube. Không liên kết với YouTube. |
-| `html.post.footer` | Checked with Unslop, open source, run on my own computer. Not YouTube data, not affiliated with YouTube. github.com/udify-hq/unslop-channel | Kiểm tra bằng Unslop, mã nguồn mở, chạy trên máy của tôi. Không phải dữ liệu của YouTube, không liên kết với YouTube. github.com/udify-hq/unslop-channel |
+| `html.post.footer` | Checked with Unslop, open source, run on my own computer. Not YouTube data, not affiliated with YouTube. | Kiểm tra bằng Unslop, mã nguồn mở, chạy trên máy của tôi. Không phải dữ liệu của YouTube, không liên kết với YouTube. |
 | `html.read.listed` | videos listed | video được liệt kê |
 | `html.read.checked` | checked closely | kiểm tra kỹ |
 | `html.read.scripts` | scripts compared | kịch bản đã so |
@@ -254,8 +254,8 @@ Flags, config names and file names (`--transcripts`, `maxDistance`, `pitch.yaml`
 | `html.share.read` | What was checked | Đã kiểm tra những gì |
 | `html.share.rules` | Each rule's result | Kết quả từng quy tắc |
 | `html.share.fix` | What I'm fixing | Những gì tôi đang sửa |
-| `html.share.save` | Save image | Lưu ảnh |
-| `html.share.copy` | Copy post text | Sao chép nội dung bài đăng |
+| `html.share.postTo` | Post to | Đăng lên |
+| `html.share.postHint` | Copies the card as one image, then opens a new post where you paste it. | Chép thẻ thành một ảnh, rồi mở bài đăng mới để bạn dán ảnh vào. |
 | `html.share.note` | The card always says it is not YouTube data and that Unslop is not affiliated with YouTube. | Thẻ luôn ghi rằng đây không phải dữ liệu của YouTube và Unslop không liên kết với YouTube. |
 | `html.everyLead` | Measured by code. The same channel data always gives the same result. | Đo bằng code. Cùng một dữ liệu kênh thì luôn ra cùng một kết quả. |
 | `html.limitsSummary` | How this was checked, and its limits | Cách kiểm tra và các giới hạn |
@@ -265,6 +265,16 @@ Flags, config names and file names (`--transcripts`, `maxDistance`, `pitch.yaml`
 | `html.js.copyUnavailable` | Copy is not available here. | Không sao chép được ở đây. |
 | `html.js.saved` | Saved to your downloads. | Đã lưu vào thư mục Tải xuống. |
 | `html.js.saveBlocked` | Saving was blocked here. Right-click the card to save it. | Ở đây bị chặn lưu. Bấm chuột phải vào thẻ để lưu. |
+| `html.js.posted` | The card image is copied. {net} opens in a moment. | Đã chép ảnh thẻ. {net} sẽ mở ngay sau đây. |
+| `html.js.savedOpened` | Copying the image was blocked, so it was saved to your downloads. {net} is open: attach the saved image there. | Không chép được ảnh nên đã lưu vào thư mục Tải xuống. {net} đã mở: bạn đính kèm ảnh vừa lưu. |
+| `html.js.openedOnly` | {net} is open, but the image could not be copied or saved here. Right-click the card to save it. | {net} đã mở, nhưng ở đây không chép hay lưu được ảnh. Bấm chuột phải vào thẻ để lưu. |
+| `html.js.popupBlocked` | {net} did not open on its own. The card is copied: press Open {net}. | {net} không tự mở được. Ảnh thẻ đã chép sẵn: bấm Mở {net}. |
+| `html.js.popupStillBlocked` | The browser blocked the new tab for {net}. Allow pop-ups for this page, then press again. | Trình duyệt chặn mở tab {net}. Hãy cho phép cửa sổ bật lên cho trang này rồi bấm lại. |
+| `html.guide.title` | Then, in the {net} tab: | Sau đó, ở tab {net}: |
+| `html.guide.fb` | Click “What's on your mind?” to open a new post. | Bấm vào ô “Bạn đang nghĩ gì?” để mở khung tạo bài viết. |
+| `html.guide.box` | Click in the new post box. | Bấm vào ô viết bài. |
+| `html.guide.paste` | Press {key} to paste the card, then post. | Nhấn {key} để dán ảnh thẻ, rồi bấm Đăng. |
+| `html.guide.open` | Open {net} | Mở {net} |
 | `html.notGuarantee` | That is not a guarantee of monetization. | Đó không phải là lời hứa về kiếm tiền. |
 | `html.openFull` | Open full report | Mở báo cáo đầy đủ |
 | `html.saveCard` | Save share card | Lưu thẻ chia sẻ |
