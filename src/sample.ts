@@ -13,9 +13,14 @@ export interface ShortsConfig {
   recentVideos: number;
   /** Per part: how many of the most viewed older videos of that format are added. */
   mostViewedVideos: number;
+  /**
+   * Shorts are checked at all. Off by default since 2026-12-16 (maintainer's call): a check is about long videos only,
+   * and Shorts are left out of every sample and rule. Their pages, frames, transcripts and comments are not read.
+   */
+  checked: boolean;
 }
 
-export const DEFAULT_SHORTS: ShortsConfig = { maxSeconds: 180, minPerFormat: 5, recentVideos: 15, mostViewedVideos: 5 };
+export const DEFAULT_SHORTS: ShortsConfig = { maxSeconds: 180, minPerFormat: 5, recentVideos: 15, mostViewedVideos: 5, checked: false };
 
 export interface Sample {
   newest: Video[];
@@ -43,8 +48,14 @@ export function formatOf(v: Video, shorts: ShortsConfig = DEFAULT_SHORTS): Video
   return typeof v.durationSeconds === "number" && v.durationSeconds <= shorts.maxSeconds ? "shorts" : "long";
 }
 
-/** The uploads of each format, or null when one format has too few uploads to be checked on its own. */
+/** The videos a check looks at: every upload, or only the long ones when Shorts are not checked. */
+export function checkedVideos(videos: Video[], shorts: ShortsConfig = DEFAULT_SHORTS): Video[] {
+  return shorts.checked ? videos : videos.filter((v) => formatOf(v, shorts) === "long");
+}
+
+/** The uploads of each format, or null when Shorts are not checked or one format has too few uploads to be checked on its own. */
 export function splitFormats(videos: Video[], shorts: ShortsConfig = DEFAULT_SHORTS): Record<VideoFormat, Video[]> | null {
+  if (!shorts.checked) return null;
   const parts: Record<VideoFormat, Video[]> = { shorts: [], long: [] };
   for (const v of videos) parts[formatOf(v, shorts)].push(v);
   return parts.shorts.length >= shorts.minPerFormat && parts.long.length >= shorts.minPerFormat ? parts : null;
@@ -56,6 +67,7 @@ export function splitFormats(videos: Video[], shorts: ShortsConfig = DEFAULT_SHO
  */
 export function samplePlan(videos: Video[], config: SampleConfig, margin = 0): { whole: Sample; parts?: Record<VideoFormat, Sample> } {
   const shorts = config.shorts ?? DEFAULT_SHORTS;
+  videos = checkedVideos(videos, shorts);
   const whole = sampleVideos(videos, { recentVideos: config.recentVideos + margin, mostViewedVideos: config.mostViewedVideos + margin });
   const split = splitFormats(videos, shorts);
   if (!split) return { whole };

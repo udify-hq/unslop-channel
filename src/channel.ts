@@ -10,7 +10,7 @@ import { checkStills } from "./checks/stills.ts";
 import { checkScripts, MIN_SCRIPT_WORDS } from "./checks/scripts.ts";
 import { checkThumbnails } from "./checks/thumbnails.ts";
 import { checkTitles } from "./checks/titles.ts";
-import { formatOf, samplePlan, splitFormats, type Sample, type VideoFormat } from "./sample.ts";
+import { checkedVideos, formatOf, samplePlan, splitFormats, type Sample, type VideoFormat } from "./sample.ts";
 import { countSeverity, resultOf, severityOf, verdictOf } from "./types.ts";
 import type { CalibrationLabel, ChannelReport, ChannelSnapshot, ChannelSummary, CheckResult, Fix, Level, SignalResult, Video } from "./types.ts";
 import { VERSION } from "./version.ts";
@@ -159,7 +159,11 @@ function checkPart(snapshot: ChannelSnapshot, videos: Video[], sample: Sample, c
   return { ...(format ? { format } : {}), newest, mostViewed, recent, docs, fetched, scripts, ...(notMeasured ? { notMeasured } : {}), thumbnails, genre, signals, asNote };
 }
 
-export function auditChannelInternal(snapshot: ChannelSnapshot, config: Config = DEFAULT_CONFIG): InternalChannelResult {
+export function auditChannelInternal(input: ChannelSnapshot, config: Config = DEFAULT_CONFIG): InternalChannelResult {
+  // Shorts are left out of every rule unless config.shorts.checked is on (maintainer, 2026-12-16).
+  const kept = checkedVideos(input.videos, config.shorts);
+  const shortsLeftOut = input.videos.length - kept.length;
+  const snapshot: ChannelSnapshot = shortsLeftOut ? { ...input, videos: kept } : input;
   // YouTube says its reviewers may focus on a channel's newest and most viewed videos, so sample both.
   // When the channel has enough Shorts and long videos, each format is also sampled and checked on its own (#46).
   const plan = samplePlan(snapshot.videos, config);
@@ -194,6 +198,7 @@ export function auditChannelInternal(snapshot: ChannelSnapshot, config: Config =
   const limits = [t("channel.limit.alignment"), t("channel.limit.mostSerious"), t("channel.limit.calibration")];
   if (partialReasons) limits.unshift(t(partialClean ? "channel.limit.partialClean" : "channel.limit.partial", { reasons: partialReasons.join(" ") }));
   if (!enough) limits.unshift(t("channel.limit.notEnough", { n: snapshot.videos.length, min: config.minVideos }));
+  if (shortsLeftOut) limits.push(t("channel.limit.shortsLeftOut", { n: shortsLeftOut, max: config.shorts.maxSeconds }));
   if (split) limits.push(t("channel.limit.split", { shorts: split.shorts.length, long: split.long.length, max: config.shorts.maxSeconds, newest: config.shorts.recentVideos, viewed: config.shorts.mostViewedVideos }));
   else if (mostViewed.length) limits.push(t("channel.limit.sample", { newest: newest.length, viewed: mostViewed.length }));
   const shortsCount = snapshot.videos.filter((v) => formatOf(v, config.shorts) === "shorts").length;

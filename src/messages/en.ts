@@ -165,6 +165,7 @@ export const en = {
   "format.shorts": "Shorts",
   "format.long": "Long videos",
   "channel.limit.split": "Shorts ({shorts} uploads of {max} seconds or less) and long videos ({long} uploads) were checked apart, each on its {newest} newest plus {viewed} most viewed older videos, because YouTube says its reviewers may focus on those. Upload timing and sources were checked across the whole channel.",
+  "channel.limit.shortsLeftOut": "Shorts are not checked: {n} Shorts ({max} seconds or less) were left out, and every rule looked at long videos only.",
   "channel.limit.mostlyShorts": "Most uploads are Shorts ({max} seconds or less), and there were too few of the other format to check it apart, so the channel was checked as one.",
   "channel.limit.sample": "The sample is the {newest} newest videos plus the {viewed} most viewed older ones, because those are what YouTube says its reviewers may focus on.",
   "channel.limit.thresholds": "YouTube publishes no numeric thresholds for any of this. Every threshold here is Unslop's own and can be changed in the config.",
