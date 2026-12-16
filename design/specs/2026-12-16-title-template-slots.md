@@ -2,7 +2,7 @@
 
 Issue: #170.
 
-Status: approved by the maintainer on 2026-12-16 in the project chat (the wording-only guard, no new flags).
+Status: approved by the maintainer on 2026-12-16 in the project chat (wording only, no new flags). Amended the same day after the re-measure gate, on the maintainer's choice: the series sentence is neutral and the fix line stays (see "Re-measure gate").
 
 PRD: the "Title templating" row (Generic or Repetitive Content; measured; a note by itself, Low risk at most; basis Weak). Goal G3 (no false alarms on allowed content).
 
@@ -37,8 +37,8 @@ Three conclusions:
 Only the wording of the title-templating finding changes. The level, the strength and the evidence count stay as they are.
 
 1. **Distinct-subject series.** Inside the largest template, take each title's slot: the words it does not share with the template (LCS against the other titles in the group, numbers masked).
-   - If at least 80% of the titles in the group have a slot that has a content word found in no other title of the group, the finding adds one sentence: the titles share a format but each names a different subject, which policy allows for a series.
-   - The `fix` line is left out in that case.
+   - If at least 80% of the titles in the group have a slot that has a content word found in no other title of the group, the finding adds one neutral sentence: the titles share a format and each names a different subject. It does not say the format is allowed, because YouTube judges what the videos say, not the titles.
+   - The `fix` line stays.
    - `metrics.distinctSlotShare` is added.
 2. **Number-only slots.** If the slot is only numbers in at least half the titles, the finding adds one sentence naming the pattern ("the titles differ only by a number").
    - The level does not change.
@@ -49,13 +49,25 @@ The highest severity stays Low risk, and only as today (when titles and scripts 
 
 ## Effect (calibration gate)
 
-Flag counts do not change: demonetized 1, reinstated 0, monetized 0. The plan re-measures `distinctSlotShare` and `numberOnlySlotShare` on this sample with the case-free definition before the wording ships, and reports how many channels would get each sentence.
+Flag counts do not change: demonetized 1, reinstated 0, monetized 0.
+
+## Re-measure gate (2026-12-16)
+
+The slot is the title's words outside the group's frame, which is the words found in at least half of the group's titles. Numbers are masked and letter case is ignored. Results on the same sample, for channels whose largest template has 3 or more titles:
+
+| | Demonetized | Reinstated | Monetized |
+|---|---|---|---|
+| Channels with a template of 3+ titles | 53 | 7 | 179 |
+| `distinctSlotShare` >= 0.8 | 37 (70%) | 4 | 111 (62%) |
+| `numberOnlySlotShare` >= 0.5 | 0 | 0 | 0 |
+
+The distinct-subject sentence does not tell the groups apart. Saying the format is allowed would reassure 37 channels YouTube had just demonetized for repetitive content. So the maintainer chose the neutral sentence and kept the fix line. The number-only sentence fired nowhere in this sample. It is kept, because it describes the pattern creators report, and it never changes the level.
 
 ## False positives it must not produce
 
-- A history channel whose titles are "The Fall of X", each naming a different empire: no fix line, and the series sentence. Golden case.
+- A history channel whose titles are "The Fall of X", each naming a different empire: the neutral series sentence, and the level is unchanged. Unit test.
 - A multi-part video ("Part 1", "Part 2"): still not a template. This is a regression test of `smallTemplates`.
-- A countdown or list format with changing numbers and changing subjects ("Top 10 Castles in Spain", "Top 7 Castles in Japan"): the slot holds a new subject, so no number-only sentence. Golden case.
+- A countdown or list format with changing numbers and changing subjects ("Top 10 Castles in Spain", "Top 7 Castles in Japan"): the slot holds a new subject, so no number-only sentence. Unit test.
 
 ## Not in this spec
 
