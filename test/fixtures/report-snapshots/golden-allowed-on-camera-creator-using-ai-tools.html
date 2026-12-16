@@ -59,6 +59,7 @@ canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;margin-bottom:6px}
 .opt{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.opt input{width:20px;height:20px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.posts{margin-top:12px;gap:8px}.posts .btn{min-height:38px;padding:0 12px;font-size:14px}.postto{flex-basis:100%;font-size:14px;font-weight:600}
 .note{font-size:14px;color:var(--mut)}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -105,6 +106,8 @@ footer{font-size:14px;color:var(--mut);padding-block:20px;border-top:1px solid v
 <label class="opt"><input type="checkbox" id="o-rules" checked> Each rule's result</label>
 <label class="opt"><input type="checkbox" id="o-fix" checked> What I'm fixing</label></fieldset>
 <div class="acts"><button class="btn" id="share" type="button">Share</button></div>
+<div class="acts posts" role="group" aria-label="Post to"><span class="postto">Post to</span><button class="btn ghost" id="post-facebook" data-net="facebook" type="button">Facebook</button><button class="btn ghost" id="post-x" data-net="x" type="button">X</button><button class="btn ghost" id="post-threads" data-net="threads" type="button">Threads</button><button class="btn ghost" id="post-linkedin" data-net="linkedin" type="button">LinkedIn</button></div>
+<p class="note">Copies the card as one image and opens a new post. Paste it with ⌘V (Ctrl+V on Windows).</p>
 <p class="toast" id="sharetoast" role="status"></p>
 <p class="note">The card always says it is not YouTube data and that Unslop is not affiliated with YouTube.</p></div></div></div></section>
 </main>
@@ -123,6 +126,11 @@ const copy=(t,el)=>viaParent({copy:t}).then(r=>r===null?copyLocal(t):r==="copied
 // One press: the system share sheet with the card and the post text; where there is none, save the card and copy the text.
 const shareLocal=async(b,txt,name)=>{const f=new File([b],name,{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return"shared"}catch(e){if(e&&e.name==="AbortError")return"cancelled"}}let saved=false;try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}const copied=await copyLocal(txt);return saved?(copied?"saved-copied":"saved"):(copied?"copied":"failed")};
 const SAID={shared:"Shared.",cancelled:"","saved-copied":"Image saved to your downloads and post text copied. Attach the image where you post, then paste the text.",saved:"Saved to your downloads.",copied:"Post text copied. Saving the image was blocked here: right-click the card to save it.",failed:"Saving was blocked here. Right-click the card to save it."};
+// "Post to": copy the card as one image (a paste then adds one picture), then open that network's new post.
+const COMPOSE={"facebook":"https://www.facebook.com/","x":"https://x.com/intent/tweet?text=","threads":"https://www.threads.com/intent/post?text=","linkedin":"https://www.linkedin.com/feed/?shareActive=true&text="},NETNAME={"facebook":"Facebook","x":"X","threads":"Threads","linkedin":"LinkedIn"};
+const composeUrl=(n,t)=>COMPOSE[n].endsWith("=")?COMPOSE[n]+encodeURIComponent(t):COMPOSE[n];
+const postLocal=async(n,b,txt,name)=>{let copied=false;try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);copied=true}catch(e){}let saved=false;if(!copied){try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}}const w=window.open(composeUrl(n,txt),"_blank");if(!w)return"blocked";w.opener=null;return copied?"posted":saved?"saved-opened":"opened"};
+const POSTED=(r,n)=>{const net=NETNAME[n];return r==="posted"?"Image copied and "+net+" opened. Click in the new post box and press ⌘V (Ctrl+V on Windows) to paste it."+(n==="facebook"?" "+"Facebook does not take text from a link, so write a line or two yourself.":""):r==="saved-opened"?"Copying the image was blocked, so it was saved to your downloads. "+net+" is open: attach the saved image there.":r==="opened"?net+" is open, but the image could not be copied or saved here. Right-click the card to save it.":r==="blocked"?"The browser blocked the new tab for "+net+". Allow pop-ups for this page, then press again.":""};
 document.querySelectorAll(".lang-en [data-fix]").forEach(b=>{const k=D.key+":fix"+b.dataset.fix;b.checked=store.get(k)==="1";b.closest(".fix").classList.toggle("done",b.checked);b.addEventListener("change",()=>{store.set(k,b.checked?"1":"");b.closest(".fix").classList.toggle("done",b.checked)})});
 if($("copyfix"))$("copyfix").addEventListener("click",()=>copy(D.fixes.join("\n"),$("fixtoast")));
 const FIELD={pass:["#b8f5d0","#0a2a18"],review:["#ffd27a","#3a2600"],fail:["#ff9a8a","#3a0a04"],skipped:["#d9d9d9","#1a1a1a"]};
@@ -146,6 +154,7 @@ const draw=()=>drawCard($("card"),D,opt);
 ["name","read","rules","fix"].forEach(k=>$("o-"+k).addEventListener("change",draw));
 const postText=()=>{const l=[(opt("name")?D.name:"My channel")+": "+D.verdict+"."];if(opt("read"))l.push("Checked "+D.read.videos+" videos"+(D.read.scripts?", "+D.read.scripts+" scripts":"")+(D.read.comments?", "+D.read.comments+" viewer comments":"")+".");if(opt("fix")&&D.fixing.length)l.push("Fixing next: "+D.fixing.join(", ")+".");l.push("Checked with Unslop, open source, run on my own computer. Not YouTube data, not affiliated with YouTube. github.com/udify-hq/unslop-channel");return l.join("\n")};
 $("share").addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=SAID.failed;return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({share:{png:b,text:txt,filename:name}}).then(r=>r===null?shareLocal(b,txt,name):r).then(r=>{el.textContent=SAID[r]||""})},"image/png")});
+for(const n of Object.keys(COMPOSE)){const btn=$("post-"+n);if(btn)btn.addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=SAID.failed;return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({post:{net:n,png:b,text:txt,filename:name}}).then(r=>r===null?postLocal(n,b,txt,name):r).then(r=>{el.textContent=POSTED(r,n)})},"image/png")})}
 draw();
 }
 </script>
@@ -171,6 +180,8 @@ draw();
 <label class="opt"><input type="checkbox" id="vi-o-rules" checked> Kết quả từng quy tắc</label>
 <label class="opt"><input type="checkbox" id="vi-o-fix" checked> Những gì tôi đang sửa</label></fieldset>
 <div class="acts"><button class="btn" id="vi-share" type="button">Chia sẻ</button></div>
+<div class="acts posts" role="group" aria-label="Đăng lên"><span class="postto">Đăng lên</span><button class="btn ghost" id="vi-post-facebook" data-net="facebook" type="button">Facebook</button><button class="btn ghost" id="vi-post-x" data-net="x" type="button">X</button><button class="btn ghost" id="vi-post-threads" data-net="threads" type="button">Threads</button><button class="btn ghost" id="vi-post-linkedin" data-net="linkedin" type="button">LinkedIn</button></div>
+<p class="note">Chép thẻ thành một ảnh rồi mở bài đăng mới. Dán ảnh bằng ⌘V (Windows: Ctrl+V).</p>
 <p class="toast" id="vi-sharetoast" role="status"></p>
 <p class="note">Thẻ luôn ghi rằng đây không phải dữ liệu của YouTube và Unslop không liên kết với YouTube.</p></div></div></div></section>
 </main>
@@ -189,6 +200,11 @@ const copy=(t,el)=>viaParent({copy:t}).then(r=>r===null?copyLocal(t):r==="copied
 // One press: the system share sheet with the card and the post text; where there is none, save the card and copy the text.
 const shareLocal=async(b,txt,name)=>{const f=new File([b],name,{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return"shared"}catch(e){if(e&&e.name==="AbortError")return"cancelled"}}let saved=false;try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}const copied=await copyLocal(txt);return saved?(copied?"saved-copied":"saved"):(copied?"copied":"failed")};
 const SAID={shared:"Đã chia sẻ.",cancelled:"","saved-copied":"Đã lưu ảnh vào thư mục Tải xuống và chép sẵn nội dung bài đăng. Đính kèm ảnh ở nơi bạn đăng rồi dán chữ vào.",saved:"Đã lưu vào thư mục Tải xuống.",copied:"Đã chép nội dung bài đăng. Ở đây bị chặn lưu ảnh: bấm chuột phải vào thẻ để lưu.",failed:"Ở đây bị chặn lưu. Bấm chuột phải vào thẻ để lưu."};
+// "Post to": copy the card as one image (a paste then adds one picture), then open that network's new post.
+const COMPOSE={"facebook":"https://www.facebook.com/","x":"https://x.com/intent/tweet?text=","threads":"https://www.threads.com/intent/post?text=","linkedin":"https://www.linkedin.com/feed/?shareActive=true&text="},NETNAME={"facebook":"Facebook","x":"X","threads":"Threads","linkedin":"LinkedIn"};
+const composeUrl=(n,t)=>COMPOSE[n].endsWith("=")?COMPOSE[n]+encodeURIComponent(t):COMPOSE[n];
+const postLocal=async(n,b,txt,name)=>{let copied=false;try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);copied=true}catch(e){}let saved=false;if(!copied){try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}}const w=window.open(composeUrl(n,txt),"_blank");if(!w)return"blocked";w.opener=null;return copied?"posted":saved?"saved-opened":"opened"};
+const POSTED=(r,n)=>{const net=NETNAME[n];return r==="posted"?"Đã chép ảnh và mở "+net+". Bấm vào ô tạo bài viết rồi nhấn ⌘V (Windows: Ctrl+V) để dán ảnh."+(n==="facebook"?" "+"Facebook không nhận chữ điền sẵn, bạn tự viết vài dòng nhé.":""):r==="saved-opened"?"Không chép được ảnh nên đã lưu vào thư mục Tải xuống. "+net+" đã mở: bạn đính kèm ảnh vừa lưu.":r==="opened"?net+" đã mở, nhưng ở đây không chép hay lưu được ảnh. Bấm chuột phải vào thẻ để lưu.":r==="blocked"?"Trình duyệt chặn mở tab "+net+". Hãy cho phép cửa sổ bật lên cho trang này rồi bấm lại.":""};
 document.querySelectorAll(".lang-vi [data-fix]").forEach(b=>{const k=D.key+":fix"+b.dataset.fix;b.checked=store.get(k)==="1";b.closest(".fix").classList.toggle("done",b.checked);b.addEventListener("change",()=>{store.set(k,b.checked?"1":"");b.closest(".fix").classList.toggle("done",b.checked)})});
 if($("copyfix"))$("copyfix").addEventListener("click",()=>copy(D.fixes.join("\n"),$("fixtoast")));
 const FIELD={pass:["#b8f5d0","#0a2a18"],review:["#ffd27a","#3a2600"],fail:["#ff9a8a","#3a0a04"],skipped:["#d9d9d9","#1a1a1a"]};
@@ -212,6 +228,7 @@ const draw=()=>drawCard($("card"),D,opt);
 ["name","read","rules","fix"].forEach(k=>$("o-"+k).addEventListener("change",draw));
 const postText=()=>{const l=[(opt("name")?D.name:"Kênh của tôi")+": "+D.verdict+"."];if(opt("read"))l.push("Đã kiểm tra "+D.read.videos+" video"+(D.read.scripts?", "+D.read.scripts+" kịch bản":"")+(D.read.comments?", "+D.read.comments+" bình luận của người xem":"")+".");if(opt("fix")&&D.fixing.length)l.push("Sẽ sửa tiếp: "+D.fixing.join(", ")+".");l.push("Kiểm tra bằng Unslop, mã nguồn mở, chạy trên máy của tôi. Không phải dữ liệu của YouTube, không liên kết với YouTube. github.com/udify-hq/unslop-channel");return l.join("\n")};
 $("share").addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=SAID.failed;return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({share:{png:b,text:txt,filename:name}}).then(r=>r===null?shareLocal(b,txt,name):r).then(r=>{el.textContent=SAID[r]||""})},"image/png")});
+for(const n of Object.keys(COMPOSE)){const btn=$("post-"+n);if(btn)btn.addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=SAID.failed;return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({post:{net:n,png:b,text:txt,filename:name}}).then(r=>r===null?postLocal(n,b,txt,name):r).then(r=>{el.textContent=POSTED(r,n)})},"image/png")})}
 draw();
 }
 </script>

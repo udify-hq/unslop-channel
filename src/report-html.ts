@@ -3,6 +3,7 @@ import { bilingualFragment, bilingualPage } from "./bilingual.ts";
 import { inLang, reportLang, translator, type Lang, type MsgKey, type Translator } from "./i18n.ts";
 import { checkedCount, chipText, creatorOrder, trustNote, whatWeSaw } from "./creator-view.ts";
 import { fixFirstLine, resultHeadline } from "./verdict-text.ts";
+import { COMPOSE, NETWORKS, NETWORK_NAME } from "./share-targets.ts";
 
 /**
  * The channel report as one self-contained HTML file: system fonts, inline CSS and script,
@@ -162,6 +163,7 @@ canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;margin-bottom:6px}
 .opt{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.opt input{width:20px;height:20px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.posts{margin-top:12px;gap:8px}.posts .btn{min-height:38px;padding:0 12px;font-size:14px}.postto{flex-basis:100%;font-size:14px;font-weight:600}
 .note{font-size:14px;color:var(--mut)}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -289,6 +291,8 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 <label class="opt"><input type="checkbox" id="o-rules" checked> ${t("html.share.rules")}</label>
 <label class="opt"><input type="checkbox" id="o-fix" checked> ${t("html.share.fix")}</label></fieldset>
 <div class="acts"><button class="btn" id="share" type="button">${t("html.share.button")}</button></div>
+<div class="acts posts" role="group" aria-label="${t("html.share.postTo")}"><span class="postto">${t("html.share.postTo")}</span>${NETWORKS.map((n) => `<button class="btn ghost" id="post-${n}" data-net="${n}" type="button">${NETWORK_NAME[n]}</button>`).join("")}</div>
+<p class="note">${t("html.share.postHint")}</p>
 <p class="toast" id="sharetoast" role="status"></p>
 <p class="note">${t("html.share.note")}</p></div></div></div></section>
 </main>
@@ -307,6 +311,11 @@ const copy=(t,el)=>viaParent({copy:t}).then(r=>r===null?copyLocal(t):r==="copied
 // One press: the system share sheet with the card and the post text; where there is none, save the card and copy the text.
 const shareLocal=async(b,txt,name)=>{const f=new File([b],name,{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return"shared"}catch(e){if(e&&e.name==="AbortError")return"cancelled"}}let saved=false;try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}const copied=await copyLocal(txt);return saved?(copied?"saved-copied":"saved"):(copied?"copied":"failed")};
 const SAID={shared:${q(t("html.js.shared"))},cancelled:"","saved-copied":${q(t("html.js.savedCopied"))},saved:${q(t("html.js.saved"))},copied:${q(t("html.js.copiedNoSave"))},failed:${q(t("html.js.saveBlocked"))}};
+// "Post to": copy the card as one image (a paste then adds one picture), then open that network's new post.
+const COMPOSE=${JSON.stringify(COMPOSE)},NETNAME=${JSON.stringify(NETWORK_NAME)};
+const composeUrl=(n,t)=>COMPOSE[n].endsWith("=")?COMPOSE[n]+encodeURIComponent(t):COMPOSE[n];
+const postLocal=async(n,b,txt,name)=>{let copied=false;try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);copied=true}catch(e){}let saved=false;if(!copied){try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}}const w=window.open(composeUrl(n,txt),"_blank");if(!w)return"blocked";w.opener=null;return copied?"posted":saved?"saved-opened":"opened"};
+const POSTED=(r,n)=>{const net=NETNAME[n];return r==="posted"?${jsText(t, "html.js.posted", { net: "net" })}+(n==="facebook"?" "+${q(t("html.js.postedNoText"))}:""):r==="saved-opened"?${jsText(t, "html.js.savedOpened", { net: "net" })}:r==="opened"?${jsText(t, "html.js.openedOnly", { net: "net" })}:r==="blocked"?${jsText(t, "html.js.popupBlocked", { net: "net" })}:""};
 document.querySelectorAll("[data-fix]").forEach(b=>{const k=D.key+":fix"+b.dataset.fix;b.checked=store.get(k)==="1";b.closest(".fix").classList.toggle("done",b.checked);b.addEventListener("change",()=>{store.set(k,b.checked?"1":"");b.closest(".fix").classList.toggle("done",b.checked)})});
 if($("copyfix"))$("copyfix").addEventListener("click",()=>copy(D.fixes.join("\\n"),$("fixtoast")));
 ${cardJs(t)}
@@ -315,6 +324,7 @@ const draw=()=>drawCard($("card"),D,opt);
 ["name","read","rules","fix"].forEach(k=>$("o-"+k).addEventListener("change",draw));
 const postText=()=>{const l=[(opt("name")?D.name:${q(t("html.myChannel"))})+": "+D.verdict+"."];if(opt("read"))l.push(${jsText(t, "html.card.checked", { n: "D.read.videos" })}+(D.read.scripts?${jsText(t, "html.card.scripts", { n: "D.read.scripts" })}:"")+(D.read.comments?${jsText(t, "html.post.comments", { n: "D.read.comments" })}:"")+".");if(opt("fix")&&D.fixing.length)l.push(${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })}+".");l.push(${q(t("html.post.footer"))});return l.join("\\n")};
 $("share").addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=SAID.failed;return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({share:{png:b,text:txt,filename:name}}).then(r=>r===null?shareLocal(b,txt,name):r).then(r=>{el.textContent=SAID[r]||""})},"image/png")});
+for(const n of Object.keys(COMPOSE)){const btn=$("post-"+n);if(btn)btn.addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=SAID.failed;return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({post:{net:n,png:b,text:txt,filename:name}}).then(r=>r===null?postLocal(n,b,txt,name):r).then(r=>{el.textContent=POSTED(r,n)})},"image/png")})}
 draw();
 }
 </script>

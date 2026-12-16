@@ -5,12 +5,15 @@
  * one for files, otherwise save the card to downloads and copy the post text, all from one press.
  */
 
+import { composeUrl, isNetwork, type Network } from "../src/share-targets.ts";
+
 export type ShareOutcome = "shared" | "cancelled" | "saved-copied" | "saved" | "copied" | "failed";
 
 /** What a frame may ask for. Anything else in a message is ignored. */
 export type FrameAsk =
   | { id: string; share: { png: Blob; text: string; filename: string } }
-  | { id: string; copy: string };
+  | { id: string; copy: string }
+  | { id: string; post: { net: Network; png: Blob; text: string; filename: string } };
 
 const FILENAME = /^unslop-\d{4}-\d{2}-\d{2}\.png$/;
 
@@ -21,13 +24,16 @@ export function frameAsk(data: unknown): FrameAsk | undefined {
   const id = d.unslopAsk;
   if (typeof id !== "string" || !id) return undefined;
   if (typeof d.copy === "string") return { id, copy: d.copy };
+  const p = d.post as Record<string, unknown> | undefined;
+  if (p && isNetwork(p.net) && isPng(p.png) && typeof p.text === "string")
+    return { id, post: { net: p.net, png: p.png, text: p.text, filename: safeName(p.filename) } };
   const s = d.share as Record<string, unknown> | undefined;
-  if (s && typeof Blob !== "undefined" && s.png instanceof Blob && s.png.type === "image/png" && typeof s.text === "string") {
-    const filename = typeof s.filename === "string" && FILENAME.test(s.filename) ? s.filename : "unslop.png";
-    return { id, share: { png: s.png, text: s.text, filename } };
-  }
+  if (s && isPng(s.png) && typeof s.text === "string") return { id, share: { png: s.png, text: s.text, filename: safeName(s.filename) } };
   return undefined;
 }
+
+const isPng = (v: unknown): v is Blob => typeof Blob !== "undefined" && v instanceof Blob && v.type === "image/png";
+const safeName = (v: unknown) => (typeof v === "string" && FILENAME.test(v) ? v : "unslop.png");
 
 export interface ShareEnv {
   navigator: Pick<Navigator, "clipboard"> & Partial<Pick<Navigator, "share" | "canShare">>;
@@ -106,5 +112,67 @@ export function anchorSave(doc: Document): (blob: Blob, filename: string) => voi
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  };
+}
+
+export type PostOutcome = "posted" | "saved-opened" | "opened" | "blocked";
+
+export interface PostEnv extends Pick<ShareEnv, "save"> {
+  /** Puts the card on the clipboard as one image, and nothing else, so a paste adds one picture. */
+  copyImage: (png: Blob) => Promise<void>;
+  /** Opens the URL in a new tab. False when the browser blocked it. */
+  open: (url: string) => boolean;
+}
+
+/**
+ * One press of a network's button: copy the card as one image, then open that network's new post. The copy
+ * comes first, because the new tab takes focus and a page without focus may not write to the clipboard.
+ * When the copy is refused, the card is saved to downloads so it can still be attached.
+ */
+export async function postTo(net: Network, png: Blob, text: string, filename: string, env: PostEnv): Promise<PostOutcome> {
+  let copied = false;
+  try {
+    await env.copyImage(png);
+    copied = true;
+  } catch {
+    copied = false;
+  }
+  let saved = false;
+  if (!copied) {
+    try {
+      env.save(png, filename);
+      saved = true;
+    } catch {
+      saved = false;
+    }
+  }
+  if (!env.open(composeUrl(net, text))) return "blocked";
+  return copied ? "posted" : saved ? "saved-opened" : "opened";
+}
+
+/** Copies the card as one PNG. Focus moves to this page first: the press happened in the report frame. */
+export function clipboardImage(doc: Document, nav: Pick<Navigator, "clipboard">): (png: Blob) => Promise<void> {
+  return async (png) => {
+    const box = doc.createElement("textarea");
+    box.style.position = "fixed";
+    box.style.opacity = "0";
+    doc.body.appendChild(box);
+    box.focus();
+    try {
+      await nav.clipboard.write([new ClipboardItem({ "image/png": png })]);
+    } finally {
+      box.remove();
+    }
+  };
+}
+
+/** Opens a tab that cannot reach back to this page. */
+export function openTab(win: Pick<Window, "open">): (url: string) => boolean {
+  return (url) => {
+    // "noopener" would make open() return null even when the tab opened, so cut the link by hand.
+    const tab = win.open(url, "_blank");
+    if (!tab) return false;
+    tab.opener = null;
+    return true;
   };
 }
