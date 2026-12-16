@@ -170,6 +170,7 @@ export const vi: Catalog = {
   "format.shorts": "Shorts",
   "format.long": "Video dài",
   "channel.limit.split": "Shorts ({shorts} video dài tối đa {max} giây) và video dài ({long} video) được kiểm tra riêng, mỗi loại trên {newest} video mới nhất và {viewed} video cũ nhiều lượt xem nhất, vì YouTube nói người xét duyệt của họ có thể tập trung vào những video đó. Nhịp đăng video và nguồn được kiểm tra trên toàn kênh.",
+  "channel.limit.shortsLeftOut": "Không kiểm Shorts: đã bỏ qua {n} Shorts (tối đa {max} giây), mọi quy tắc chỉ xét video dài.",
   "channel.limit.mostlyShorts": "Phần lớn video là Shorts (tối đa {max} giây), và loại còn lại quá ít để kiểm tra riêng, nên kênh được kiểm tra chung một lần.",
   "channel.limit.sample": "Mẫu gồm {newest} video mới nhất và {viewed} video cũ nhiều lượt xem nhất, vì YouTube nói người xét duyệt của họ có thể tập trung vào những video đó.",
   "channel.limit.thresholds": "YouTube không công bố ngưỡng bằng con số cho bất kỳ điều nào ở đây. Mọi ngưỡng trong báo cáo là của riêng Unslop và có thể đổi trong file cấu hình.",

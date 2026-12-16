@@ -1,4 +1,4 @@
-import { splitFormats, type ShortsConfig } from "../sample.ts";
+import { checkedVideos, splitFormats, type ShortsConfig } from "../sample.ts";
 import type { ChannelSnapshot, Video } from "../types.ts";
 import { cacheGet, cachePut } from "../platform.ts";
 import type { Cue } from "./files.ts";
@@ -220,6 +220,8 @@ export function pickSpread<T>(items: T[], n: number): T[] {
  */
 export function pickTranscriptSample(videos: Video[], sample: number, shorts?: ShortsConfig): Video[] {
   const has = (v: Video) => !!v.transcript?.trim();
+  // Shorts left out of the check get no transcript read (config.shorts.checked).
+  if (shorts) videos = checkedVideos(videos, shorts);
   const spread = (pool: Video[], n: number) => pickSpread(pool.filter((v) => !has(v)), Math.max(0, n - pool.filter(has).length));
   const split = shorts ? splitFormats(videos, shorts) : null;
   if (!split) return spread(videos, sample);

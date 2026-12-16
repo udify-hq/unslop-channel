@@ -43,7 +43,9 @@ function mixedChannel(opts: { shortsFromLong?: boolean; templatedShorts?: boolea
   });
   return { channel: { id: "UCfictionalMarsh000000000", title: "Salt Marsh Notes" }, source: "file", videos: [...shorts, ...long] };
 }
-const noSplit = resolveConfig({ shorts: { minPerFormat: 10_000 } });
+// Shorts are left out by default since 2026-12-16; these tests turn them back on to cover the split (#46).
+const SPLIT = resolveConfig({ shorts: { checked: true } });
+const noSplit = resolveConfig({ shorts: { checked: true, minPerFormat: 10_000 } });
 
 test("a Short is at most 180 seconds; unknown length counts as long (#46)", () => {
   assert.equal(formatOf({ id: "a", title: "", durationSeconds: 180 }), "shorts");
@@ -53,7 +55,7 @@ test("a Short is at most 180 seconds; unknown length counts as long (#46)", () =
 
 test("a mixed channel is sampled per format, so its long videos are not crowded out by daily Shorts (#46 test 1)", () => {
   const snap = mixedChannel();
-  const plan = samplePlan(snap.videos, DEFAULT_CONFIG);
+  const plan = samplePlan(snap.videos, SPLIT);
   assert.ok(plan.parts);
   const longInWhole = [...plan.whole.newest, ...plan.whole.mostViewed].filter((v) => formatOf(v) === "long").length;
   assert.ok(longInWhole < 10, `today's sample holds only ${longInWhole} long videos`);
@@ -61,10 +63,10 @@ test("a mixed channel is sampled per format, so its long videos are not crowded 
   assert.equal(plan.parts.shorts.newest.length, 15);
   assert.equal(plan.parts.shorts.mostViewed.length, 5);
   // Ingestion reads every video some part looks at, once.
-  const ids = sampledVideos(snap.videos, DEFAULT_CONFIG).map((v) => v.id);
+  const ids = sampledVideos(snap.videos, SPLIT).map((v) => v.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const v of plan.parts.long.newest) assert.ok(ids.includes(v.id));
-  const r = auditChannel(snap);
+  const r = auditChannel(snap, SPLIT);
   assert.deepEqual(r.formats, { shorts: { uploads: 30, sampled: 20 }, long: { uploads: 10, sampled: 10 } });
   assert.ok(r.limits.some((l) => /checked apart/.test(l)));
 });
@@ -76,13 +78,13 @@ test("Shorts cut from the channel's own long videos are not reused footage (#46 
   assert.ok(Number(mixed.metrics.meanReusedShare) >= 0.3, `mixed: ${JSON.stringify(mixed.metrics)}`);
   assert.notEqual(mixed.level, "pass");
   // Checked apart, a Short is compared only with other Shorts and a long video only with other long videos.
-  const split = auditChannel(snap).signals.filter((s) => s.id === "visual-reuse");
+  const split = auditChannel(snap, SPLIT).signals.filter((s) => s.id === "visual-reuse");
   assert.deepEqual(split.map((s) => s.format).sort(), ["long", "shorts"]);
   for (const s of split) assert.equal(s.level, "pass", `${s.format}: ${JSON.stringify(s.metrics)}`);
 });
 
 test("templated Shorts flag on their own and set the channel result, while original long videos stay clean (#46 test 3)", () => {
-  const r = auditChannel(mixedChannel({ templatedShorts: true }));
+  const r = auditChannel(mixedChannel({ templatedShorts: true }), SPLIT);
   const shortsScripts = r.signals.find((s) => s.id === "script-repetition" && s.format === "shorts")!;
   const longScripts = r.signals.find((s) => s.id === "script-repetition" && s.format === "long")!;
   assert.equal(shortsScripts.level, "review");
@@ -95,7 +97,7 @@ test("templated Shorts flag on their own and set the channel result, while origi
   // Channel-wide rules appear once, without a format.
   for (const id of ["mass-production", "human-signals"]) assert.deepEqual(r.signals.filter((s) => s.id === id).map((s) => s.format), [undefined]);
   // Each part keeps its own internal strength for calibration.
-  const strengths = auditChannelInternal(mixedChannel({ templatedShorts: true })).strengths;
+  const strengths = auditChannelInternal(mixedChannel({ templatedShorts: true }), SPLIT).strengths;
   assert.ok("script-repetition:shorts" in strengths && "script-repetition" in strengths);
 });
 
@@ -103,33 +105,54 @@ test("a channel with a few Shorts is checked as one, with today's sample (#46 te
   const snap = mixedChannel();
   const fewShorts = { ...snap, videos: [...snap.videos.filter((v) => formatOf(v) === "long"), ...snap.videos.filter((v) => formatOf(v) === "shorts").slice(0, 3)] };
   assert.equal(splitFormats(fewShorts.videos), null);
-  const r = auditChannel(fewShorts);
+  const r = auditChannel(fewShorts, SPLIT);
   assert.equal(r.formats, undefined);
   assert.ok(r.signals.every((s) => s.format === undefined));
   assert.deepEqual(r, auditChannel(fewShorts, noSplit));
   const mostlyShorts = { ...snap, videos: [...snap.videos.filter((v) => formatOf(v) === "shorts"), ...snap.videos.filter((v) => formatOf(v) === "long").slice(0, 2)] };
-  assert.ok(auditChannel(mostlyShorts).limits.some((l) => /Most uploads are Shorts/.test(l)));
+  assert.ok(auditChannel(mostlyShorts, SPLIT).limits.some((l) => /Most uploads are Shorts/.test(l)));
 });
 
 test("Shorts without transcripts do not make a measured, clean channel 'not measured' (#46 test 5)", () => {
   const snap = mixedChannel();
   for (const v of snap.videos) if (formatOf(v) === "long") Object.assign(v, { transcript: words(200, v.id), transcriptSource: "captions" });
-  const r = auditChannel(snap);
+  const r = auditChannel(snap, SPLIT);
   assert.equal(r.overall.notEnough, undefined);
   assert.equal(r.overall.level, "pass");
   assert.ok(r.limits.some((l) => /^Shorts: /.test(l)), r.limits.join("\n"));
   // With no transcripts at all, the result is still "not measured", as before.
-  assert.equal(auditChannel(mixedChannel()).overall.notEnough, "no-scripts");
+  assert.equal(auditChannel(mixedChannel(), SPLIT).overall.notEnough, "no-scripts");
 });
 
 test("the transcript sample is split evenly between Shorts and long videos when both are checked (#46)", () => {
   const snap = mixedChannel();
-  const picked = pickTranscriptSample(snap.videos, 12, DEFAULT_CONFIG.shorts);
+  const picked = pickTranscriptSample(snap.videos, 12, SPLIT.shorts);
   assert.equal(picked.filter((v) => formatOf(v) === "long").length, 6);
   assert.equal(picked.filter((v) => formatOf(v) === "shorts").length, 6);
   // Without the split, the sample is spread over the whole history, as before.
   assert.equal(pickTranscriptSample(snap.videos, 12).length, 12);
   // Videos that already have a transcript count toward their format's half.
   snap.videos.filter((v) => formatOf(v) === "long").slice(0, 4).forEach((v) => (v.transcript = "x"));
-  assert.equal(pickTranscriptSample(snap.videos, 12, DEFAULT_CONFIG.shorts).filter((v) => formatOf(v) === "long").length, 2);
+  assert.equal(pickTranscriptSample(snap.videos, 12, SPLIT.shorts).filter((v) => formatOf(v) === "long").length, 2);
+});
+
+test("by default Shorts are left out: only long videos are sampled, checked and given transcripts, and the report says so", () => {
+  const snap = mixedChannel({ templatedShorts: true });
+  const sampled = sampledVideos(snap.videos, DEFAULT_CONFIG);
+  assert.ok(sampled.length > 0 && sampled.every((v) => formatOf(v) === "long"));
+  assert.equal(samplePlan(snap.videos, DEFAULT_CONFIG).parts, undefined);
+  assert.ok(pickTranscriptSample(snap.videos, 12, DEFAULT_CONFIG.shorts).every((v) => formatOf(v) === "long"));
+  const r = auditChannel(snap);
+  // Templated Shorts no longer flag anything, and no rule carries a format label.
+  assert.ok(r.signals.every((s) => s.format === undefined));
+  assert.equal(r.formats, undefined);
+  assert.equal(r.summary.read.videosListed, 10);
+  assert.ok(r.limits.some((l) => /Shorts are not checked: 30 Shorts/.test(l)));
+});
+
+test("a channel of only Shorts has nothing to check and says why", () => {
+  const snap = mixedChannel();
+  const r = auditChannel({ ...snap, videos: snap.videos.filter((v) => formatOf(v) === "shorts") });
+  assert.equal(r.overall.notEnough, "few-videos");
+  assert.ok(r.limits.some((l) => /Shorts are not checked: 30 Shorts/.test(l)));
 });
