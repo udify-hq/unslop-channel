@@ -34,20 +34,19 @@ Một báo cáo gói gọn trong một trang. Dưới đây là báo cáo của 
 ```text
 # Unslop channel check: Cosmic Countdown (fictional example)
 
-Needs fixing · 1 high risk, 3 low risk · 4 of 5 measured rules flagged · 12 videos, 12 transcripts
+Needs fixing · 4 low risk · 4 of 5 measured rules flagged · 12 videos, 12 transcripts
 
-Fix first: Mass-production patterns
+Fix first: Same script, new topic
 
 ## Fix these first
 
-1. Mass-production patterns (High risk, measured): Space uploads out ...
+1. Same script, new topic (Low risk, measured): Write each script from its own research
+   instead of filling a fixed outline. Start with the pairs listed as evidence.
+   - "Top 10 Facts About Mars ..." and "Top 7 Facts About Venus ..."
+     (100% of 5-word phrases shared, names and numbers hidden)
+2. Same title pattern (Low risk, measured): Give each video its own question or claim in the title ...
+3. Mass-produced uploads (Low risk, measured): Space uploads out ...
    - "Top 7 Facts About Venus ..." (published 4 min after "Top 10 Facts About Mars ...")
-2. Script repetition (Low risk, measured): 12 of 12 scripts read like another one with
-   the subject swapped. Write each script from its own research instead
-   of filling a fixed outline. Start with the pairs listed as evidence.
-   - "Top 7 Facts About Venus ..." and "Top 10 Facts About Mars ..."
-     (100% of masked 5-word sequences are shared)
-3. Title templating (Low risk, measured): 12 of 12 recent titles share one template. Give each video its own question or claim ...
 ```
 
 Bạn có thể tự thử, không cần mạng:

@@ -162,6 +162,15 @@ test("false positive guard: a creator who posts Shorts a minute apart every few 
   assert.ok(s.strength! > 40);
 });
 
+test("production: below failShare the burst share still shapes the strength inside Low risk (#172)", () => {
+  // One burst in every five gaps: burstShare 0.2, halfway between reviewShare 0.1 and failShare 0.3.
+  const vids = Array.from({ length: 11 }, (_, i) => ({ id: `m${i}`, title: `Video ${i}`, description: `Description for video ${i}.`, publishedAt: new Date(Date.UTC(2026, 8, 1 + i, 12, 0) - (i % 5 === 1 ? 86400000 - 300000 : 0)).toISOString() }));
+  const s = checkProduction(vids, DEFAULT_CONFIG);
+  assert.equal(s.metrics!.burstShare, 0.2);
+  assert.equal(s.level, "review");
+  assert.equal(s.strength, 55);
+});
+
 test("production: bursts on almost every upload stay flagged at Low risk, with the bursts in the evidence (#172)", () => {
   const vids = Array.from({ length: 12 }, (_, i) => ({ id: `f${i}`, title: `Video ${i}`, description: `Description for video ${i}.`, publishedAt: new Date(Date.UTC(2026, 8, 1, 12, i * 2)).toISOString() }));
   const s = checkProduction(vids, DEFAULT_CONFIG);
