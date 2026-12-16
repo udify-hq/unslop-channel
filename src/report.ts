@@ -2,7 +2,7 @@ import type { ChannelReport, DraftReport, Evidence, Fix, GateReport, JudgmentIte
 
 import { CALIBRATION_LABEL } from "./config.ts";
 import { bilingualPage } from "./bilingual.ts";
-import { renderChannelHtml } from "./report-html.ts";
+import { AFTER_DEMONETIZATION_KEYS, renderChannelHtml } from "./report-html.ts";
 import { adCategoryText, adLevelText, adWhereText, answeredBy, answerWord, changedMetrics, clock, draftHeadlineText, renderDraftHtml } from "./report-draft-html.ts";
 import { fixFirstLine, fixLabel, levelText, resultHeadline, verdictText } from "./verdict-text.ts";
 import { LANGS, inLang, reportLang, translator, type Lang, type MsgKey, type Translator } from "./i18n.ts";
@@ -26,11 +26,13 @@ function evidenceLine(e: Evidence): string {
   return `${link ? `[${e.label}](${link})` : e.label}${e.detail ? ` (${e.detail})` : ""}`;
 }
 
-function fixesMd(fixes: Fix[], t: Translator["t"] = translator().t): string[] {
+/** `areas` maps a rule to its policy area, so a channel report can say which policy each fix falls under. */
+function fixesMd(fixes: Fix[], t: Translator["t"] = translator().t, areas?: Map<string, string>): string[] {
   if (!fixes.length) return [t("report.nothingToFix")];
   const out: string[] = [];
   for (const f of fixes) {
-    out.push(`${f.rank}. **${f.title}** (${fixLabel(f, t)}, ${kindText(f.kind, t)}): ${f.fix}`);
+    const area = areas?.get(f.signalId);
+    out.push(`${f.rank}. **${f.title}** (${fixLabel(f, t)}, ${kindText(f.kind, t)}): ${f.fix}${area ? ` (${t("report.policyArea", { area })})` : ""}`);
     for (const e of f.evidence) out.push(`   - ${evidenceLine(e)}`);
   }
   return out;
@@ -41,6 +43,11 @@ function judgmentsMd(items: JudgmentItem[], t: Translator["t"] = translator().t)
   for (const j of items)
     out.push(`| ${j.title}${j.trigger ? ` ${t("gate.flaggedByEngine")}` : ""} | ${j.verdict ? t(j.verdict.verdict === "pass" ? "verdict.noFlags" : "verdict.needsFixing") : t("gate.notAnswered")} | ${j.verdict ? `${j.verdict.note}${j.verdict.assessor ? ` (${j.verdict.assessor})` : ""}` : j.question} |`);
   return out;
+}
+
+function afterDemonetizationMd(r: ChannelReport, t: Translator["t"]): string[] {
+  if (r.overall.level !== "review" && r.overall.level !== "fail") return [];
+  return [`## ${t("report.ifDemonetized")}`, "", ...AFTER_DEMONETIZATION_KEYS.map((k) => `- ${t(k)}`), ""];
 }
 
 /** The "Fix first: <finding>" line under a channel result that needs fixing. */
@@ -62,8 +69,9 @@ export function channelReportMarkdown(report: ChannelReport, lang: Lang = report
     "",
     `## ${t("report.fixFirst")}`,
     "",
-    ...fixesMd(r.topFixes, t),
+    ...fixesMd(r.topFixes, t, new Map(r.signals.map((s) => [s.id, s.policyArea]))),
     "",
+    ...afterDemonetizationMd(r, t),
     `## ${t("report.everyRule")}`,
     "",
     `| ${t("report.col.rule")} | ${t("report.col.result")} | ${t("report.col.calibration")} | ${t("report.col.found")} |`,

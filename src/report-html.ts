@@ -72,6 +72,9 @@ function headlineHtml(r: ChannelReport, t: T): string {
   return counts ? `${esc(result!)}<span class="cnt">${esc(counts)}</span>` : esc(result!);
 }
 
+/** What YouTube's published process says once a channel has lost monetization. Shown only when a channel needs fixing. */
+export const AFTER_DEMONETIZATION_KEYS = ["report.after.review", "report.after.appeal", "report.after.wait", "report.after.related"] as const;
+
 /** "Fix first: <finding>" under a result that needs fixing, naming the most serious finding. */
 export function fixFirstHtml(r: ChannelReport, t: T = en()): string {
   const line = r.overall.level === "review" || r.overall.level === "fail" ? fixFirstLine(r.topFixes, t) : undefined;
@@ -141,6 +144,7 @@ h1{font-size:clamp(32px,4.2vw,48px);margin:4px 0 0;text-wrap:balance}
 .fix h3{margin:0;font-size:19px;cursor:pointer}
 .fix h3 em{font-style:normal;font-size:13px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--field);color:var(--fieldink);vertical-align:2px;white-space:nowrap}
 .fix p,.fix .vids{grid-column:2}.fix p{margin:4px 0 8px}
+.fix .area{grid-column:2;margin:0 0 8px;font-size:13px;color:var(--mut)}.after{margin-top:18px}
 .fix.done{opacity:.55}.fix.done h3{text-decoration:line-through}
 .vids{display:flex;flex-wrap:wrap;gap:8px}
 .vid{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;flex:1 1 16em;color:inherit;text-decoration:none;border-radius:8px;padding:4px;font-size:14px;line-height:1.3}
@@ -249,7 +253,7 @@ function channelPage(r: ChannelReport, options: HtmlOptions = {}): string {
     ? `<h2>${r.topFixes.length === 1 ? t("html.fixOne") : t("html.fixN", { n: r.topFixes.length })}</h2><p class="lead">${t("html.fixLead")}</p><div class="fixes">${r.topFixes
         .map(
           (f, i) =>
-            `<div class="fix"><input type="checkbox" id="fix${i}" data-fix="${i}"><label for="fix${i}"><h3>${f.rank}. ${esc(f.title)} <em>${esc(chipText(f.level, t))}</em></h3></label><p>${esc(f.fix)}</p>${fixNote(f.signalId)}<div class="vids">${f.evidence.map((e) => evidenceHtml(e, thumbs)).join("")}</div></div>`,
+            `<div class="fix"><input type="checkbox" id="fix${i}" data-fix="${i}"><label for="fix${i}"><h3>${f.rank}. ${esc(f.title)} <em>${esc(chipText(f.level, t))}</em></h3></label><p>${esc(f.fix)}</p>${signal(f.signalId) ? `<p class="area">${esc(t("report.policyArea", { area: signal(f.signalId)!.policyArea }))}</p>` : ""}${fixNote(f.signalId)}<div class="vids">${f.evidence.map((e) => evidenceHtml(e, thumbs)).join("")}</div></div>`,
         )
         .join("")}</div><p><button class="btn ghost" id="copyfix" type="button">${t("html.copyChecklist")}</button> <span class="toast" id="fixtoast" role="status"></span></p>`
     : `<h2>${t("html.nothingFirst")}</h2><div class="calm"><b>${level === "skipped" ? t("html.tooLittle") : t("report.nothingToFix")}</b><span>${level === "skipped" ? esc(r.overall.summary) : t("html.runAgain")}</span></div>`;
@@ -273,7 +277,7 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 </header>
 <section class="read" aria-label="${t("html.whatRead")}">${read.map(([a, b]) => `<div><b>${esc(a!)}</b><span>${esc(b!)}</span></div>`).join("")}</section>
 <main>
-<section class="band"><div class="wrap">${fixes}</div></section>
+<section class="band"><div class="wrap">${fixes}${level === "review" || level === "fail" ? `<details class="after"><summary>${t("report.ifDemonetized")}</summary><ul>${AFTER_DEMONETIZATION_KEYS.map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul></details>` : ""}</div></section>
 <section class="band" id="every"><div class="wrap"><h2>${t("report.everyRule")}</h2><p class="lead">${t("html.everyLead")}</p>
 <div class="tbl"><table><thead><tr><th>${t("report.col.check")}</th><th>${t("report.col.status")}</th><th>${t("report.col.saw")}</th></tr></thead><tbody>${table}</tbody></table></div>
 <details><summary>${t("html.limitsSummary")}</summary><ul>${r.limits.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details></div></section>
