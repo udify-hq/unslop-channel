@@ -115,6 +115,7 @@ export async function enrichSample(snapshot: ChannelSnapshot, pages: PageFetcher
   let fromCache = 0;
   let commentsFromCache = 0;
   let unread = 0;
+  let botChecked = 0;
   const now = opts.now ?? Date.now();
   for (const picked of sample) {
     const v = byId.get(picked.id)!;
@@ -142,6 +143,7 @@ export async function enrichSample(snapshot: ChannelSnapshot, pages: PageFetcher
         done++;
         continue;
       }
+      if (page.botCheck) botChecked++;
       v.publishedAt ??= page.publishedAt;
       v.description ??= page.description;
       v.durationSeconds ??= page.durationSeconds;
@@ -188,6 +190,11 @@ export async function enrichSample(snapshot: ChannelSnapshot, pages: PageFetcher
     const what = `${unread} of ${sample.length} video pages could not be loaded (the request failed before YouTube answered).`;
     notes.push(`Sampled videos: ${what} Their dates, frames and comments were not read. Nothing was retried.`);
     incomplete.push(`sampled videos: ${what} Their dates, frames and comments were not read.`);
+  }
+  if (botChecked) {
+    const what = `${botChecked} of ${sample.length} video pages showed YouTube's "confirm you're not a bot" check, so their dates and preview frames were not read${opts.comments ? "; their comments were" : ""}.`;
+    notes.push(`Sampled videos: ${what} Run again later.`);
+    if (opts.frames) incomplete.push(`sampled videos: ${what}`);
   }
   if (fromCache) notes.push(`Preview frames of ${fromCache} ${fromCache === 1 ? "video" : "videos"} came from this machine's cache; run with --no-cache to read them again.`);
   if (commentsFromCache) notes.push(`Comments of ${commentsFromCache} ${commentsFromCache === 1 ? "video" : "videos"} came from this machine's cache (read within the last ${COMMENTS_CACHE_DAYS} days); run with --no-cache to read them again.`);
