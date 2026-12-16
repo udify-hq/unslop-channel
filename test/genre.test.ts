@@ -48,7 +48,7 @@ const human = (s: ChannelSnapshot, config = DEFAULT_CONFIG) => {
 test("a story channel without sources: not expected for this genre, no fix, no note", () => {
   const { r, h } = human(snap(mk(20, (i) => ({ category: "Film & Animation", title: `The fisherman's tale, part ${i}` }))));
   assert.equal(h.level, "info");
-  assert.equal(h.summary, "0 of 20 descriptions cite sources. A story channel doesn't need them (YouTube category Film & Animation on 20 of 20 videos).");
+  assert.equal(h.summary, "0 of 20 descriptions cite sources. A story channel doesn't need sources (YouTube category Film & Animation on 20 of 20 videos).");
   assert.equal(h.fix, undefined);
   assert.equal(r.genre?.genre, "story");
   assert.ok(!r.topFixes.some((f) => f.signalId === "human-signals"));

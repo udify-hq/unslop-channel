@@ -277,7 +277,7 @@
       "policyArea": "Bonus across all areas",
       "kind": "measured",
       "level": "info",
-      "summary": "0 of 8 descriptions cite sources; the About page is empty or very short. A story channel doesn't need them (words like \"story\" in 8 of 8 videos).",
+      "summary": "0 of 8 descriptions cite sources; the About page is empty or very short. A story channel doesn't need sources (words like \"story\" in 8 of 8 videos).",
       "evidence": [],
       "metrics": {
         "sourceCitingShare": 0,

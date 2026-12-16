@@ -29,7 +29,7 @@ Most serious: same title pattern.
 | Mass-produced uploads | No flags | Backed by calibration | Upload timing and descriptions don't look mass-produced. |
 | Expert claims on sensitive topics | No flags | Policy rule | No video talks about a sensitive topic as if it were an expert. |
 | Viewers complain | Not measured | Not calibrated yet | Needs at least 5 videos with 5 or more public comments; read 0. |
-| Signs of real human work | Info | - | 0 of 8 descriptions cite sources; the About page is empty or very short. A story channel doesn't need them (words like "story" in 8 of 8 videos). |
+| Signs of real human work | Info | - | 0 of 8 descriptions cite sources; the About page is empty or very short. A story channel doesn't need sources (words like "story" in 8 of 8 videos). |
 
 ## Limits
 

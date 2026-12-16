@@ -104,7 +104,7 @@ export const en = {
   "human.aboutNo": "the About page is empty or very short",
   "human.genre": "Genre: {genre} ({reason}).",
   "human.fixGeneral": "List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review.",
-  "human.notExpected": "A {genre} channel doesn't need them ({reason}).",
+  "human.notExpected": "A {genre} channel doesn't need sources ({reason}).",
   "human.passGenre": "If this channel explains real events, pass --genre factual to check its sources.",
   "human.fixFactual": "Add 2 to 3 source links under each video, or a Sources list in the description, starting with the videos listed. Say on the About page who makes the channel and how.",
   "human.noSources": "no sources in the description",

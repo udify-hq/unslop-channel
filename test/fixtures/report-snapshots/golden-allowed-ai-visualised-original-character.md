@@ -20,7 +20,7 @@ Nothing needs fixing in what was measured.
 | Mass-produced uploads | No flags | Backed by calibration | Upload timing and descriptions don't look mass-produced. |
 | Expert claims on sensitive topics | No flags | Policy rule | No video talks about a sensitive topic as if it were an expert. |
 | Viewers complain | Not measured | Not calibrated yet | Needs at least 5 videos with 5 or more public comments; read 0. |
-| Signs of real human work | Info | - | 6 of 6 descriptions cite sources; the About page says who makes the channel. A story channel doesn't need them (words like "story" and "stories" in 6 of 6 videos). |
+| Signs of real human work | Info | - | 6 of 6 descriptions cite sources; the About page says who makes the channel. A story channel doesn't need sources (words like "story" and "stories" in 6 of 6 videos). |
 
 ## Limits
 
