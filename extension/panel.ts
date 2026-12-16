@@ -126,16 +126,20 @@ function boot(): void {
 
   // The page the avatar belongs to; an answer for an earlier page is dropped.
   let avatarFor: string | undefined;
+  let avatarAsking: string | undefined; // A lookup for this page is still running.
   const setChannel = (ref: string, sub: string, ready: boolean, pageUrl?: string): void => {
     channelRefDiv.textContent = ref;
     channelSub.textContent = sub;
     channelCard.classList.toggle("off", !ready);
-    if (pageUrl !== undefined && pageUrl === avatarFor && !channelAvatar.hidden) return; // Same page: keep the picture shown.
+    // Same page: keep the picture shown, or let the lookup already running finish.
+    if (pageUrl !== undefined && pageUrl === avatarFor && (!channelAvatar.hidden || avatarAsking === pageUrl)) return;
     avatarFor = pageUrl;
     channelAvatar.hidden = true;
     channelAvatar.removeAttribute("src");
     if (!pageUrl) return;
+    avatarAsking = pageUrl;
     void activeTabAvatar(extensionApi(), pageUrl).then((avatar) => {
+      if (avatarAsking === pageUrl) avatarAsking = undefined;
       if (!avatar || avatarFor !== pageUrl) return;
       channelAvatar.src = avatar;
       channelAvatar.hidden = false;

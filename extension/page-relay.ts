@@ -42,6 +42,11 @@ const page: PageDeps = {
 const avatarPage: AvatarPageDeps = {
   href: () => location.href,
   avatarSrc: () => {
+    // After an in-app move to another video, the owner box can still show the previous owner for a moment:
+    // wait until the watch page says it holds the video in the address bar. Channel pages carry no such id.
+    const v = new URL(location.href).searchParams.get("v");
+    const watch = document.querySelector("ytd-watch-flexy:not([hidden])");
+    if (v && watch && watch.getAttribute("video-id") !== v) return undefined;
     for (const selector of AVATAR_SELECTORS) {
       const src = document.querySelector<HTMLImageElement>(selector)?.src;
       if (src) return src;
