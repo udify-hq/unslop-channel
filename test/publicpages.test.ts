@@ -401,3 +401,16 @@ test("comments cache: comments turned off since the last run are reported as off
     assert.equal(v1.comments, undefined);
   });
 });
+
+test("comments cache: an empty read is not kept, so the next run reads that video's comments again", async () => {
+  await inCache(async () => {
+    // YouTube sometimes answers the comments request with no comments at all (a limit, a page still loading).
+    const empty = stub({ "/youtubei/v1/next": () => ({ status: 200, body: JSON.stringify(comments([])) }) });
+    const a = await commentsRun(empty.fetcher);
+    assert.equal(a.videos.filter((v) => v.comments?.length === 0).length, 5);
+    const retry = stub();
+    const b = await commentsRun(retry.fetcher, { now: DEC7 + 3_600_000 });
+    assert.equal(commentCalls(retry.calls), 5);
+    assert.equal(b.videos.filter((v) => (v.comments?.length ?? 0) >= 5).length, 5);
+  });
+});
