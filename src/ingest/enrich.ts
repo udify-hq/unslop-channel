@@ -45,7 +45,8 @@ function cachedComments(id: string, publishedAt: string | undefined, now: number
     const c = JSON.parse(raw) as CachedComments;
     const age = now - Date.parse(c.readAt);
     if (c.version !== COMMENTS_CACHE_VERSION || !(age >= 0 && age < COMMENTS_CACHE_DAYS * DAY_MS)) return undefined;
-    if (!Array.isArray(c.comments) || !c.comments.every((t) => typeof t === "string")) return undefined;
+    // An empty entry kept by an older version is read again.
+    if (!Array.isArray(c.comments) || !c.comments.length || !c.comments.every((t) => typeof t === "string")) return undefined;
     return c.comments;
   } catch {
     return undefined;
@@ -170,7 +171,9 @@ export async function enrichSample(snapshot: ChannelSnapshot, pages: PageFetcher
           commentsFromCache++;
         } else {
           v.comments = await fetchComments(pages, page);
-          if (opts.cache && v.comments) cachePut("comments", v.id, JSON.stringify({ version: COMMENTS_CACHE_VERSION, readAt: new Date(now).toISOString(), comments: v.comments } satisfies CachedComments));
+          // An empty read is never kept: YouTube sometimes answers with no comments at all, and a kept empty
+          // entry would make every run for the next days say the comments could not be read.
+          if (opts.cache && v.comments?.length) cachePut("comments", v.id, JSON.stringify({ version: COMMENTS_CACHE_VERSION, readAt: new Date(now).toISOString(), comments: v.comments } satisfies CachedComments));
         }
       }
     } catch (err) {
