@@ -2,7 +2,7 @@
 
 Issue: #171.
 
-Status: proposed, waiting for the maintainer's approval. Recommendation: do not add a rule. Record the result and close the issue, or keep it open for a better measure (see the last section).
+Status: approved by the maintainer on 2026-12-16 in the project chat: option 1, no rule. The result goes in the PRD's known gaps and #171 is closed.
 
 PRD: none yet. This would be a new row under "Unsatisfying or Off-putting Content", which has no measured rule today. Principle 1 applies: only a calibrated code rule may be High risk.
 

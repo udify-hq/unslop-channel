@@ -2,7 +2,7 @@
 
 Issue: #170.
 
-Status: proposed, waiting for the maintainer's approval. Recommendation: approve the wording-only guard below, or shelve. No new flags in either case.
+Status: approved by the maintainer on 2026-12-16 in the project chat (the wording-only guard, no new flags).
 
 PRD: the "Title templating" row (Generic or Repetitive Content; measured; a note by itself, Low risk at most; basis Weak). Goal G3 (no false alarms on allowed content).
 
