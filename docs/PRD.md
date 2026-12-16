@@ -167,7 +167,8 @@ Stated plainly, because being clear about limits is part of the product.
 5. **Without a key, older videos have no exact date and rounded view counts** until they are sampled. The About text is read from the public channel page (one page; none extra when the channel is given by @handle or channel link). The sample itself now covers the whole history.
 6. **English first.** Narration labels are recognised in several languages, but stock-phrase lists, topic detection for sensitive personas and the rubrics are tuned for English.
 7. **Users without a terminal are not served.**
-8. **Out of scope for now:** Community Guidelines beyond spam, advertiser-friendly guidelines for single videos, external links and copyright.
+8. **Off-putting content has no measured rule.** YouTube cites "Unsatisfying or off-putting" content in about 4 of 10 public replies to demonetized creators. A fixed list of distress, shock and rescue words did not tell those channels from monetized ones (6% and 5% of channels, 2026-12-16), so no rule was added (#171).
+9. **Out of scope for now:** Community Guidelines beyond spam, advertiser-friendly guidelines for single videos, external links and copyright.
 
 ## 8. Requirements for upcoming work
 
