@@ -2,7 +2,7 @@
 
 Where Unslop is going, in order. The reasons and the requirements for each item are in [docs/PRD.md](docs/PRD.md).
 
-Last updated: 2026-12-09. There are no dates here on purpose: items ship when their tests pass, and the order is the commitment.
+Last updated: 2026-12-16. There are no dates here on purpose: items ship when their tests pass, and the order is the commitment.
 
 ## Shipped
 
@@ -21,6 +21,7 @@ Last updated: 2026-12-09. There are no dates here on purpose: items ship when th
 | 0.6.2 | The npm package installs `playwright-core`, so the CLI can read transcripts through the installed Chrome (0.6.1 could not). On Firefox the extension reads transcripts in a small popup window, and it reads thumbnails and preview frames |
 | 0.6.3 | Report for creators in the extension panel and the HTML report: the answer and what to do first, every check shown open with one status ("Low risk · Worth fixing"), rule names in creators' words in English and Vietnamese, a plain reason and a Check again button when a check could not run, and what changed since the last check. Calibration labels stay in Markdown and JSON; a flag from a rule calibration does not back yet says it may be wrong. Rule titles changed in every output, JSON included |
 | 0.6.4 | Fewer false alarms: on a video about AI tools, comments about AI are not counted as complaints; "as a doctor" counts as an expert claim only where it opens a sentence; boilerplate descriptions and daily batches are notes in mass production. Sources are counted only on descriptions that were read, and the About text is read without a key. A "too many requests" answer from YouTube is waited out (at most 3 more tries and 5 minutes a run), with `--pace` for batch runs, and only the sampled videos' thumbnails are read, so a check is faster |
+| 0.6.5 | Shorts and long videos are checked as two parts when a channel has at least 5 of each: each gets its own sample, rules compare a video only with videos of the same format, and findings say "Shorts" or "Long videos". Report rows say the finding first, short and plain, in English and Vietnamese; each fix names its policy area, and a channel that needs fixing gets the steps YouTube publishes for after demonetization. The extension panel shows the channel's profile picture, and an empty comments read is no longer cached, so "Couldn't read enough comments" clears on Check again |
 
 ## Now
 
@@ -42,7 +43,8 @@ Approved 2026-12-07 ([spec](design/specs/2026-12-07-report-redesign.md)). The 0.
 - [x] The report inline in Claude, ChatGPT and editors through MCP Apps; the channel-check skill presents it (#76)
 - [x] Draft report: the script with times and marks on the first run, a before and after on a rerun, the 10 reviewer questions answered by the agent and never changing the result (#92, [spec](design/specs/2026-12-07-draft-report.md))
 - [x] Report for creators: the panel and HTML report lead with the answer and what to do, show every check open with one status chip ("Low risk · Worth fixing"), name rules in creators' words, say plainly why a check could not run (Check again in the panel) and what changed since the last check; calibration labels stay in Markdown and JSON, and a flag from a rule calibration does not back yet says it may be wrong (#148, [spec](design/specs/2026-12-09-report-for-creators.md))
-- [x] Shorter, plainer explanations (not yet released): each row says what was found first and says it once, without repeating the calibration status; "below the threshold" reads "not enough to flag"; when nothing was found, the row says "None of the N videos…" (#164)
+- [x] Shorter, plainer explanations: each row says what was found first and says it once, without repeating the calibration status; "below the threshold" reads "not enough to flag"; when nothing was found, the row says "None of the N videos…" (#164)
+- [x] Policy area on each fix and what to do after demonetization: every fix in the Markdown and HTML report names its policy area (for example "Policy: Generic or Repetitive Content"), and a channel that needs fixing gets the steps YouTube publishes for a channel that has already lost monetization (#167)
 - [x] Result wording: No flags, Needs fixing or Not enough data, each finding High risk or Low risk, the headline counts them and a "Fix first:" line names the most serious (#107, [spec](design/specs/2026-12-08-verdict-levels.md))
 
 ### 3. Check a draft without a form
