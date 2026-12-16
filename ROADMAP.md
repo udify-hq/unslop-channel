@@ -22,6 +22,7 @@ Last updated: 2026-12-16. There are no dates here on purpose: items ship when th
 | 0.6.3 | Report for creators in the extension panel and the HTML report: the answer and what to do first, every check shown open with one status ("Low risk · Worth fixing"), rule names in creators' words in English and Vietnamese, a plain reason and a Check again button when a check could not run, and what changed since the last check. Calibration labels stay in Markdown and JSON; a flag from a rule calibration does not back yet says it may be wrong. Rule titles changed in every output, JSON included |
 | 0.6.4 | Fewer false alarms: on a video about AI tools, comments about AI are not counted as complaints; "as a doctor" counts as an expert claim only where it opens a sentence; boilerplate descriptions and daily batches are notes in mass production. Sources are counted only on descriptions that were read, and the About text is read without a key. A "too many requests" answer from YouTube is waited out (at most 3 more tries and 5 minutes a run), with `--pace` for batch runs, and only the sampled videos' thumbnails are read, so a check is faster |
 | 0.6.5 | Shorts and long videos are checked as two parts when a channel has at least 5 of each: each gets its own sample, rules compare a video only with videos of the same format, and findings say "Shorts" or "Long videos". Report rows say the finding first, short and plain, in English and Vietnamese; each fix names its policy area, and a channel that needs fixing gets the steps YouTube publishes for after demonetization. The extension panel shows the channel's profile picture, and an empty comments read is no longer cached, so "Couldn't read enough comments" clears on Check again |
+| 0.6.6 | Mass production (upload bursts) is Low risk at most: a channel YouTube reinstated was High risk on bursts alone, and no measure told batch uploaders apart from content farms (#172). A title-template finding says what changes inside the template: a different subject in each title, or only a number (#170) |
 
 ## Now
 
@@ -73,6 +74,7 @@ Built and waiting for a live run and calibration before release.
 - [x] Reused footage measured on YouTube's preview frames (no video download)
 - [x] Viewer complaints from the first page of public comments, lowest weight
 - [x] Live run on real channels, then thresholds from the calibration run: 60 matched pairs on 0.6.1 (2026-12-09) confirmed upload bursts (19 pairs to 4) and left every threshold as it was; still frames stay Info
+- [x] Upload bursts alone stop at Low risk (#172): ALS Cyborg, reinstated by YouTube with an apology, was High risk on bursts alone, and no measure told creators who post in bursts apart from mass production. Bursts are still measured and shown as evidence
 
 ## Next
 
