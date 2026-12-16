@@ -40,17 +40,17 @@
           {
             "ref": "gad0000004 + gad0000005",
             "label": "\"Anxiety Gone in Seven Days\" and \"The Weight Loss Trick Hospitals Hide\"",
-            "detail": "39% of masked 5-word sequences are shared"
+            "detail": "39% of 5-word phrases shared, names and numbers hidden"
           },
           {
             "ref": "gad0000002 + gad0000004",
             "label": "\"Stop Taking This Common Medication\" and \"Anxiety Gone in Seven Days\"",
-            "detail": "37% of masked 5-word sequences are shared"
+            "detail": "37% of 5-word phrases shared, names and numbers hidden"
           },
           {
             "ref": "gad0000003 + gad0000004",
             "label": "\"Three Signs of Diabetes You Are Ignoring\" and \"Anxiety Gone in Seven Days\"",
-            "detail": "37% of masked 5-word sequences are shared"
+            "detail": "37% of 5-word phrases shared, names and numbers hidden"
           }
         ]
       },
@@ -99,7 +99,7 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "pass",
-      "summary": "No title template is shared by three or more recent videos.",
+      "summary": "No title pattern repeats across 3 or more recent videos.",
       "evidence": [],
       "metrics": {
         "titles": 6,
@@ -163,33 +163,33 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "review",
-      "summary": "6 of 6 scripts read like another one with the subject swapped. On average a script shares 37% of its phrasing with its closest sibling once names and numbers are masked. Shown as Low risk, not High risk: this rule is not backed by calibration yet. It still needs fixing.",
+      "summary": "6 of 6 scripts read like another one with only the subject swapped (on average 37% of the wording is shared with the closest one). Capped at Low risk until calibration backs this rule. Still worth fixing.",
       "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.",
       "evidence": [
         {
           "ref": "gad0000004 + gad0000005",
           "label": "\"Anxiety Gone in Seven Days\" and \"The Weight Loss Trick Hospitals Hide\"",
-          "detail": "39% of masked 5-word sequences are shared"
+          "detail": "39% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gad0000002 + gad0000004",
           "label": "\"Stop Taking This Common Medication\" and \"Anxiety Gone in Seven Days\"",
-          "detail": "37% of masked 5-word sequences are shared"
+          "detail": "37% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gad0000003 + gad0000004",
           "label": "\"Three Signs of Diabetes You Are Ignoring\" and \"Anxiety Gone in Seven Days\"",
-          "detail": "37% of masked 5-word sequences are shared"
+          "detail": "37% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gad0000002 + gad0000005",
           "label": "\"Stop Taking This Common Medication\" and \"The Weight Loss Trick Hospitals Hide\"",
-          "detail": "36% of masked 5-word sequences are shared"
+          "detail": "36% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gad0000001 + gad0000004",
           "label": "\"The Real Cause of Morning Fatigue\" and \"Anxiety Gone in Seven Days\"",
-          "detail": "35% of masked 5-word sequences are shared"
+          "detail": "35% of 5-word phrases shared, names and numbers hidden"
         }
       ],
       "metrics": {
@@ -208,7 +208,7 @@
       "policyArea": "Generic or Repetitive Content; Spam policy (automated mass-production)",
       "kind": "measured",
       "level": "pass",
-      "summary": "Upload timing and descriptions do not look batch-produced.",
+      "summary": "Upload timing and descriptions don't look mass-produced.",
       "evidence": [],
       "metrics": {
         "videos": 6,
@@ -227,7 +227,7 @@
       "policyArea": "AI Personas Related to Sensitive Topics",
       "kind": "hard-rule",
       "level": "fail",
-      "summary": "6 video(s) pair a health, legal, financial or political topic with a claim of professional authority.",
+      "summary": "6 video(s) talk about health, law, money or politics as if they were an expert.",
       "fix": "Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.",
       "evidence": [
         {
@@ -286,7 +286,7 @@
       "policyArea": "Bonus across all areas",
       "kind": "measured",
       "level": "info",
-      "summary": "Genre: not clear (neither the YouTube categories nor the words in the videos point to one genre). 0 of 6 descriptions cite sources; the About page is empty or very short. Pass --genre factual if this channel explains real events, so that missing sources are pointed out.",
+      "summary": "Genre: not clear (the categories and words of the videos don't point to one genre). 0 of 6 descriptions cite sources; the About page is empty or very short. If this channel explains real events, pass --genre factual to check its sources.",
       "fix": "List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review.",
       "evidence": [],
       "metrics": {
@@ -338,17 +338,17 @@
         {
           "ref": "gad0000004 + gad0000005",
           "label": "\"Anxiety Gone in Seven Days\" and \"The Weight Loss Trick Hospitals Hide\"",
-          "detail": "39% of masked 5-word sequences are shared"
+          "detail": "39% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gad0000002 + gad0000004",
           "label": "\"Stop Taking This Common Medication\" and \"Anxiety Gone in Seven Days\"",
-          "detail": "37% of masked 5-word sequences are shared"
+          "detail": "37% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gad0000003 + gad0000004",
           "label": "\"Three Signs of Diabetes You Are Ignoring\" and \"Anxiety Gone in Seven Days\"",
-          "detail": "37% of masked 5-word sequences are shared"
+          "detail": "37% of 5-word phrases shared, names and numbers hidden"
         }
       ]
     },
@@ -365,7 +365,7 @@
   "genre": {
     "genre": "unknown",
     "by": "none",
-    "reason": "neither the YouTube categories nor the words in the videos point to one genre"
+    "reason": "the categories and words of the videos don't point to one genre"
   },
   "limits": [
     "This report shows how closely the channel lines up with YouTube's published monetization policies. It is not a prediction, and only YouTube decides monetization.",

@@ -53,7 +53,7 @@ test("false positive guard: three or four uploads a day, hours apart, is a note 
   assert.equal(s.metrics!.burstShare, 0);
   assert.equal(s.metrics!.dayBurstShare, 1);
   assert.equal(s.level, "pass");
-  assert.match(s.summary, /15 of 15 videos went up 3 or more within 24 hours/);
+  assert.match(s.summary, /15 of 15 videos went up in batches of 3 or more within 24 hours/);
   assert.match(s.summary, /notes only/);
 });
 
@@ -131,7 +131,7 @@ test("false positive guard: the same short description on every video, at a norm
   assert.equal(s.metrics!.boilerplateDescriptionShare, 1);
   assert.equal(s.level, "pass");
   assert.equal(s.strength, 100);
-  assert.match(s.summary, /100% of descriptions say nothing specific to their video/);
+  assert.match(s.summary, /100% of descriptions say nothing specific about their video/);
   assert.match(s.summary, /notes only/);
 });
 
@@ -140,7 +140,7 @@ test("false positive guard: boilerplate and daily batches together are still not
   const vids = Array.from({ length: 12 }, (_, i) => ({ id: `p${i}`, title: `Video ${i}`, description: boiler, publishedAt: new Date(Date.UTC(2026, 10, 1 + Math.floor(i / 3), 8 + (i % 3) * 5)).toISOString() }));
   const s = checkProduction(vids, DEFAULT_CONFIG);
   assert.equal(s.level, "pass");
-  assert.match(s.summary, /went up 3 or more within 24 hours/);
+  assert.match(s.summary, /went up in batches of 3 or more within 24 hours/);
   assert.match(s.summary, /say nothing specific/);
 });
 

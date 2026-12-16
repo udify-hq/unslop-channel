@@ -99,7 +99,8 @@ export function checkHumanSignals(snapshot: ChannelSnapshot, config: Config = DE
   let summary = `${intro}${parts.join("; ")}.`;
   let fix: string | undefined = share < 0.5 ? general : undefined;
   if (g === "story" || g === "music") {
-    summary += " " + t("human.notExpected");
+    // The finding first, then why it does not matter here, with the genre's reason in one place.
+    summary = `${parts.join("; ")}. ${t("human.notExpected", { genre: t(`genre.name.${g}` as MsgKey), reason: genre!.reason })}`;
     fix = undefined;
   } else if (g === "unknown" && share < 0.5) {
     summary += " " + t("human.passGenre");
