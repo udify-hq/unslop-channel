@@ -94,6 +94,29 @@ export function duplicateTitles(titles: string[]): number[] {
 }
 
 /**
+ * What changes from one title to the next inside a template (#170). The frame is the words found in at
+ * least half of the group's titles; a title's slot is its other words (numbers masked as "#", case
+ * ignored). distinctSlotShare: titles whose slot has a content word no other title of the group has,
+ * a different subject each time. numberOnlySlotShare: titles whose slot is only numbers. Neither
+ * changes the level: on the 2026-12-16 calibration the first fits demonetized and monetized channels
+ * alike (32 of 44 demonetized, 93 of 156 monetized with a template), and the second is rare in both
+ * (3 and 10).
+ */
+export function templateSlots(titles: string[], indices: number[]): { distinctSlotShare: number; numberOnlySlotShare: number } {
+  if (indices.length < 3) return { distinctSlotShare: 0, numberOnlySlotShare: 0 };
+  const toks = indices.map((i) => titleTokens(titles[i]!));
+  const df = new Map<string, number>();
+  for (const t of toks) for (const w of new Set(t)) df.set(w, (df.get(w) ?? 0) + 1);
+  // A number is always part of the slot: "#" in every title is the slot that changes, not the frame.
+  const frame = new Set([...df].filter(([w, c]) => w !== "#" && c >= toks.length / 2).map(([w]) => w));
+  const slots = toks.map((t) => t.filter((w) => !frame.has(w)));
+  const content = slots.map((sl) => new Set(sl.filter((w) => w !== "#" && !STOPWORDS.has(w))));
+  const distinct = content.filter((c, i) => [...c].some((w) => content.every((o, j) => j === i || !o.has(w)))).length;
+  const numberOnly = slots.filter((sl, i) => sl.includes("#") && content[i]!.size === 0).length;
+  return { distinctSlotShare: round(distinct / toks.length), numberOnlySlotShare: round(numberOnly / toks.length) };
+}
+
+/**
  * Title templating is a flag, not a verdict. On its own it can never go below
  * "review": repeated titles only count against a channel when the scripts
  * behind them repeat too (pass scriptRepetitionLevel to corroborate).
@@ -144,6 +167,9 @@ export function checkTitles(videos: Video[], config: Config, scriptRepetitionLev
   else if (scriptRepetitionLevel === "pass") summary = t("titles.scriptsDiffer", p);
   else summary = t("titles.flagOnly", p);
   if (share > 0 && dupes.length) summary += " " + t("titles.dupeNote", { k: dupes.length });
+  const slots = templateSlots(titles, share > 0 ? top : []);
+  if (slots.numberOnlySlotShare >= 0.5) summary += " " + t("titles.numberSlots");
+  else if (slots.distinctSlotShare >= 0.8) summary += " " + t("titles.distinctSlots");
   return {
     ...base,
     level: scriptRepetitionLevel === "pass" && level !== "pass" ? "info" : level,
@@ -154,6 +180,6 @@ export function checkTitles(videos: Video[], config: Config, scriptRepetitionLev
         ? undefined
         : t("titles.fix"),
     evidence,
-    metrics: { titles: titles.length, topClusterSize: top.length >= 3 ? top.length : 0, topClusterShare: round(share), smallTemplates: bySmall ? small.length : 0, duplicateTitles: dupes.length, corroboratedByScripts: corroborated },
+    metrics: { titles: titles.length, topClusterSize: top.length >= 3 ? top.length : 0, topClusterShare: round(share), smallTemplates: bySmall ? small.length : 0, duplicateTitles: dupes.length, corroboratedByScripts: corroborated, ...slots },
   };
 }

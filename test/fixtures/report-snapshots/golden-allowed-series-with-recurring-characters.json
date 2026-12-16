@@ -46,7 +46,7 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "info",
-      "summary": "6 of 6 recent titles fall into 2 small title templates, but the scripts differ. A consistent title style is fine.",
+      "summary": "6 of 6 recent titles fall into 2 small title templates, but the scripts differ. A consistent title style is fine. Each of these titles names a different subject; whether the videos themselves differ is what counts.",
       "evidence": [
         {
           "ref": "gsc00000050",
@@ -71,7 +71,9 @@
         "topClusterShare": 1,
         "smallTemplates": 2,
         "duplicateTitles": 0,
-        "corroboratedByScripts": false
+        "corroboratedByScripts": false,
+        "distinctSlotShare": 1,
+        "numberOnlySlotShare": 0
       },
       "verdict": "Info",
       "calibration": "not-yet"

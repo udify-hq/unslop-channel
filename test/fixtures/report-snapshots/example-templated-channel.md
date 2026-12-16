@@ -32,7 +32,7 @@ Most serious: mass-produced uploads.
 
 | Rule | Result | Calibration | What was found |
 |---|---|---|---|
-| Same title pattern | Low risk | Not calibrated yet | 12 of 12 recent titles share one template, and their scripts repeat too. Capped at Low risk until calibration backs this rule. Still worth fixing. |
+| Same title pattern | Low risk | Not calibrated yet | 12 of 12 recent titles share one template, and their scripts repeat too. Each of these titles names a different subject; whether the videos themselves differ is what counts. Capped at Low risk until calibration backs this rule. Still worth fixing. |
 | Look-alike thumbnails | Low risk | Early signal | 12 of 12 recent thumbnails share one layout, and their scripts repeat too. |
 | Same shots reused | Not measured | Not calibrated yet | Needs preview frames of at least 5 videos; read 0. |
 | Mostly still images | Not measured | Being calibrated | Needs preview frames of at least 5 videos longer than a minute; read 0. |
