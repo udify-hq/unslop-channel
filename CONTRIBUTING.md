@@ -37,7 +37,7 @@ npm run build:extension  # Chrome/Edge and Firefox builds, plus the two release 
 npx playwright-core install chromium firefox
 ```
 
-The extension folders are `dist-extension/chromium/` (Chrome and Edge) and `dist-extension/firefox/` (Firefox). The zips sit next to them: `dist-extension/unslop-channel-chromium.zip` and `dist-extension/unslop-channel-firefox.zip`. A release attaches those zips. There is no store listing.
+The extension folders are `dist-extension/chromium/` (Chrome and Edge) and `dist-extension/firefox/` (Firefox). The zips sit next to them: `dist-extension/unslop-channel-chromium.zip` and `dist-extension/unslop-channel-firefox.zip`. A release attaches those zips. Users install the Chrome and Edge build from the [Chrome Web Store](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj); the maintainer uploads the release's Chromium zip there, and Firefox stays a manual install from the zip.
 
 Load the Chromium folder unpacked in Chrome or Edge (`chrome://extensions/` or `edge://extensions/`, Developer mode, Load unpacked). Developer mode shows a warning; that is expected for a manual install. Load the Firefox folder as a temporary add-on (`about:debugging#/runtime/this-firefox`, Load Temporary Add-on, `manifest.json`). Firefox removes a temporary add-on when it restarts. Firefox does not grant site access at install: in the Add-ons Manager, under Permissions, allow `www.youtube.com`, `youtu.be`, `i.ytimg.com` and `www.googleapis.com` before the first check. The zip step of `npm run build:extension` needs `python3`.
 

@@ -2,9 +2,11 @@
 
 [Tiếng Việt](docs/readme/README.vi.md)
 
-[![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udify-hq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udify-hq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
+[![Available in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/eahlahhpecnhpkpndoepdiffhmiondaj?style=flat-square&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) [![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udify-hq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udify-hq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
 
 **Catch what would get a faceless or AI-assisted YouTube channel demonetized, before you publish.**
+
+**[Available in the Chrome Web Store](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)**: check a channel from a side panel, no terminal needed.
 
 [![Two Unslop HTML reports for fictional channels, side by side: on the left, Needs fixing · 4 low risk, Fix first: same script, new topic, 4 of 5 measured rules flagged, with the first fix and the videos behind it; on the right, No flags on 5 measured rules, nothing to fix first. Each lists every rule with how far calibration backs it](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/hero.png)](#what-you-get)
 
@@ -14,7 +16,7 @@ For faceless channels, AI avatar channels, and on-camera creators who use AI for
 - **No API key needed.** A free YouTube Data API key is optional and unlocks the full channel.
 - **Results are computed by code.** The same input always gives the same result. Your AI agent explains it; it does not make it up. There is no score out of 100: each flag names its videos and says how far calibration backs it.
 - **Works in any agent.** One engine behind a CLI, an MCP server and standard `SKILL.md` skills for Claude Code, Codex, Grok and others.
-- **Also in the browser.** Chrome, Edge and Firefox, installed by hand from a zip. See [Browser extension](#browser-extension).
+- **Also in the browser.** Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) for Chrome and Edge; Firefox loads it from a zip. See [Browser extension](#browser-extension).
 - **Checked on real channels.** 10 so far, on top of a golden set built from YouTube's own allowed and not-allowed examples.
 
 ```bash
@@ -233,7 +235,16 @@ Nothing is uploaded. There is no account and no telemetry. An optional YouTube D
 
 ![Three side panels: Needs fixing on a fictional templated channel, No flags on a fictional original channel, and the same Needs fixing result in dark mode](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-states.png)
 
-There is no store listing. The two zips are attached to the [GitHub release](https://github.com/udify-hq/unslop-channel/releases) when a version is published. You can also build the same folders yourself:
+### Install from the Chrome Web Store (Chrome and Edge)
+
+1. Open [Unslop Channel Check on the Chrome Web Store](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) and click **Add to Chrome**. In Edge, allow extensions from other stores when Edge asks, then click **Get**.
+2. Open a YouTube channel or video page and click the Unslop button. The side panel opens.
+
+The store updates the extension by itself when a new version is approved.
+
+### Install from a zip (Firefox, or a build of your own)
+
+The two zips are attached to the [GitHub release](https://github.com/udify-hq/unslop-channel/releases) when a version is published. You can also build the same folders yourself:
 
 ```bash
 npm run build:extension
@@ -241,7 +252,9 @@ npm run build:extension
 
 That writes `dist-extension/chromium/` (Chrome and Edge), `dist-extension/firefox/` (Firefox), and the two zips next to them: `unslop-channel-chromium.zip` and `unslop-channel-firefox.zip`. Each zip has `manifest.json` at its root. Building the zips needs `python3` and its standard-library `zipfile` module. The unpacked folders are written before that zip step.
 
-### Chrome and Edge
+#### Chrome and Edge, by hand
+
+Use this only for a version the store has not approved yet, or a build of your own.
 
 1. Download `unslop-channel-chromium.zip` from the GitHub release, or use the `dist-extension/chromium/` folder from the build.
 2. Unzip it. `manifest.json` is in that folder, not inside another folder.
@@ -250,7 +263,7 @@ That writes `dist-extension/chromium/` (Chrome and Edge), `dist-extension/firefo
 5. Click **Load unpacked** and choose the unzipped folder.
 6. Open a YouTube channel or video page and click the Unslop button. The side panel opens.
 
-### Firefox
+#### Firefox
 
 1. Download `unslop-channel-firefox.zip` from the GitHub release, or use the `dist-extension/firefox/` folder from the build.
 2. Unzip it if you want the folder. Firefox can also load the zip itself.

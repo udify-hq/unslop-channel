@@ -2,9 +2,11 @@
 
 [English](../../README.md)
 
-[![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udify-hq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udify-hq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](../../LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
+[![Available in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/eahlahhpecnhpkpndoepdiffhmiondaj?style=flat-square&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) [![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udify-hq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udify-hq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](../../LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
 
 **Phát hiện những thứ có thể khiến kênh YouTube faceless hoặc kênh có dùng AI bị tắt kiếm tiền, trước khi bạn đăng video.**
+
+**[Đã có trên Chrome Web Store](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)**: kiểm tra kênh ngay trong side panel, không cần terminal.
 
 [![Hai báo cáo HTML của Unslop cho hai kênh hư cấu, đặt cạnh nhau: bên trái là Needs fixing · 4 low risk, Fix first: same script, new topic, 4 trong 5 quy tắc đã đo báo lỗi, kèm việc cần sửa đầu tiên và các video liên quan; bên phải là No flags trên 5 quy tắc đã đo, không có gì cần sửa trước. Mỗi báo cáo liệt kê từng quy tắc và cho biết hiệu chỉnh ủng hộ quy tắc đó đến đâu](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/hero.png)](#bạn-nhận-được-gì)
 
@@ -14,7 +16,7 @@ Dành cho kênh faceless, kênh dùng avatar AI, và cả những nhà sáng t�
 - **Không cần API key.** API key miễn phí của YouTube Data API là tùy chọn; có key thì đọc được toàn bộ kênh.
 - **Kết quả do code tính.** Cùng một đầu vào thì luôn ra cùng một kết quả. AI agent của bạn giải thích kết quả chứ không tự bịa ra. Không có điểm số trên thang 100: mỗi dấu hiệu ghi rõ ở những video nào và cho biết hiệu chỉnh ủng hộ nó đến đâu.
 - **Dùng được với mọi agent.** Một engine duy nhất đứng sau CLI, MCP server và các skill `SKILL.md` chuẩn cho Claude Code, Codex, Grok và các agent khác.
-- **Có cả trên trình duyệt.** Chrome, Edge và Firefox, cài bằng tay từ file zip. Xem [Tiện ích trình duyệt](#tiện-ích-trình-duyệt).
+- **Có cả trên trình duyệt.** Cài từ [Chrome Web Store](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) cho Chrome và Edge; Firefox nạp từ file zip. Xem [Tiện ích trình duyệt](#tiện-ích-trình-duyệt).
 - **Đã thử trên kênh thật.** Đến nay là 10 kênh, bên cạnh bộ golden set dựng từ chính các ví dụ được phép và không được phép của YouTube.
 
 ```bash
@@ -236,7 +238,16 @@ Không có gì được tải lên. Không cần tài khoản, không có teleme
 
 ![Ba side panel: Needs fixing trên một kênh hư cấu đi theo khuôn, No flags trên một kênh hư cấu tự làm nội dung, và cùng kết quả Needs fixing ở chế độ tối](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-states.png)
 
-Tiện ích chưa có trên store. Hai file zip được đính kèm vào [GitHub release](https://github.com/udify-hq/unslop-channel/releases) mỗi khi một phiên bản được phát hành. Bạn cũng có thể tự build ra đúng các thư mục đó:
+### Cài từ Chrome Web Store (Chrome và Edge)
+
+1. Mở [Unslop Channel Check trên Chrome Web Store](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) rồi bấm **Add to Chrome**. Trên Edge, khi được hỏi thì cho phép tiện ích từ store khác, rồi bấm **Get**.
+2. Mở một trang kênh hoặc video YouTube rồi bấm nút Unslop. Side panel mở ra.
+
+Store tự cập nhật tiện ích khi một phiên bản mới được duyệt.
+
+### Cài từ file zip (Firefox, hoặc bản bạn tự build)
+
+Hai file zip được đính kèm vào [GitHub release](https://github.com/udify-hq/unslop-channel/releases) mỗi khi một phiên bản được phát hành. Bạn cũng có thể tự build ra đúng các thư mục đó:
 
 ```bash
 npm run build:extension
@@ -244,7 +255,9 @@ npm run build:extension
 
 Lệnh này tạo ra `dist-extension/chromium/` (Chrome và Edge), `dist-extension/firefox/` (Firefox), và hai file zip nằm cạnh đó: `unslop-channel-chromium.zip` và `unslop-channel-firefox.zip`. Mỗi file zip có `manifest.json` ngay ở thư mục gốc. Bước tạo zip cần `python3` và module `zipfile` trong thư viện chuẩn. Hai thư mục chưa nén được tạo ra trước bước zip.
 
-### Chrome và Edge
+#### Chrome và Edge, cài bằng tay
+
+Chỉ dùng cách này cho phiên bản store chưa duyệt, hoặc bản bạn tự build.
 
 1. Tải `unslop-channel-chromium.zip` từ GitHub release, hoặc dùng thư mục `dist-extension/chromium/` sau khi build.
 2. Giải nén. `manifest.json` nằm ngay trong thư mục đó, không nằm trong một thư mục con.
@@ -253,7 +266,7 @@ Lệnh này tạo ra `dist-extension/chromium/` (Chrome và Edge), `dist-extensi
 5. Bấm **Load unpacked** và chọn thư mục đã giải nén.
 6. Mở một trang kênh hoặc video YouTube rồi bấm nút Unslop. Side panel mở ra.
 
-### Firefox
+#### Firefox
 
 1. Tải `unslop-channel-firefox.zip` từ GitHub release, hoặc dùng thư mục `dist-extension/firefox/` sau khi build.
 2. Giải nén nếu bạn muốn dùng thư mục. Firefox cũng nhận chính file zip.
