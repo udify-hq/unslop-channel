@@ -1,12 +1,28 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.7. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.8. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.7 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.7) (`manifest.json` at the zip root). 0.6.7 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.8 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.8) (`manifest.json` at the zip root). 0.6.8 asks for no new permission.
 
-## What's new in 0.6.7
+## What's new in 0.6.8
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.8
+• Long videos only: Shorts are left out of the check, and the report says how many were left out.
+• Fixed: "Viewers complain" reads comments again when YouTube shows its "confirm you're not a bot" page.
+• Post to Facebook, X, Threads or LinkedIn from the full report: one click copies the result card as one image and opens a new post.
+```
+
+```
+Có gì mới ở 0.6.8
+• Chỉ kiểm video dài: Shorts được bỏ ra khỏi phép kiểm, và báo cáo ghi rõ đã bỏ bao nhiêu Shorts.
+• Đã sửa: mục "Khán giả phàn nàn" đọc lại được bình luận khi YouTube hiện trang "xác nhận bạn không phải bot".
+• Đăng lên Facebook, X, Threads hoặc LinkedIn từ báo cáo đầy đủ: một lần bấm chép thẻ kết quả thành một ảnh và mở bài đăng mới.
+```
+
+### 0.6.7
 
 ```
 New in 0.6.7
