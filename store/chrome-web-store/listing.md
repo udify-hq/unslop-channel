@@ -115,7 +115,7 @@ The extension's whole interface is a side panel: the toolbar button opens it nex
 
 **Host permissions** (www.youtube.com, youtu.be, i.ytimg.com, www.googleapis.com)
 ```
-www.youtube.com and youtu.be: read the address of the active YouTube tab to know which channel to check, read the channel's public pages (video list, transcripts, comments), and run the content script that sends YouTube's own "next page" requests from a youtube.com tab and presses "Show transcript" in the background tab the extension opens for each sampled video. i.ytimg.com: download the public video thumbnails to compare them. www.googleapis.com: used only when the user saves their own YouTube Data API key, to list the channel's videos through the official API. No other site is accessed.
+www.youtube.com and youtu.be: read the address of the active YouTube tab to know which channel to check, read the channel's public pages (video list, transcripts, comments), and run the content script that sends YouTube's own "next page" requests from a youtube.com tab and presses "Show transcript" in the background tab the extension opens for each sampled video. The same content script also reads the channel's profile picture that the open YouTube page already shows, so the panel can display it beside the channel name; the copy is fetched from that YouTube tab, without cookies, and is not saved. i.ytimg.com: download the public video thumbnails to compare them. www.googleapis.com: used only when the user saves their own YouTube Data API key, to list the channel's videos through the official API. No other site is accessed.
 ```
 
 **Content script** (if asked separately)
