@@ -3,7 +3,7 @@ import { bilingualFragment, bilingualPage } from "./bilingual.ts";
 import { inLang, reportLang, translator, type Lang, type MsgKey, type Translator } from "./i18n.ts";
 import { checkedCount, chipText, creatorOrder, trustNote, whatWeSaw } from "./creator-view.ts";
 import { fixFirstLine, resultHeadline } from "./verdict-text.ts";
-import { COMPOSE, NETWORKS, NETWORK_NAME } from "./share-targets.ts";
+import { COMPOSE, NETWORKS, NETWORK_NAME, OPEN_PAUSE_MS } from "./share-targets.ts";
 
 /**
  * The channel report as one self-contained HTML file: system fonts, inline CSS and script,
@@ -163,6 +163,7 @@ canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;margin-bottom:6px}
 .opt{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.opt input{width:20px;height:20px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.guide{margin-top:12px;padding:14px 16px;border:2px solid var(--ink);border-radius:10px}.guide .gt{margin:0 0 6px;font-weight:700}.guide ol{margin:0;padding-left:20px;line-height:1.6}.guide kbd{font:inherit;font-weight:800;padding:1px 6px;border:1px solid currentColor;border-radius:5px}
 .posts{margin-top:18px;gap:8px}.posts .btn{padding:0 14px}.postto{flex-basis:100%;font-size:15px;font-weight:600}
 .note{font-size:14px;color:var(--mut)}
 .tbl{overflow-x:auto}
@@ -293,6 +294,7 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 <div class="acts posts" role="group" aria-label="${t("html.share.postTo")}"><span class="postto">${t("html.share.postTo")}</span>${NETWORKS.map((n) => `<button class="btn ghost" id="post-${n}" data-net="${n}" type="button">${NETWORK_NAME[n]}</button>`).join("")}</div>
 <p class="note">${t("html.share.postHint")}</p>
 <p class="toast" id="sharetoast" role="status"></p>
+<div class="guide" id="pasteguide" hidden><p class="gt" id="guidetitle"></p><ol><li id="guidestep"></li><li id="guidepaste"></li></ol></div>
 <p class="note">${t("html.share.note")}</p></div></div></div></section>
 </main>
 <footer><div class="wrap">${esc(t("html.footer", { version: r.version }))} · <a href="${HOW_WE_CHECK_URL}" target="_blank" rel="noopener">${esc(t("html.howWeCheck"))}</a></div></footer>
@@ -309,9 +311,10 @@ const copyLocal=t=>navigator.clipboard&&navigator.clipboard.writeText?navigator.
 const copy=(t,el)=>viaParent({copy:t}).then(r=>r===null?copyLocal(t):r==="copied").then(ok=>{el.textContent=ok?${q(t("html.js.copied"))}:${q(t("html.js.copyBlocked"))}});
 // "Post to": copy the card as one image (a paste then adds one picture), then open that network's new post.
 const COMPOSE=${JSON.stringify(COMPOSE)},NETNAME=${JSON.stringify(NETWORK_NAME)};
+const PAUSE=${OPEN_PAUSE_MS};
 const composeUrl=(n,t)=>COMPOSE[n].endsWith("=")?COMPOSE[n]+encodeURIComponent(t):COMPOSE[n];
-const postLocal=async(n,b,txt,name)=>{let copied=false;try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);copied=true}catch(e){}let saved=false;if(!copied){try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}}const w=window.open(composeUrl(n,txt),"_blank");if(!w)return"blocked";w.opener=null;return copied?"posted":saved?"saved-opened":"opened"};
-const POSTED=(r,n)=>{const net=NETNAME[n];return r==="posted"?${jsText(t, "html.js.posted", { net: "net" })}+(n==="facebook"?" "+${q(t("html.js.postedNoText"))}:""):r==="saved-opened"?${jsText(t, "html.js.savedOpened", { net: "net" })}:r==="opened"?${jsText(t, "html.js.openedOnly", { net: "net" })}:r==="blocked"?${jsText(t, "html.js.popupBlocked", { net: "net" })}:""};
+const postLocal=async(n,b,txt,name)=>{let copied=false;try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);copied=true}catch(e){}let saved=false;if(!copied){try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}}await new Promise(r=>setTimeout(r,PAUSE));const w=window.open(composeUrl(n,txt),"_blank");if(!w)return"blocked";w.opener=null;return copied?"posted":saved?"saved-opened":"opened"};
+const POSTED=(r,n)=>{const net=NETNAME[n];return r==="posted"?${jsText(t, "html.js.posted", { net: "net" })}:r==="saved-opened"?${jsText(t, "html.js.savedOpened", { net: "net" })}:r==="opened"?${jsText(t, "html.js.openedOnly", { net: "net" })}:r==="blocked"?${jsText(t, "html.js.popupBlocked", { net: "net" })}:""};
 document.querySelectorAll("[data-fix]").forEach(b=>{const k=D.key+":fix"+b.dataset.fix;b.checked=store.get(k)==="1";b.closest(".fix").classList.toggle("done",b.checked);b.addEventListener("change",()=>{store.set(k,b.checked?"1":"");b.closest(".fix").classList.toggle("done",b.checked)})});
 if($("copyfix"))$("copyfix").addEventListener("click",()=>copy(D.fixes.join("\\n"),$("fixtoast")));
 ${cardJs(t)}
@@ -319,7 +322,9 @@ const opt=k=>$("o-"+k).checked;
 const draw=()=>drawCard($("card"),D,opt);
 ["name","read","rules","fix"].forEach(k=>$("o-"+k).addEventListener("change",draw));
 const postText=()=>{const l=[(opt("name")?D.name:${q(t("html.myChannel"))})+": "+D.verdict+"."];if(opt("read"))l.push(${jsText(t, "html.card.checked", { n: "D.read.videos" })}+(D.read.scripts?${jsText(t, "html.card.scripts", { n: "D.read.scripts" })}:"")+(D.read.comments?${jsText(t, "html.post.comments", { n: "D.read.comments" })}:"")+".");if(opt("fix")&&D.fixing.length)l.push(${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })}+".");l.push(${q(t("html.post.footer"))});return l.join("\\n")};
-for(const n of Object.keys(COMPOSE)){const btn=$("post-"+n);if(btn)btn.addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=${q(t("html.js.saveBlocked"))};return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({post:{net:n,png:b,text:txt,filename:name}}).then(r=>r===null?postLocal(n,b,txt,name):r).then(r=>{el.textContent=POSTED(r,n)})},"image/png")})}
+const KEY=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?"⌘V":"Ctrl+V";
+const guide=n=>{const net=NETNAME[n];$("guidetitle").textContent=${jsText(t, "html.guide.title", { net: "net" })};$("guidestep").textContent=n==="facebook"?${q(t("html.guide.fb"))}:${q(t("html.guide.box"))};const parts=(${jsText(t, "html.guide.paste", { key: '"%KEY%"' })}).split("%KEY%");const li=$("guidepaste");li.textContent=parts[0];const k=document.createElement("kbd");k.textContent=KEY;li.append(k,parts[1]||"");$("pasteguide").hidden=false};
+for(const n of Object.keys(COMPOSE)){const btn=$("post-"+n);if(btn)btn.addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("pasteguide").hidden=true;$("card").toBlob(b=>{if(!b){el.textContent=${q(t("html.js.saveBlocked"))};return}const txt=postText(),name="unslop-"+D.date+".png";guide(n);el.textContent=POSTED("posted",n);viaParent({post:{net:n,png:b,text:txt,filename:name}}).then(r=>r===null?postLocal(n,b,txt,name):r).then(r=>{if(r==="posted")return;$("pasteguide").hidden=true;el.textContent=POSTED(r,n)})},"image/png")})}
 draw();
 }
 </script>

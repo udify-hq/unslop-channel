@@ -58,11 +58,16 @@ test("Post to X in the extension's full report copies one image and opens X's ne
     await context.route(/^https:\/\/(x|www\.facebook)\.com\//, (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<p>stub</p>" }));
     const [tab] = await Promise.all([context.waitForEvent("page", { timeout: 10000 }), frame.locator("#post-x").first().click()]);
     await tab.waitForURL(/^https:\/\/x\.com\/intent\/tweet\?text=/, { timeout: 10000 });
-    assert.match(decodeURIComponent(new URL(tab.url()).searchParams.get("text") ?? ""), /Not YouTube data/);
+    const text = new URL(tab.url()).searchParams.get("text") ?? "";
+    assert.match(text, /Not YouTube data/);
+    assert.doesNotMatch(text, /https?:|github\.com/, "no link in the text, so the network shows the pasted card, not a link preview");
     assert.equal(await tab.evaluate(() => window.opener), null, "the new tab cannot reach the report");
     const types = await page.evaluate(async () => (await navigator.clipboard.read()).map((item) => item.types));
     assert.deepEqual(types, [["image/png"]], "the clipboard holds exactly one image");
-    await assert.doesNotReject(toast.filter({ hasText: /Image copied and X opened/ }).waitFor({ timeout: 5000 }));
+    await assert.doesNotReject(toast.filter({ hasText: /The card image is copied/ }).waitFor({ timeout: 5000 }));
+    const steps = await frame.locator("#pasteguide").first().innerText();
+    assert.match(steps, /in the X tab/);
+    assert.match(steps, /Press (⌘V|Ctrl\+V) to paste the card/);
   } finally {
     await context.close();
     rmSync(userDataDir, { recursive: true, force: true });
@@ -98,15 +103,16 @@ function postEnv(opts: { copy?: boolean; save?: boolean; open?: boolean }) {
   const e: PostEnv = {
     copyImage: async () => { if (opts.copy === false) throw new Error("not focused"); calls.push("copy"); },
     save: (_b, name) => { if (opts.save === false) throw new Error("no"); calls.push(`save:${name}`); },
+    pause: async () => { calls.push("pause"); },
     open: (url) => { calls.push(`open:${url}`); return opts.open !== false; },
   };
   return { calls, e };
 }
 
-test("Post to copies the card first, then opens the network's new post with the text filled in", async () => {
+test("Post to copies the card first, pauses so the paste steps can be read, then opens the network's new post with the text filled in", async () => {
   const { calls, e } = postEnv({});
   assert.equal(await postTo("x", png, "a b & c", "unslop-2026-01-01.png", e), "posted");
-  assert.deepEqual(calls, ["copy", "open:https://x.com/intent/tweet?text=a%20b%20%26%20c"]);
+  assert.deepEqual(calls, ["copy", "pause", "open:https://x.com/intent/tweet?text=a%20b%20%26%20c"]);
   assert.equal(composeUrl("facebook", "ignored"), "https://www.facebook.com/");
   assert.equal(composeUrl("threads", "hi"), "https://www.threads.com/intent/post?text=hi");
   assert.match(composeUrl("linkedin", "hi"), /^https:\/\/www\.linkedin\.com\/feed\/\?shareActive=true&text=hi$/);

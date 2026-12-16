@@ -5,6 +5,7 @@
  */
 import { extensionApi } from "./browser.ts";
 import { LAST_REPORT_KEY, lastReportFromStorage } from "./report-download.ts";
+import { OPEN_PAUSE_MS } from "../src/share-targets.ts";
 import { anchorSave, clipboardImage, copyText, frameAsk, openTab, postTo, textareaCopy } from "./report-share.ts";
 
 const frame = document.getElementById("report-frame");
@@ -24,7 +25,7 @@ window.addEventListener("message", (event) => {
     if ("copy" in ask) void copyText(ask.copy, env).then((ok) => reply(ok ? "copied" : "failed"));
     else {
       const { net, png, text, filename } = ask.post;
-      void postTo(net, png, text, filename, { save: env.save, copyImage: clipboardImage(document, navigator), open: openTab(window) }).then(reply);
+      void postTo(net, png, text, filename, { save: env.save, copyImage: clipboardImage(document, navigator), pause: () => new Promise((r) => setTimeout(r, OPEN_PAUSE_MS)), open: openTab(window) }).then(reply);
     }
     return;
   }

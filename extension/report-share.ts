@@ -89,6 +89,8 @@ export type PostOutcome = "posted" | "saved-opened" | "opened" | "blocked";
 export interface PostEnv extends Pick<ShareEnv, "save"> {
   /** Puts the card on the clipboard as one image, and nothing else, so a paste adds one picture. */
   copyImage: (png: Blob) => Promise<void>;
+  /** Waits before the new tab opens, so the reader sees the paste steps first. */
+  pause?: () => Promise<void>;
   /** Opens the URL in a new tab. False when the browser blocked it. */
   open: (url: string) => boolean;
 }
@@ -115,6 +117,7 @@ export async function postTo(net: Network, png: Blob, text: string, filename: st
       saved = false;
     }
   }
+  await env.pause?.();
   if (!env.open(composeUrl(net, text))) return "blocked";
   return copied ? "posted" : saved ? "saved-opened" : "opened";
 }
