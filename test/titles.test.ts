@@ -40,7 +40,7 @@ test("templated titles alone are only a flag, never a fail", () => {
   const alone = checkTitles(vids(titles), DEFAULT_CONFIG);
   assert.equal(alone.level, "review");
   assert.ok(alone.strength! > 40);
-  assert.match(alone.summary, /only a flag/);
+  assert.match(alone.summary, /Add transcripts to see whether the videos repeat too/);
 });
 
 test("templated titles fail when scripts repeat, and are cleared when scripts differ", () => {

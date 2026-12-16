@@ -68,7 +68,8 @@ test("every measured rule says how far calibration backs it, and still frames ar
   const still = withFrames.signals.find((s) => s.id === "still-frames")!;
   assert.equal(still.level, "info");
   assert.equal(still.calibration, "being-calibrated");
-  assert.match(still.summary, /it does not change the result/);
+  // The calibration label says it is being calibrated; the summary does not repeat it (creator views add one trust sentence).
+  assert.doesNotMatch(still.summary, /calibrat/i);
   assert.ok(!withFrames.summary.flagged.some((f) => f.rule === "still-frames"));
 });
 
@@ -205,7 +206,7 @@ test("one weak signal alone is a note and does not set the result; two weak sign
   const alone = auditChannel({ channel: { id: "x", title: "T" }, source: "file", videos: titled });
   const t = alone.signals.find((s) => s.id === "title-templating")!;
   assert.equal(t.level, "info");
-  assert.match(t.summary, /On its own this is a note/);
+  assert.match(t.summary, /A note only/);
   assert.equal(alone.summary.rulesFlagged, 0);
   assert.equal(alone.overall.notEnough, "no-scripts");
   assert.match(alone.overall.summary, /One note to read: same title pattern/);
@@ -267,11 +268,11 @@ test("with scoring on, still frames standing alone are a note and leave the resu
   const r = auditChannel(slides, SCORED);
   const s = r.signals.find((x) => x.id === "still-frames")!;
   assert.equal(s.level, "info");
-  assert.match(s.summary, /On its own this is a note: it does not change the result\./);
+  assert.match(s.summary, /A note only: it does not change the result\./);
   assert.equal(r.verdict, "No flags");
   const music = auditChannel(slides, resolveConfig({ channel: { genre: "music" }, thresholds: { stillFrames: { scored: true } } }));
   assert.equal(music.signals.find((x) => x.id === "still-frames")!.level, "info");
-  assert.match(music.signals.find((x) => x.id === "still-frames")!.summary, /not used for music channels/);
+  assert.match(music.signals.find((x) => x.id === "still-frames")!.summary, /Not used for music channels/);
 });
 
 test("with scoring on, still frames corroborated by repeating scripts count, and never reach High risk (#71)", () => {

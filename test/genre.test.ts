@@ -16,7 +16,7 @@ test("genre from the YouTube category the creator picked", () => {
   const g = detectGenre(mk(20, (i) => ({ category: i < 18 ? "Education" : "People & Blogs" })));
   assert.equal(g.genre, "factual");
   assert.equal(g.by, "category");
-  assert.match(g.reason, /YouTube category Education on 18 of 20 sampled videos/);
+  assert.match(g.reason, /YouTube category Education on 18 of 20 videos/);
   assert.equal(detectGenre(mk(12, () => ({ category: "Music" }))).genre, "music");
   assert.equal(detectGenre(mk(12, () => ({ category: "Film & Animation" }))).genre, "story");
 });
@@ -48,11 +48,15 @@ const human = (s: ChannelSnapshot, config = DEFAULT_CONFIG) => {
 test("a story channel without sources: not expected for this genre, no fix, no note", () => {
   const { r, h } = human(snap(mk(20, (i) => ({ category: "Film & Animation", title: `The fisherman's tale, part ${i}` }))));
   assert.equal(h.level, "info");
-  assert.match(h.summary, /^Genre: story \(YouTube category Film & Animation on 20 of 20 sampled videos\)\./);
-  assert.match(h.summary, /Sources are not expected for this genre/);
+  assert.equal(h.summary, "0 of 20 descriptions cite sources. A story channel doesn't need sources (YouTube category Film & Animation on 20 of 20 videos).");
   assert.equal(h.fix, undefined);
   assert.equal(r.genre?.genre, "story");
   assert.ok(!r.topFixes.some((f) => f.signalId === "human-signals"));
+});
+
+test("a story channel without sources, in Vietnamese: short and plain", () => {
+  const { h } = human(snap(mk(20, (i) => ({ category: "Entertainment", title: `The fisherman's tale, part ${i}` }))), resolveConfig({ lang: "vi" }));
+  assert.equal(h.summary, "0/20 mô tả video có dẫn nguồn. Kênh kể chuyện không cần dẫn nguồn (20/20 video thuộc danh mục YouTube Entertainment).");
 });
 
 test("an explainer channel without sources: a Low risk note with a concrete fix, verdict and result unchanged", () => {
@@ -61,7 +65,7 @@ test("an explainer channel without sources: a Low risk note with a concrete fix,
   assert.equal(h.level, "info");
   assert.match(h.summary, /^Genre: factual/);
   assert.match(h.summary, /0 of 20 descriptions cite sources/);
-  assert.match(h.summary, /On its own this is a note: it does not change the result\./);
+  assert.match(h.summary, /A note only: it does not change the result\./);
   assert.match(h.fix!, /Add 2 to 3 source links under each video, or a Sources list in the description/);
   assert.equal(h.evidence[0]!.ref, "vid00000019");
   // The same channel told it is a story channel: no note, and no change to the result either way.
@@ -74,15 +78,15 @@ test("an explainer channel without sources: a Low risk note with a concrete fix,
   assert.deepEqual(auditChannelInternal(snap(videos)).strengths, auditChannelInternal(snap(videos), resolveConfig({ channel: { genre: "story" } })).strengths);
   // With sources under most videos, the factual channel gets no note.
   const cited = human(snap(mk(20, (i) => ({ category: "Education", description: `Tides, explained.\nSources:\nhttps://ocean.example.org/tides-${i}` }))));
-  assert.doesNotMatch(cited.h.summary, /On its own this is a note/);
+  assert.doesNotMatch(cited.h.summary, /A note only/);
 });
 
 test("a channel with no clear genre keeps today's wording plus a hint, and is never flagged", () => {
   const { h } = human(snap(mk(20, () => ({}))));
   assert.equal(h.level, "info");
   assert.match(h.summary, /^Genre: not clear/);
-  assert.match(h.summary, /pass --genre factual if this channel explains real events/i);
-  assert.doesNotMatch(h.summary, /On its own this is a note/);
+  assert.match(h.summary, /If this channel explains real events, pass --genre factual/);
+  assert.doesNotMatch(h.summary, /A note only/);
 });
 
 test("credit hint for shared footage on factual or unclear channels, unless credits are already there", () => {

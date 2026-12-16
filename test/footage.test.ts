@@ -81,7 +81,7 @@ test("comments: complaints on most videos are a flag at most; one grumpy comment
   assert.equal(r.level, "review");
   assert.ok(r.strength! >= 41);
   assert.match(r.evidence[0]!.detail!, /a viewer wrote/);
-  assert.match(r.summary, /viewers' words, not proof/);
+  assert.match(r.summary, /viewers' opinions, not proof/);
   const one = Array.from({ length: 6 }, (_, i) => withComments(i, [...kind, "sounds like an ai voice to me"]));
   assert.equal(checkComments(one, DEFAULT_CONFIG).level, "pass");
   assert.equal(checkComments(bad.slice(0, 3), DEFAULT_CONFIG).level, "skipped");
@@ -184,7 +184,7 @@ test("comments turned off: the skipped line says so instead of only counting wha
   const open: Video = { id: "open1", title: "Launch open", comments: Array.from({ length: 20 }, (_, k) => `Great launch number ${k}`) };
   const r = checkComments([...off, open], DEFAULT_CONFIG);
   assert.equal(r.level, "skipped");
-  assert.match(r.summary, /Comments are turned off on 29 of 30 videos read/);
+  assert.match(r.summary, /Comments are off on 29 of 30 videos read/);
   assert.equal(r.metrics!.videosCommentsOff, 29);
   // With comments open everywhere, the line is the one it was.
   assert.doesNotMatch(checkComments([open], DEFAULT_CONFIG).summary, /turned off/);
@@ -225,8 +225,14 @@ test("stills: by default the signal is Info, being calibrated, and lists the sli
   const r = checkStills(Array.from({ length: 8 }, (_, v) => still(v, slideshow(v, 36, 5))), DEFAULT_CONFIG);
   assert.equal(r.level, "info");
   assert.equal(r.strength, null);
-  assert.match(r.summary, /8 of 8 sampled videos are mostly still pictures.*Being calibrated: reported only, it does not change the result\./);
+  assert.equal(r.summary, "8 of 8 videos are mostly a series of still pictures (a new picture every 10 seconds on average).");
   assert.equal(r.evidence.length, 5);
+});
+
+test("stills: when no video is a slideshow, the row says so in one short sentence, en and vi", () => {
+  const moving = Array.from({ length: 8 }, (_, v) => still(v, own(v, 120)));
+  assert.equal(checkStills(moving, DEFAULT_CONFIG).summary, "None of the 8 videos is mostly still pictures.");
+  assert.equal(checkStills(moving, { ...DEFAULT_CONFIG, lang: "vi" }).summary, "Không video nào trong 8 video chủ yếu là ảnh tĩnh.");
 });
 
 test("stills: with scoring on, a slideshow channel is flagged, never above Low risk", () => {
@@ -236,7 +242,7 @@ test("stills: with scoring on, a slideshow channel is flagged, never above Low r
   assert.ok(r.strength! >= 41);
   assert.equal(r.metrics.slideshowVideos, 8);
   assert.ok(r.evidence.length > 0 && r.evidence.length <= 5);
-  assert.match(r.summary, /8 of 8 sampled videos are mostly still pictures, one after another/);
+  assert.match(r.summary, /^8 of 8 videos are mostly a series of still pictures/);
   assert.match(r.fix!, /A still picture under narration is allowed/);
 });
 
@@ -254,7 +260,7 @@ test("stills: music is Info, Shorts are left out, and under 5 videos with frames
   const show = Array.from({ length: 8 }, (_, v) => still(v, slideshow(v, 36, 5)));
   const music = checkStills(show, DEFAULT_CONFIG, "music");
   assert.equal(music.level, "info");
-  assert.match(music.summary, /not used for music channels/);
+  assert.match(music.summary, /Not used for music channels/);
   const shorts = checkStills(Array.from({ length: 8 }, (_, v) => still(v, slideshow(v, 36, 5), 55)), DEFAULT_CONFIG);
   assert.equal(shorts.level, "skipped");
   assert.equal(checkStills(show.slice(0, 4), DEFAULT_CONFIG).level, "skipped");

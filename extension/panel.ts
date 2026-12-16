@@ -6,6 +6,7 @@ import { auditChannel, configurePlatform, DEFAULT_CONFIG, fetchChannel, render }
 import { waitNote } from "../src/ingest/pages.ts";
 import { attachFetchedTranscripts } from "../src/ingest/transcripts.ts";
 import { API_KEY_STORAGE_KEY, readApiKey } from "./api-key.ts";
+import { activeTabAvatar } from "./channel-avatar-core.ts";
 import { activeTabUrl, extensionApi, onActiveTabChange, openOptionsPage, runtimeUrl, transcriptWay } from "./browser.ts";
 import { extractChannelRef, isYouTubePageUrl } from "./channel-ref.ts";
 import { panelFetchOptions } from "./check-options.ts";
@@ -64,11 +65,13 @@ function boot(): void {
   const clearBtn = document.getElementById("clear-data");
   const channelCard = document.getElementById("channel-card");
   const channelSub = document.getElementById("channel-sub");
+  const channelAvatar = document.getElementById("channel-avatar");
   const stepsList = document.getElementById("steps");
   const reportText = document.getElementById("report-text");
   if (
     !channelCard ||
     !channelSub ||
+    !(channelAvatar instanceof HTMLImageElement) ||
     !stepsList ||
     !reportText ||
     !statusLine ||
@@ -121,10 +124,26 @@ function boot(): void {
     statusLine.textContent = message;
   };
 
-  const setChannel = (ref: string, sub: string, ready: boolean): void => {
+  // The page the avatar belongs to; an answer for an earlier page is dropped.
+  let avatarFor: string | undefined;
+  let avatarAsking: string | undefined; // A lookup for this page is still running.
+  const setChannel = (ref: string, sub: string, ready: boolean, pageUrl?: string): void => {
     channelRefDiv.textContent = ref;
     channelSub.textContent = sub;
     channelCard.classList.toggle("off", !ready);
+    // Same page: keep the picture shown, or let the lookup already running finish.
+    if (pageUrl !== undefined && pageUrl === avatarFor && (!channelAvatar.hidden || avatarAsking === pageUrl)) return;
+    avatarFor = pageUrl;
+    channelAvatar.hidden = true;
+    channelAvatar.removeAttribute("src");
+    if (!pageUrl) return;
+    avatarAsking = pageUrl;
+    void activeTabAvatar(extensionApi(), pageUrl).then((avatar) => {
+      if (avatarAsking === pageUrl) avatarAsking = undefined;
+      if (!avatar || avatarFor !== pageUrl) return;
+      channelAvatar.src = avatar;
+      channelAvatar.hidden = false;
+    });
   };
 
   // The language of the result view, kept between sessions. Clear data resets it to English.
@@ -181,7 +200,7 @@ function boot(): void {
       const ref = extractChannelRef(url);
       if (ref) {
         const again = current?.ref === ref;
-        setChannel(ref, again ? "Checked. Run again for fresh data" : "Ready to check", true);
+        setChannel(ref, again ? "Checked. Run again for fresh data" : "Ready to check", true, url);
         if (again) checkBtn.textContent = "Check again";
         checkBtn.disabled = false;
         return;
@@ -257,7 +276,7 @@ function boot(): void {
       if (!url || !isYouTubePageUrl(url)) throw new Error("Not on a YouTube page");
       const ref = extractChannelRef(url);
       if (!ref) throw new Error("Cannot find channel reference in URL");
-      setChannel(ref, "Checking…", true);
+      setChannel(ref, "Checking…", true, url);
 
       const stored = await extensionApi().storage.local.get(API_KEY_STORAGE_KEY);
       const apiKey = readApiKey(stored);

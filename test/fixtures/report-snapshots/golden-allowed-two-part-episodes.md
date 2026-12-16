@@ -12,15 +12,15 @@ Nothing needs fixing in what was measured.
 
 | Rule | Result | Calibration | What was found |
 |---|---|---|---|
-| Same title pattern | No flags | Not calibrated yet | No title template is shared by three or more recent videos. |
+| Same title pattern | No flags | Not calibrated yet | No title pattern repeats across 3 or more recent videos. |
 | Look-alike thumbnails | Not measured | Early signal | Needs the thumbnails of at least 5 videos; read 0. |
 | Same shots reused | Not measured | Not calibrated yet | Needs preview frames of at least 5 videos; read 0. |
 | Mostly still images | Not measured | Being calibrated | Needs preview frames of at least 5 videos longer than a minute; read 0. |
-| Same script, new topic | No flags | Not calibrated yet | 0 of 2 scripts closely match another one. On average a script shares 0% of its phrasing with its closest sibling once names and numbers are masked. |
-| Mass-produced uploads | No flags | Backed by calibration | Upload timing and descriptions do not look batch-produced. |
-| Expert claims on sensitive topics | No flags | Policy rule | No video pairs a sensitive topic with a claim of professional authority. |
+| Same script, new topic | No flags | Not calibrated yet | No script closely matches another one (2 compared). |
+| Mass-produced uploads | No flags | Backed by calibration | Upload timing and descriptions don't look mass-produced. |
+| Expert claims on sensitive topics | No flags | Policy rule | No video talks about a sensitive topic as if it were an expert. |
 | Viewers complain | Not measured | Not calibrated yet | Needs at least 5 videos with 5 or more public comments; read 0. |
-| Signs of real human work | Info | - | Genre: not clear (neither the YouTube categories nor the words in the videos point to one genre). 7 of 7 descriptions cite sources; the About page says who makes the channel. |
+| Signs of real human work | Info | - | Genre: not clear (the categories and words of the videos don't point to one genre). 7 of 7 descriptions cite sources; the About page says who makes the channel. |
 
 ## Limits
 

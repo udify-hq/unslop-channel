@@ -61,17 +61,17 @@
           {
             "ref": "gta0000002 + gta0000005",
             "label": "\"Abandoned Baby Elephant Rescued From the Storm Will Make You Cry\" and \"Abandoned Baby Seal Rescued From the Storm Will Make You Cry\"",
-            "detail": "47% of masked 5-word sequences are shared"
+            "detail": "47% of 5-word phrases shared, names and numbers hidden"
           },
           {
             "ref": "gta0000000 + gta0000001",
             "label": "\"Abandoned Puppy Rescued From the Storm Will Make You Cry\" and \"Abandoned Kitten Rescued From the Storm Will Make You Cry\"",
-            "detail": "44% of masked 5-word sequences are shared"
+            "detail": "44% of 5-word phrases shared, names and numbers hidden"
           },
           {
             "ref": "gta0000000 + gta0000003",
             "label": "\"Abandoned Puppy Rescued From the Storm Will Make You Cry\" and \"Abandoned Fawn Rescued From the Storm Will Make You Cry\"",
-            "detail": "44% of masked 5-word sequences are shared"
+            "detail": "44% of 5-word phrases shared, names and numbers hidden"
           }
         ]
       }
@@ -95,7 +95,7 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "review",
-      "summary": "8 of 8 recent titles share one template, and the scripts behind them also repeat. Shown as Low risk, not High risk: this rule is not backed by calibration yet. It still needs fixing.",
+      "summary": "8 of 8 recent titles share one template, and their scripts repeat too. Capped at Low risk until calibration backs this rule. Still worth fixing.",
       "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm.",
       "evidence": [
         {
@@ -182,33 +182,33 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "review",
-      "summary": "8 of 8 scripts read like another one with the subject swapped. On average a script shares 45% of its phrasing with its closest sibling once names and numbers are masked. Shown as Low risk, not High risk: this rule is not backed by calibration yet. It still needs fixing.",
+      "summary": "8 of 8 scripts read like another one with only the subject swapped (on average 45% of the wording is shared with the closest one). Capped at Low risk until calibration backs this rule. Still worth fixing.",
       "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.",
       "evidence": [
         {
           "ref": "gta0000002 + gta0000005",
           "label": "\"Abandoned Baby Elephant Rescued From the Storm Will Make You Cry\" and \"Abandoned Baby Seal Rescued From the Storm Will Make You Cry\"",
-          "detail": "47% of masked 5-word sequences are shared"
+          "detail": "47% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gta0000000 + gta0000001",
           "label": "\"Abandoned Puppy Rescued From the Storm Will Make You Cry\" and \"Abandoned Kitten Rescued From the Storm Will Make You Cry\"",
-          "detail": "44% of masked 5-word sequences are shared"
+          "detail": "44% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gta0000000 + gta0000003",
           "label": "\"Abandoned Puppy Rescued From the Storm Will Make You Cry\" and \"Abandoned Fawn Rescued From the Storm Will Make You Cry\"",
-          "detail": "44% of masked 5-word sequences are shared"
+          "detail": "44% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gta0000000 + gta0000004",
           "label": "\"Abandoned Puppy Rescued From the Storm Will Make You Cry\" and \"Abandoned Duckling Rescued From the Storm Will Make You Cry\"",
-          "detail": "44% of masked 5-word sequences are shared"
+          "detail": "44% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gta0000000 + gta0000006",
           "label": "\"Abandoned Puppy Rescued From the Storm Will Make You Cry\" and \"Abandoned Foal Rescued From the Storm Will Make You Cry\"",
-          "detail": "44% of masked 5-word sequences are shared"
+          "detail": "44% of 5-word phrases shared, names and numbers hidden"
         }
       ],
       "metrics": {
@@ -227,7 +227,7 @@
       "policyArea": "Generic or Repetitive Content; Spam policy (automated mass-production)",
       "kind": "measured",
       "level": "pass",
-      "summary": "Upload timing and descriptions do not look batch-produced.",
+      "summary": "Upload timing and descriptions don't look mass-produced.",
       "evidence": [],
       "metrics": {
         "videos": 8,
@@ -246,7 +246,7 @@
       "policyArea": "AI Personas Related to Sensitive Topics",
       "kind": "hard-rule",
       "level": "pass",
-      "summary": "No video pairs a sensitive topic with a claim of professional authority.",
+      "summary": "No video talks about a sensitive topic as if it were an expert.",
       "evidence": [],
       "metrics": {
         "videosOnSensitiveTopics": 0,
@@ -277,7 +277,7 @@
       "policyArea": "Bonus across all areas",
       "kind": "measured",
       "level": "info",
-      "summary": "Genre: story (words like \"story\" in 8 of 8 sampled videos). 0 of 8 descriptions cite sources; the About page is empty or very short. Sources are not expected for this genre, so this is not counted against the channel.",
+      "summary": "0 of 8 descriptions cite sources; the About page is empty or very short. A story channel doesn't need sources (words like \"story\" in 8 of 8 videos).",
       "evidence": [],
       "metrics": {
         "sourceCitingShare": 0,
@@ -325,17 +325,17 @@
         {
           "ref": "gta0000002 + gta0000005",
           "label": "\"Abandoned Baby Elephant Rescued From the Storm Will Make You Cry\" and \"Abandoned Baby Seal Rescued From the Storm Will Make You Cry\"",
-          "detail": "47% of masked 5-word sequences are shared"
+          "detail": "47% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gta0000000 + gta0000001",
           "label": "\"Abandoned Puppy Rescued From the Storm Will Make You Cry\" and \"Abandoned Kitten Rescued From the Storm Will Make You Cry\"",
-          "detail": "44% of masked 5-word sequences are shared"
+          "detail": "44% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gta0000000 + gta0000003",
           "label": "\"Abandoned Puppy Rescued From the Storm Will Make You Cry\" and \"Abandoned Fawn Rescued From the Storm Will Make You Cry\"",
-          "detail": "44% of masked 5-word sequences are shared"
+          "detail": "44% of 5-word phrases shared, names and numbers hidden"
         }
       ]
     }
@@ -343,7 +343,7 @@
   "genre": {
     "genre": "story",
     "by": "text",
-    "reason": "words like \"story\" in 8 of 8 sampled videos"
+    "reason": "words like \"story\" in 8 of 8 videos"
   },
   "limits": [
     "This report shows how closely the channel lines up with YouTube's published monetization policies. It is not a prediction, and only YouTube decides monetization.",
