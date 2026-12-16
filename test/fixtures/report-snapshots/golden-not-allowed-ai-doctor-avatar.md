@@ -13,24 +13,24 @@ Most serious: expert claims on sensitive topics.
    - Anxiety Gone in Seven Days (health topic with the wording "I'm a doctor")
    - Three Signs of Diabetes You Are Ignoring (health topic with the wording "I'm a doctor")
 2. **Same script, new topic** (Low risk, measured): Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.
-   - "Anxiety Gone in Seven Days" and "The Weight Loss Trick Hospitals Hide" (39% of masked 5-word sequences are shared)
-   - "Stop Taking This Common Medication" and "Anxiety Gone in Seven Days" (37% of masked 5-word sequences are shared)
-   - "Three Signs of Diabetes You Are Ignoring" and "Anxiety Gone in Seven Days" (37% of masked 5-word sequences are shared)
+   - "Anxiety Gone in Seven Days" and "The Weight Loss Trick Hospitals Hide" (39% of 5-word phrases shared, names and numbers hidden)
+   - "Stop Taking This Common Medication" and "Anxiety Gone in Seven Days" (37% of 5-word phrases shared, names and numbers hidden)
+   - "Three Signs of Diabetes You Are Ignoring" and "Anxiety Gone in Seven Days" (37% of 5-word phrases shared, names and numbers hidden)
 3. **Signs of real human work** (Info, measured): List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review.
 
 ## Every rule, with what was found
 
 | Rule | Result | Calibration | What was found |
 |---|---|---|---|
-| Same title pattern | No flags | Not calibrated yet | No title template is shared by three or more recent videos. |
+| Same title pattern | No flags | Not calibrated yet | No title pattern repeats across 3 or more recent videos. |
 | Look-alike thumbnails | Not measured | Early signal | Needs the thumbnails of at least 5 videos; read 0. |
 | Same shots reused | Not measured | Not calibrated yet | Needs preview frames of at least 5 videos; read 0. |
 | Mostly still images | Not measured | Being calibrated | Needs preview frames of at least 5 videos longer than a minute; read 0. |
-| Same script, new topic | Low risk | Not calibrated yet | 6 of 6 scripts read like another one with the subject swapped. On average a script shares 37% of its phrasing with its closest sibling once names and numbers are masked. Shown as Low risk, not High risk: this rule is not backed by calibration yet. It still needs fixing. |
-| Mass-produced uploads | No flags | Backed by calibration | Upload timing and descriptions do not look batch-produced. |
-| Expert claims on sensitive topics | High risk | Policy rule | 6 video(s) pair a health, legal, financial or political topic with a claim of professional authority. |
+| Same script, new topic | Low risk | Not calibrated yet | 6 of 6 scripts read like another one with only the subject swapped (on average 37% of the wording is shared with the closest one). Capped at Low risk until calibration backs this rule. Still worth fixing. |
+| Mass-produced uploads | No flags | Backed by calibration | Upload timing and descriptions don't look mass-produced. |
+| Expert claims on sensitive topics | High risk | Policy rule | 6 video(s) talk about health, law, money or politics as if they were an expert. |
 | Viewers complain | Not measured | Not calibrated yet | Needs at least 5 videos with 5 or more public comments; read 0. |
-| Signs of real human work | Info | - | Genre: not clear (neither the YouTube categories nor the words in the videos point to one genre). 0 of 6 descriptions cite sources; the About page is empty or very short. Pass --genre factual if this channel explains real events, so that missing sources are pointed out. |
+| Signs of real human work | Info | - | Genre: not clear (the categories and words of the videos don't point to one genre). 0 of 6 descriptions cite sources; the About page is empty or very short. If this channel explains real events, pass --genre factual to check its sources. |
 
 ## Limits
 

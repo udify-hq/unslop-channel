@@ -81,7 +81,7 @@ export function checkStills(videos: Video[], config: Config, genre?: string): Ch
   const meanHeld = measured.reduce((s, { h }) => s + h.heldShare, 0) / measured.length;
   const perPicture = median(slides.map(({ h }) => h.secondsPerPicture));
   const metrics = { videosWithFrames: usable.length, slideshowVideos: slides.length, slideshowShare: round(share), meanHeldShare: round(meanHeld), medianSecondsPerPicture: round(perPicture, 1) };
-  const found = t("stills.found", { k: slides.length, n: usable.length });
+  const found = slides.length ? t("stills.found", { k: slides.length, n: usable.length }) : t("stills.none", { n: usable.length });
   const pace = t("stills.pace", { s: Math.round(perPicture) });
   const held = (h: Held) => t("stills.held", { pct: Math.round(h.heldShare * 100), n: h.distinct });
   if (genre === "music") {
@@ -93,7 +93,8 @@ export function checkStills(videos: Video[], config: Config, genre?: string): Ch
       ...base,
       level: "info",
       strength: null,
-      summary: `${found}${slides.length ? ` (${pace})` : ""}. ${t("stills.calibrating")}`,
+      // No calibration sentence here: the report's calibration label and the creator view's trust sentence say it once.
+      summary: `${found}${slides.length ? ` (${pace})` : ""}.`,
       evidence: listed.map(({ v, h }) => ({ ref: v.id, label: v.title, detail: held(h) })),
       metrics,
     };
@@ -112,7 +113,7 @@ export function checkStills(videos: Video[], config: Config, genre?: string): Ch
     ...base,
     level,
     strength,
-    summary: level === "pass" ? t("stills.below", { found }) : `${found} (${pace}).`,
+    summary: level === "pass" ? (slides.length ? t("stills.below", { found }) : `${found}.`) : `${found} (${pace}).`,
     fix:
       level === "pass"
         ? undefined

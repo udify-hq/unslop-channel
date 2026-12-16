@@ -72,10 +72,10 @@ test("a reused outline in fetched captions is Low risk, never High risk; from th
   const fetched = auditChannel(snap).signals.find((s) => s.id === "script-repetition")!;
   assert.equal(fetched.level, "review");
   assert.ok(auditChannelInternal(snap).strengths["script-repetition"]! > 40);
-  assert.match(fetched.summary, /shown as Low risk, not High risk/);
+  assert.match(fetched.summary, /so Low risk at most/);
   const own = auditChannel({ ...snap, videos: snap.videos.map((v) => ({ ...v, transcriptSource: v.transcript ? ("file" as const) : undefined })) }).signals.find((s) => s.id === "script-repetition")!;
   assert.equal(own.level, "review");
-  assert.match(own.summary, /not backed by calibration yet/);
+  assert.match(own.summary, /until calibration backs this rule/);
 });
 
 test("when nothing can be read the script check says not measured, with the reason, and is never No flags", async () => {

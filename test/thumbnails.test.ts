@@ -82,7 +82,7 @@ test("look-alike thumbnails can never be High risk, even when every one matches"
   const r = checkThumbnails(videos(all), DEFAULT_CONFIG, "fail");
   assert.equal(r.level, "review");
   assert.ok(r.strength! > 40);
-  assert.match(r.summary, /scripts behind them also repeat/);
+  assert.match(r.summary, /their scripts repeat too/);
   // On their own they are Low risk and no more.
   const snapshot: ChannelSnapshot = {
     channel: { id: "UCfictionalThumbs00000000", title: "Fictional" },
@@ -106,7 +106,7 @@ test("false positive guard: a few look-alikes below the threshold pass, and diff
   const few = [...Array.from({ length: 3 }, (_, i) => hashOf(template(i))), ...BACKGROUNDS.map((_, i) => hashOf(branded(i)))];
   const below = checkThumbnails(videos(few), DEFAULT_CONFIG);
   assert.equal(below.level, "pass");
-  assert.match(below.summary, /3 of 11 recent thumbnails share one layout, below the threshold/);
+  assert.match(below.summary, /3 of 11 recent thumbnails share one layout, not enough to flag/);
   const many = [...Array.from({ length: 9 }, (_, i) => hashOf(template(i))), ...BACKGROUNDS.slice(0, 3).map((_, i) => hashOf(branded(i)))];
   const cleared = checkThumbnails(videos(many), DEFAULT_CONFIG, "pass");
   assert.equal(cleared.level, "info");

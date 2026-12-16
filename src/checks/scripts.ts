@@ -104,7 +104,9 @@ export function checkScripts(docs: Doc[], config: Config): CheckResult {
     strength,
     summary:
       level === "pass"
-        ? t("scripts.pass", { k: alike, n: usable.length, pct: Math.round(meanNearest * 100) })
+        ? alike
+          ? t("scripts.pass", { k: alike, n: usable.length, pct: Math.round(meanNearest * 100) })
+          : t("scripts.none", { n: usable.length })
         : t("scripts.flagged", { k: alike, n: usable.length, pct: Math.round(meanNearest * 100) }),
     fix: level === "pass" ? undefined : t("scripts.fix"),
     evidence,

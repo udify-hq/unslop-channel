@@ -46,7 +46,7 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "pass",
-      "summary": "No title template is shared by three or more recent videos.",
+      "summary": "No title pattern repeats across 3 or more recent videos.",
       "evidence": [],
       "metrics": {
         "titles": 8,
@@ -65,7 +65,7 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "pass",
-      "summary": "No thumbnail layout is shared by three or more recent videos.",
+      "summary": "No thumbnail layout repeats across 3 or more recent videos.",
       "evidence": [],
       "metrics": {
         "thumbnails": 8,
@@ -113,7 +113,7 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "pass",
-      "summary": "0 of 8 scripts closely match another one. On average a script shares 0% of its phrasing with its closest sibling once names and numbers are masked.",
+      "summary": "No script closely matches another one (8 compared).",
       "evidence": [],
       "metrics": {
         "scripts": 8,
@@ -130,7 +130,7 @@
       "policyArea": "Generic or Repetitive Content; Spam policy (automated mass-production)",
       "kind": "measured",
       "level": "pass",
-      "summary": "Upload timing and descriptions do not look batch-produced.",
+      "summary": "Upload timing and descriptions don't look mass-produced.",
       "evidence": [],
       "metrics": {
         "videos": 8,
@@ -149,7 +149,7 @@
       "policyArea": "AI Personas Related to Sensitive Topics",
       "kind": "hard-rule",
       "level": "pass",
-      "summary": "No video pairs a sensitive topic with a claim of professional authority.",
+      "summary": "No video talks about a sensitive topic as if it were an expert.",
       "evidence": [],
       "metrics": {
         "videosOnSensitiveTopics": 0,
@@ -180,7 +180,7 @@
       "policyArea": "Bonus across all areas",
       "kind": "measured",
       "level": "info",
-      "summary": "Genre: not clear (neither the YouTube categories nor the words in the videos point to one genre). 8 of 8 descriptions cite sources; the About page says who makes the channel.",
+      "summary": "Genre: not clear (the categories and words of the videos don't point to one genre). 8 of 8 descriptions cite sources; the About page says who makes the channel.",
       "evidence": [
         {
           "ref": "orig0000007",
@@ -212,7 +212,7 @@
   "genre": {
     "genre": "unknown",
     "by": "none",
-    "reason": "neither the YouTube categories nor the words in the videos point to one genre"
+    "reason": "the categories and words of the videos don't point to one genre"
   },
   "limits": [
     "This report shows how closely the channel lines up with YouTube's published monetization policies. It is not a prediction, and only YouTube decides monetization.",

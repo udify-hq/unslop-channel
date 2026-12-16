@@ -21,14 +21,14 @@ test("chip per level, en and vi (spec 2)", () => {
 
 test("trust sentence only where calibration does not back a flag (spec 3)", () => {
   const row = (level: Level, calibration: CalibrationLabel) => trustNote({ level, calibration }, t);
-  assert.equal(row("review", "not-yet"), "This check is new and may be wrong.");
-  assert.equal(row("review", "early"), "This check is new and may be wrong.");
+  assert.equal(row("review", "not-yet"), "New check, may be wrong.");
+  assert.equal(row("review", "early"), "New check, may be wrong.");
   assert.equal(row("review", "policy-rule"), "");
   assert.equal(row("review", "backed"), "");
   assert.equal(row("fail", "backed"), "");
   assert.equal(row("info", "not-yet"), "");
   assert.equal(row("pass", "not-yet"), "");
-  assert.equal(row("info", "being-calibrated"), "Still in testing, not counted.");
+  assert.equal(row("info", "being-calibrated"), "In testing, not counted yet.");
   assert.equal(row("pass", "being-calibrated"), "");
   assert.equal(row("skipped", "being-calibrated"), "");
 });
@@ -36,9 +36,9 @@ test("trust sentence only where calibration does not back a flag (spec 3)", () =
 test("not checked: a plain reason, never a CLI flag (spec 5)", () => {
   assert.equal(whatWeSaw({ level: "skipped", summary: "Needs transcripts; found 0. Pass them with --transcripts.", skipReason: "no-transcripts" }, t), t("skip.no-transcripts"));
   assert.equal(whatWeSaw({ level: "skipped", summary: "Needs transcripts; found 0. Pass them with --transcripts." }, t), "Needs transcripts; found 0.");
-  assert.equal(whatWeSaw({ level: "review", calibration: "not-yet", summary: "3 of 30 titles share a pattern." }, t), "3 of 30 titles share a pattern. This check is new and may be wrong.");
+  assert.equal(whatWeSaw({ level: "review", calibration: "not-yet", summary: "3 of 30 titles share a pattern." }, t), "3 of 30 titles share a pattern. New check, may be wrong.");
   const cap = t("channel.uncalibratedCap", { low: t("severity.low"), high: t("severity.high") });
-  assert.equal(whatWeSaw({ level: "review", calibration: "not-yet", summary: `12 of 12 thumbnails share a layout. ${cap}` }, t), "12 of 12 thumbnails share a layout. This check is new and may be wrong.");
+  assert.equal(whatWeSaw({ level: "review", calibration: "not-yet", summary: `12 of 12 thumbnails share a layout. ${cap}` }, t), "12 of 12 thumbnails share a layout. New check, may be wrong.");
   for (const k of Object.keys(en).filter((k) => k.startsWith("skip."))) for (const l of LANGS) assert.doesNotMatch(translator(l).t(k as MsgKey), /--/);
 });
 

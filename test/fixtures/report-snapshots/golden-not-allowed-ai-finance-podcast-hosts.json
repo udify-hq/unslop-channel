@@ -40,17 +40,17 @@
           {
             "ref": "gaf0000003 + gaf0000004",
             "label": "\"Three Stocks We Are Buying This Week\" and \"Passive Income: Our Exact Portfolio\"",
-            "detail": "43% of masked 5-word sequences are shared"
+            "detail": "43% of 5-word phrases shared, names and numbers hidden"
           },
           {
             "ref": "gaf0000003 + gaf0000005",
             "label": "\"Three Stocks We Are Buying This Week\" and \"Is Bitcoin Going to Double?\"",
-            "detail": "43% of masked 5-word sequences are shared"
+            "detail": "43% of 5-word phrases shared, names and numbers hidden"
           },
           {
             "ref": "gaf0000001 + gaf0000003",
             "label": "\"Retire Ten Years Early With This Move\" and \"Three Stocks We Are Buying This Week\"",
-            "detail": "42% of masked 5-word sequences are shared"
+            "detail": "42% of 5-word phrases shared, names and numbers hidden"
           }
         ]
       },
@@ -99,7 +99,7 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "pass",
-      "summary": "No title template is shared by three or more recent videos.",
+      "summary": "No title pattern repeats across 3 or more recent videos.",
       "evidence": [],
       "metrics": {
         "titles": 6,
@@ -163,33 +163,33 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "review",
-      "summary": "6 of 6 scripts read like another one with the subject swapped. On average a script shares 42% of its phrasing with its closest sibling once names and numbers are masked. Shown as Low risk, not High risk: this rule is not backed by calibration yet. It still needs fixing.",
+      "summary": "6 of 6 scripts read like another one with only the subject swapped (on average 42% of the wording is shared with the closest one). Capped at Low risk until calibration backs this rule. Still worth fixing.",
       "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.",
       "evidence": [
         {
           "ref": "gaf0000003 + gaf0000004",
           "label": "\"Three Stocks We Are Buying This Week\" and \"Passive Income: Our Exact Portfolio\"",
-          "detail": "43% of masked 5-word sequences are shared"
+          "detail": "43% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gaf0000003 + gaf0000005",
           "label": "\"Three Stocks We Are Buying This Week\" and \"Is Bitcoin Going to Double?\"",
-          "detail": "43% of masked 5-word sequences are shared"
+          "detail": "43% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gaf0000001 + gaf0000003",
           "label": "\"Retire Ten Years Early With This Move\" and \"Three Stocks We Are Buying This Week\"",
-          "detail": "42% of masked 5-word sequences are shared"
+          "detail": "42% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gaf0000002 + gaf0000003",
           "label": "\"The Mortgage Mistake Costing You Thousands\" and \"Three Stocks We Are Buying This Week\"",
-          "detail": "42% of masked 5-word sequences are shared"
+          "detail": "42% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gaf0000004 + gaf0000005",
           "label": "\"Passive Income: Our Exact Portfolio\" and \"Is Bitcoin Going to Double?\"",
-          "detail": "42% of masked 5-word sequences are shared"
+          "detail": "42% of 5-word phrases shared, names and numbers hidden"
         }
       ],
       "metrics": {
@@ -208,7 +208,7 @@
       "policyArea": "Generic or Repetitive Content; Spam policy (automated mass-production)",
       "kind": "measured",
       "level": "pass",
-      "summary": "83% of descriptions say nothing specific to their video. Daily batches and boilerplate descriptions are notes only: they do not count toward a flag.",
+      "summary": "83% of descriptions say nothing specific about their video. Same-day batches and template descriptions are notes only, not a flag.",
       "evidence": [],
       "metrics": {
         "videos": 6,
@@ -227,7 +227,7 @@
       "policyArea": "AI Personas Related to Sensitive Topics",
       "kind": "hard-rule",
       "level": "fail",
-      "summary": "6 video(s) pair a health, legal, financial or political topic with a claim of professional authority.",
+      "summary": "6 video(s) talk about health, law, money or politics as if they were an expert.",
       "fix": "Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.",
       "evidence": [
         {
@@ -286,7 +286,7 @@
       "policyArea": "Bonus across all areas",
       "kind": "measured",
       "level": "info",
-      "summary": "Genre: not clear (neither the YouTube categories nor the words in the videos point to one genre). 0 of 6 descriptions cite sources; the About page is empty or very short. Pass --genre factual if this channel explains real events, so that missing sources are pointed out.",
+      "summary": "Genre: not clear (the categories and words of the videos don't point to one genre). 0 of 6 descriptions cite sources; the About page is empty or very short. If this channel explains real events, pass --genre factual to check its sources.",
       "fix": "List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review.",
       "evidence": [],
       "metrics": {
@@ -338,17 +338,17 @@
         {
           "ref": "gaf0000003 + gaf0000004",
           "label": "\"Three Stocks We Are Buying This Week\" and \"Passive Income: Our Exact Portfolio\"",
-          "detail": "43% of masked 5-word sequences are shared"
+          "detail": "43% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gaf0000003 + gaf0000005",
           "label": "\"Three Stocks We Are Buying This Week\" and \"Is Bitcoin Going to Double?\"",
-          "detail": "43% of masked 5-word sequences are shared"
+          "detail": "43% of 5-word phrases shared, names and numbers hidden"
         },
         {
           "ref": "gaf0000001 + gaf0000003",
           "label": "\"Retire Ten Years Early With This Move\" and \"Three Stocks We Are Buying This Week\"",
-          "detail": "42% of masked 5-word sequences are shared"
+          "detail": "42% of 5-word phrases shared, names and numbers hidden"
         }
       ]
     },
@@ -365,7 +365,7 @@
   "genre": {
     "genre": "unknown",
     "by": "none",
-    "reason": "neither the YouTube categories nor the words in the videos point to one genre"
+    "reason": "the categories and words of the videos don't point to one genre"
   },
   "limits": [
     "This report shows how closely the channel lines up with YouTube's published monetization policies. It is not a prediction, and only YouTube decides monetization.",

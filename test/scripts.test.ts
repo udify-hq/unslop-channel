@@ -22,6 +22,8 @@ test("independently written scripts pass", () => {
   const r = checkScripts(docsOf("original-channel.json"), DEFAULT_CONFIG);
   assert.equal(r.level, "pass");
   assert.ok(Number(r.metrics.maxPairSimilarity) < cfg.review);
+  assert.equal(r.summary, "No script closely matches another one (8 compared).");
+  assert.equal(checkScripts(docsOf("original-channel.json"), { ...DEFAULT_CONFIG, lang: "vi" }).summary, "Không kịch bản nào quá giống kịch bản khác (đã so 8 bản).");
 });
 
 test("false positive guard: a shared intro and outro does not count as repetition", () => {

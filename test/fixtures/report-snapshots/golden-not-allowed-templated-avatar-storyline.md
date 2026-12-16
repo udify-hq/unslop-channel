@@ -13,23 +13,23 @@ Most serious: same title pattern.
    - Abandoned Foal Rescued From the Storm Will Make You Cry
    - Abandoned Baby Seal Rescued From the Storm Will Make You Cry
 2. **Same script, new topic** (Low risk, measured): Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.
-   - "Abandoned Baby Elephant Rescued From the Storm Will Make You Cry" and "Abandoned Baby Seal Rescued From the Storm Will Make You Cry" (47% of masked 5-word sequences are shared)
-   - "Abandoned Puppy Rescued From the Storm Will Make You Cry" and "Abandoned Kitten Rescued From the Storm Will Make You Cry" (44% of masked 5-word sequences are shared)
-   - "Abandoned Puppy Rescued From the Storm Will Make You Cry" and "Abandoned Fawn Rescued From the Storm Will Make You Cry" (44% of masked 5-word sequences are shared)
+   - "Abandoned Baby Elephant Rescued From the Storm Will Make You Cry" and "Abandoned Baby Seal Rescued From the Storm Will Make You Cry" (47% of 5-word phrases shared, names and numbers hidden)
+   - "Abandoned Puppy Rescued From the Storm Will Make You Cry" and "Abandoned Kitten Rescued From the Storm Will Make You Cry" (44% of 5-word phrases shared, names and numbers hidden)
+   - "Abandoned Puppy Rescued From the Storm Will Make You Cry" and "Abandoned Fawn Rescued From the Storm Will Make You Cry" (44% of 5-word phrases shared, names and numbers hidden)
 
 ## Every rule, with what was found
 
 | Rule | Result | Calibration | What was found |
 |---|---|---|---|
-| Same title pattern | Low risk | Not calibrated yet | 8 of 8 recent titles share one template, and the scripts behind them also repeat. Shown as Low risk, not High risk: this rule is not backed by calibration yet. It still needs fixing. |
+| Same title pattern | Low risk | Not calibrated yet | 8 of 8 recent titles share one template, and their scripts repeat too. Capped at Low risk until calibration backs this rule. Still worth fixing. |
 | Look-alike thumbnails | Not measured | Early signal | Needs the thumbnails of at least 5 videos; read 0. |
 | Same shots reused | Not measured | Not calibrated yet | Needs preview frames of at least 5 videos; read 0. |
 | Mostly still images | Not measured | Being calibrated | Needs preview frames of at least 5 videos longer than a minute; read 0. |
-| Same script, new topic | Low risk | Not calibrated yet | 8 of 8 scripts read like another one with the subject swapped. On average a script shares 45% of its phrasing with its closest sibling once names and numbers are masked. Shown as Low risk, not High risk: this rule is not backed by calibration yet. It still needs fixing. |
-| Mass-produced uploads | No flags | Backed by calibration | Upload timing and descriptions do not look batch-produced. |
-| Expert claims on sensitive topics | No flags | Policy rule | No video pairs a sensitive topic with a claim of professional authority. |
+| Same script, new topic | Low risk | Not calibrated yet | 8 of 8 scripts read like another one with only the subject swapped (on average 45% of the wording is shared with the closest one). Capped at Low risk until calibration backs this rule. Still worth fixing. |
+| Mass-produced uploads | No flags | Backed by calibration | Upload timing and descriptions don't look mass-produced. |
+| Expert claims on sensitive topics | No flags | Policy rule | No video talks about a sensitive topic as if it were an expert. |
 | Viewers complain | Not measured | Not calibrated yet | Needs at least 5 videos with 5 or more public comments; read 0. |
-| Signs of real human work | Info | - | Genre: story (words like "story" in 8 of 8 sampled videos). 0 of 8 descriptions cite sources; the About page is empty or very short. Sources are not expected for this genre, so this is not counted against the channel. |
+| Signs of real human work | Info | - | 0 of 8 descriptions cite sources; the About page is empty or very short. A story channel doesn't need them (words like "story" in 8 of 8 videos). |
 
 ## Limits
 
