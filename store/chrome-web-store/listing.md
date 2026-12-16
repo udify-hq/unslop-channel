@@ -1,8 +1,30 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.3. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.5. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.3 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.3) (`manifest.json` at the zip root).
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.5 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.5) (`manifest.json` at the zip root). 0.6.5 asks for no new permission.
+
+## What's new in 0.6.5
+
+The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.5
+• The panel shows the channel's profile picture beside its name.
+• Shorts and long videos are checked separately, so daily Shorts no longer hide what is happening on the long videos.
+• Shorter, plainer explanations: each row says what was found first.
+• Each fix names the YouTube policy area it falls under, and a channel that needs fixing gets YouTube's published steps for after demonetization.
+• Fixed: "Couldn't read enough comments" no longer sticks after one failed read; Check again now reads them again.
+```
+
+```
+Có gì mới ở 0.6.5
+• Bảng hiện ảnh đại diện của kênh cạnh tên kênh.
+• Shorts và video dài được kiểm riêng, nên Shorts đăng hằng ngày không còn che mất tình trạng của video dài.
+• Lời giải thích ngắn và dễ hiểu hơn: mỗi dòng nói phát hiện trước.
+• Mỗi cách sửa ghi rõ thuộc nhóm chính sách nào của YouTube, và kênh cần sửa có thêm các bước YouTube công bố cho kênh đã bị tắt kiếm tiền.
+• Đã sửa: "Chưa đọc được đủ bình luận" không còn bị kẹt sau một lần đọc lỗi; bấm Kiểm lại sẽ đọc lại.
+```
 
 ## Account
 
