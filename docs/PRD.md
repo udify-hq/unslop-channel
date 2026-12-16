@@ -2,7 +2,7 @@
 
 Status: living document. Describes version 0.2.0 as shipped and the requirements for what comes next. The order of upcoming work is in [ROADMAP.md](../ROADMAP.md).
 
-Last updated: 2026-12-07.
+Last updated: 2026-12-16.
 
 ## 1. Summary
 
@@ -88,7 +88,7 @@ Question answered: "Is this channel at risk of losing monetization?"
 
 | Signal | Policy area | Type | Highest severity | Basis in policy |
 |---|---|---|---|---|
-| Title templating: shared templates, several small templates added together, repeated segments and suffixes, exact duplicate titles | Generic or Repetitive Content | measured | A note by itself; Low risk when thumbnails are flagged too; Low risk at most, also when scripts repeat too (not calibrated yet) | Weak |
+| Title templating: shared templates, several small templates added together, repeated segments and suffixes, exact duplicate titles. The finding says whether each title in the template names a different subject or differs only by a number; neither sentence changes the level (#170) | Generic or Repetitive Content | measured | A note by itself; Low risk when thumbnails are flagged too; Low risk at most, also when scripts repeat too (not calibrated yet) | Weak |
 | Look-alike thumbnails: one picture reused across videos with small changes, compared by perceptual hash | Generic or Repetitive Content | measured | A note by itself; Low risk at most, when titles are flagged too or scripts repeat; cleared when the scripts differ | Weak |
 | Reused footage: shots shared between the channel's own videos, measured on the preview frames YouTube shows over the progress bar (one frame every 1 to 10 seconds) | Reused Content, Generic or Repetitive Content | measured | A note by itself; Low risk at most, with another weak signal or repeating scripts | Medium for the policy, weak for the numbers |
 | Still frames: videos that are mostly held pictures, one after another, on the same preview frames (#71) | Generic or Repetitive Content | measured | Info, "being calibrated": never changes the result. When calibration supports scoring, a note by itself and Low risk at most | Weak |
