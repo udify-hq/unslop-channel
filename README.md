@@ -6,7 +6,7 @@
 
 **Catch what would get a faceless or AI-assisted YouTube channel demonetized, before you publish.**
 
-[![Two Unslop HTML reports for fictional channels, side by side: on the left, Needs fixing · 1 high risk, 3 low risk, Fix first: mass-production patterns, 4 of 5 measured rules flagged, with the first fix and the videos behind it; on the right, No flags on 5 measured rules, nothing to fix first. Each lists every rule with how far calibration backs it](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/hero.png)](#what-you-get)
+[![Two Unslop HTML reports for fictional channels, side by side: on the left, Needs fixing · 4 low risk, Fix first: same script, new topic, 4 of 5 measured rules flagged, with the first fix and the videos behind it; on the right, No flags on 5 measured rules, nothing to fix first. Each lists every rule with how far calibration backs it](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/hero.png)](#what-you-get)
 
 For faceless channels, AI avatar channels, and on-camera creators who use AI for scripts, visuals or voice. YouTube does not ban faceless channels, AI voices, AI visuals or AI avatars. It refuses to monetize channels whose videos are interchangeable, lean on a repeated formula, or reuse material without adding anything. Unslop checks your channel and each video draft against those published policies, and tells you the three things to fix first, with the evidence.
 
@@ -225,7 +225,7 @@ To make your agent run the gate without being asked, paste [examples/AGENTS-snip
 
 ## Browser extension
 
-![The Unslop side panel open next to a fictional channel page: Needs fixing, 4 of 5 measured rules flagged, 1 high risk and 3 low risk, Fix first: Mass-production patterns, then the first rules with their results](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-panel.png)
+![The Unslop side panel open next to a fictional channel page: Needs fixing, 4 of 5 measured rules flagged, 4 low risk, Fix first: Same script, new topic, then the first rules with their results](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-panel.png)
 
 The same check, in Chrome, Edge and Firefox, when you do not want a terminal. A toolbar button opens a side panel (a sidebar in Firefox). On a YouTube channel or video page, **Check this channel** runs the check in your browser. The report matches the CLI for the same data. The extension does not post, like, comment or sign in, and the requests it sends itself omit cookies. To read transcripts, it opens each sampled video (about 12) in a background tab, muted and paused, one at a time, and reads the page's own "Show transcript" panel; the tab closes when done. Firefox does not draw a page in a background tab, so there each video opens in a small muted window that does not take focus, for about 10 seconds, and the panel says so before the check. That tab or window is a normal one: it uses your YouTube session if you are signed in, and may add the videos to your watch history or count a view, as when you open them yourself. Script repetition is Low risk at most, as in the CLI, until calibration backs it.
 

@@ -6,7 +6,7 @@
 
 **Phát hiện những thứ có thể khiến kênh YouTube faceless hoặc kênh có dùng AI bị tắt kiếm tiền, trước khi bạn đăng video.**
 
-[![Hai báo cáo HTML của Unslop cho hai kênh hư cấu, đặt cạnh nhau: bên trái là Needs fixing · 1 high risk, 3 low risk, Fix first: mass-production patterns, 4 trong 5 quy tắc đã đo báo lỗi, kèm việc cần sửa đầu tiên và các video liên quan; bên phải là No flags trên 5 quy tắc đã đo, không có gì cần sửa trước. Mỗi báo cáo liệt kê từng quy tắc và cho biết hiệu chỉnh ủng hộ quy tắc đó đến đâu](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/hero.png)](#bạn-nhận-được-gì)
+[![Hai báo cáo HTML của Unslop cho hai kênh hư cấu, đặt cạnh nhau: bên trái là Needs fixing · 4 low risk, Fix first: same script, new topic, 4 trong 5 quy tắc đã đo báo lỗi, kèm việc cần sửa đầu tiên và các video liên quan; bên phải là No flags trên 5 quy tắc đã đo, không có gì cần sửa trước. Mỗi báo cáo liệt kê từng quy tắc và cho biết hiệu chỉnh ủng hộ quy tắc đó đến đâu](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/hero.png)](#bạn-nhận-được-gì)
 
 Dành cho kênh faceless, kênh dùng avatar AI, và cả những nhà sáng tạo lên hình nhưng dùng AI để viết kịch bản, làm hình ảnh hoặc giọng đọc. YouTube không cấm kênh faceless, giọng AI, hình ảnh AI hay avatar AI. YouTube từ chối bật kiếm tiền cho những kênh có các video na ná nhau, dựa vào một công thức lặp đi lặp lại, hoặc dùng lại nội dung mà không thêm gì của mình. Unslop đối chiếu kênh của bạn và từng bản nháp video với các chính sách đã công bố đó, rồi chỉ ra ba việc cần sửa trước, kèm bằng chứng.
 
@@ -228,7 +228,7 @@ Muốn agent tự chạy gate mà không cần bạn nhắc, hãy dán [examples
 
 ## Tiện ích trình duyệt
 
-![Side panel của Unslop mở cạnh trang một kênh hư cấu: Needs fixing, 4 trong 5 quy tắc đã đo báo lỗi, 1 rủi ro cao và 3 rủi ro thấp, Fix first: Mass-production patterns, rồi các quy tắc đầu tiên kèm kết quả](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-panel.png)
+![Side panel của Unslop mở cạnh trang một kênh hư cấu: Needs fixing, 4 trong 5 quy tắc đã đo báo lỗi, 4 rủi ro thấp, Fix first: Same script, new topic, rồi các quy tắc đầu tiên kèm kết quả](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-panel.png)
 
 Vẫn là lần kiểm tra đó, nhưng chạy trên Chrome, Edge và Firefox, cho lúc bạn không muốn mở terminal. Nút trên thanh công cụ mở side panel (trên Firefox là sidebar). Ở trang kênh hoặc trang video YouTube, nút **Check this channel** chạy kiểm tra ngay trong trình duyệt của bạn. Với cùng dữ liệu, báo cáo khớp với báo cáo của CLI. Tiện ích không đăng bài, không bấm thích, không bình luận, không đăng nhập, và các request do chính tiện ích gửi đi không kèm cookie. Để đọc transcript, tiện ích mở từng video trong mẫu (khoảng 12 video) ở một tab nền, đã tắt tiếng và tạm dừng, mỗi lần một tab, rồi đọc khung "Show transcript" của chính trang đó; tab tự đóng khi đọc xong. Tab đó là một tab bình thường: nếu bạn đang đăng nhập YouTube thì tab dùng phiên đăng nhập của bạn, và có thể thêm các video đó vào lịch sử xem hoặc được tính là một lượt xem, giống như khi bạn tự mở. Kịch bản lặp lại tối đa là Rủi ro thấp, giống CLI, cho tới khi được hiệu chỉnh.
 

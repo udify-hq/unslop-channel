@@ -1,12 +1,26 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.5. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.6. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.5 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.5) (`manifest.json` at the zip root). 0.6.5 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.6 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.6) (`manifest.json` at the zip root). 0.6.6 asks for no new permission.
 
-## What's new in 0.6.5
+## What's new in 0.6.6
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.6
+• Fewer false alarms: posting several videos close together is Low risk at most, never High risk on its own. A channel YouTube reinstated was flagged High risk for this alone.
+• A "same title pattern" finding now says what changes inside the pattern: a different subject in each title, or only a number.
+```
+
+```
+Có gì mới ở 0.6.6
+• Bớt báo nhầm: đăng nhiều video sát nhau giờ cao nhất là Rủi ro thấp, không còn tự nó ra Rủi ro cao. Một kênh được YouTube bật lại kiếm tiền từng bị báo Rủi ro cao chỉ vì điều này.
+• Khi báo tiêu đề cùng khuôn, Unslop nói rõ phần nào thay đổi trong khuôn: mỗi tiêu đề một chủ đề khác, hay chỉ khác con số.
+```
+
+### 0.6.5
 
 ```
 New in 0.6.5
