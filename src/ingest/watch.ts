@@ -18,6 +18,8 @@ export interface WatchPage {
   captionTracks: { language: string; auto: boolean; needsToken: boolean; url?: string }[];
   /** The player says it will not play the video here (a sign-in or bot check): the page then lists no captions, whatever the video has. */
   notPlayable?: true;
+  /** The player shows YouTube's "confirm you're not a bot" check: no details, captions or preview frames, but the comments section is still there. */
+  botCheck?: true;
   storyboardSpec?: string;
   /** Token for the first page of comments, when comments are open. */
   commentsToken?: string;
@@ -46,14 +48,28 @@ function commentsTurnedOff(data: unknown): boolean {
 export function parseWatchPage(id: string, html: string): WatchPage | undefined {
   const player = obj(jsonAfter(html, "var ytInitialPlayerResponse = "));
   const details = obj(player.videoDetails);
-  if (!details.videoId) return undefined;
-  const micro = obj(obj(player.microformat).playerMicroformatRenderer);
-  const published = text(micro.publishDate) ?? text(micro.uploadDate);
-  const status = text(obj(player.playabilityStatus).status);
-  const tracks = obj(obj(player.captions).playerCaptionsTracklistRenderer).captionTracks;
   const data = jsonAfter(html, "var ytInitialData = ");
   const section = findAll(data, "itemSectionRenderer").find((s) => obj(s).sectionIdentifier === "comment-item-section");
   const commentsToken = section ? tokensIn(section)[0] : undefined;
+  const playability = obj(player.playabilityStatus);
+  if (!details.videoId) {
+    // Behind YouTube's bot check the player carries no video details, but the page keeps its comments section,
+    // and the comments request still answers. Keep what the page has instead of dropping the video (2026-12-16).
+    if (!data || playability.status === undefined || playability.status === "OK") return undefined;
+    return {
+      id,
+      captionTracks: [],
+      notPlayable: true,
+      ...(/not a bot/i.test(text(playability.reason) ?? "") ? { botCheck: true as const } : {}),
+      commentsToken,
+      ...(!commentsToken && commentsTurnedOff(data) ? { commentsOff: true as const } : {}),
+      config: pageConfig(html),
+    };
+  }
+  const micro = obj(obj(player.microformat).playerMicroformatRenderer);
+  const published = text(micro.publishDate) ?? text(micro.uploadDate);
+  const status = text(playability.status);
+  const tracks = obj(obj(player.captions).playerCaptionsTracklistRenderer).captionTracks;
   return {
     id,
     title: text(details.title),

@@ -414,3 +414,30 @@ test("comments cache: an empty read is not kept, so the next run reads that vide
     assert.equal(b.videos.filter((v) => (v.comments?.length ?? 0) >= 5).length, 5);
   });
 });
+
+// YouTube's bot check: the player says "Sign in to confirm you're not a bot" and carries no video details,
+// but the page still has its comments section, and the comments request still answers (seen live on 2026-12-16).
+const botChecked = (i: number) =>
+  page(
+    { contents: [{ itemSectionRenderer: { sectionIdentifier: "comment-item-section", contents: [more(`comments-${i}`)] } }] },
+    { playabilityStatus: { status: "LOGIN_REQUIRED", reason: "Sign in to confirm you’re not a bot" } },
+  );
+
+test("watch page behind YouTube's bot check: the comments token is kept and the page is marked not playable", () => {
+  const w = parseWatchPage(vid(4), botChecked(4))!;
+  assert.ok(w, "the page is not thrown away");
+  assert.equal(w.id, vid(4));
+  assert.equal(w.commentsToken, "comments-4");
+  assert.equal(w.notPlayable, true);
+  assert.equal(w.botCheck, true);
+  assert.equal(w.storyboardSpec, undefined);
+  assert.equal(parseWatchPage(vid(4), "<html>not a video page</html>"), undefined);
+});
+
+test("comments are read for sampled videos whose player shows the bot check, and the report says YouTube showed it", async () => {
+  const { fetcher } = stub({ "watch?v=": () => ({ status: 200, body: botChecked(0) }) });
+  const snap = await fetchChannel(CH, { fetcher, history: true, frames: true, comments: true, cache: false, recentVideos: 5, mostViewedVideos: 0, imageFetcher: null });
+  assert.equal(snap.videos.filter((v) => (v.comments?.length ?? 0) >= 5).length, 5);
+  assert.match(snap.notes!.join(" "), /5 of 5 video pages showed YouTube's "confirm you're not a bot" check/);
+  assert.match(snap.incomplete!.join(" "), /not a bot" check/);
+});
