@@ -163,7 +163,7 @@ canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;margin-bottom:6px}
 .opt{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.opt input{width:20px;height:20px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.posts{margin-top:12px;gap:8px}.posts .btn{min-height:38px;padding:0 12px;font-size:14px}.postto{flex-basis:100%;font-size:14px;font-weight:600}
+.posts{margin-top:18px;gap:8px}.posts .btn{padding:0 14px}.postto{flex-basis:100%;font-size:15px;font-weight:600}
 .note{font-size:14px;color:var(--mut)}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -290,7 +290,6 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 <label class="opt"><input type="checkbox" id="o-read" checked> ${t("html.share.read")}</label>
 <label class="opt"><input type="checkbox" id="o-rules" checked> ${t("html.share.rules")}</label>
 <label class="opt"><input type="checkbox" id="o-fix" checked> ${t("html.share.fix")}</label></fieldset>
-<div class="acts"><button class="btn" id="share" type="button">${t("html.share.button")}</button></div>
 <div class="acts posts" role="group" aria-label="${t("html.share.postTo")}"><span class="postto">${t("html.share.postTo")}</span>${NETWORKS.map((n) => `<button class="btn ghost" id="post-${n}" data-net="${n}" type="button">${NETWORK_NAME[n]}</button>`).join("")}</div>
 <p class="note">${t("html.share.postHint")}</p>
 <p class="toast" id="sharetoast" role="status"></p>
@@ -308,9 +307,6 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const viaParent=msg=>new Promise(res=>{if(window.parent===window)return res(null);const id=String(Math.random()).slice(2);let took=false;const on=e=>{if(e.source!==window.parent||!e.data||e.data.unslopReply!==id)return;if(e.data.result==="pending"){took=true;return}removeEventListener("message",on);res(e.data.result)};addEventListener("message",on);window.parent.postMessage(Object.assign({unslopAsk:id},msg),"*");setTimeout(()=>{if(!took){removeEventListener("message",on);res(null)}},800)});
 const copyLocal=t=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);
 const copy=(t,el)=>viaParent({copy:t}).then(r=>r===null?copyLocal(t):r==="copied").then(ok=>{el.textContent=ok?${q(t("html.js.copied"))}:${q(t("html.js.copyBlocked"))}});
-// One press: the system share sheet with the card and the post text; where there is none, save the card and copy the text.
-const shareLocal=async(b,txt,name)=>{const f=new File([b],name,{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return"shared"}catch(e){if(e&&e.name==="AbortError")return"cancelled"}}let saved=false;try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}const copied=await copyLocal(txt);return saved?(copied?"saved-copied":"saved"):(copied?"copied":"failed")};
-const SAID={shared:${q(t("html.js.shared"))},cancelled:"","saved-copied":${q(t("html.js.savedCopied"))},saved:${q(t("html.js.saved"))},copied:${q(t("html.js.copiedNoSave"))},failed:${q(t("html.js.saveBlocked"))}};
 // "Post to": copy the card as one image (a paste then adds one picture), then open that network's new post.
 const COMPOSE=${JSON.stringify(COMPOSE)},NETNAME=${JSON.stringify(NETWORK_NAME)};
 const composeUrl=(n,t)=>COMPOSE[n].endsWith("=")?COMPOSE[n]+encodeURIComponent(t):COMPOSE[n];
@@ -323,8 +319,7 @@ const opt=k=>$("o-"+k).checked;
 const draw=()=>drawCard($("card"),D,opt);
 ["name","read","rules","fix"].forEach(k=>$("o-"+k).addEventListener("change",draw));
 const postText=()=>{const l=[(opt("name")?D.name:${q(t("html.myChannel"))})+": "+D.verdict+"."];if(opt("read"))l.push(${jsText(t, "html.card.checked", { n: "D.read.videos" })}+(D.read.scripts?${jsText(t, "html.card.scripts", { n: "D.read.scripts" })}:"")+(D.read.comments?${jsText(t, "html.post.comments", { n: "D.read.comments" })}:"")+".");if(opt("fix")&&D.fixing.length)l.push(${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })}+".");l.push(${q(t("html.post.footer"))});return l.join("\\n")};
-$("share").addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=SAID.failed;return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({share:{png:b,text:txt,filename:name}}).then(r=>r===null?shareLocal(b,txt,name):r).then(r=>{el.textContent=SAID[r]||""})},"image/png")});
-for(const n of Object.keys(COMPOSE)){const btn=$("post-"+n);if(btn)btn.addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=SAID.failed;return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({post:{net:n,png:b,text:txt,filename:name}}).then(r=>r===null?postLocal(n,b,txt,name):r).then(r=>{el.textContent=POSTED(r,n)})},"image/png")})}
+for(const n of Object.keys(COMPOSE)){const btn=$("post-"+n);if(btn)btn.addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=${q(t("html.js.saveBlocked"))};return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({post:{net:n,png:b,text:txt,filename:name}}).then(r=>r===null?postLocal(n,b,txt,name):r).then(r=>{el.textContent=POSTED(r,n)})},"image/png")})}
 draw();
 }
 </script>

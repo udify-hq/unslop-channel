@@ -1,17 +1,13 @@
 /**
- * Share and copy for the full report in a tab. The report runs in a sandboxed frame, where Chrome drops a
- * download and refuses the clipboard without an error, so the frame asks this page to do both. The steps
- * match the report's own script when it is opened as a file: the system share sheet when the browser has
- * one for files, otherwise save the card to downloads and copy the post text, all from one press.
+ * "Post to" and copy for the full report in a tab. The report runs in a sandboxed frame, where Chrome drops a
+ * download, refuses the clipboard without an error and sandboxes any tab it opens, so the frame asks this page
+ * to do them. The steps match the report's own script when it is opened as a file.
  */
 
 import { composeUrl, isNetwork, type Network } from "../src/share-targets.ts";
 
-export type ShareOutcome = "shared" | "cancelled" | "saved-copied" | "saved" | "copied" | "failed";
-
 /** What a frame may ask for. Anything else in a message is ignored. */
 export type FrameAsk =
-  | { id: string; share: { png: Blob; text: string; filename: string } }
   | { id: string; copy: string }
   | { id: string; post: { net: Network; png: Blob; text: string; filename: string } };
 
@@ -27,8 +23,6 @@ export function frameAsk(data: unknown): FrameAsk | undefined {
   const p = d.post as Record<string, unknown> | undefined;
   if (p && isNetwork(p.net) && isPng(p.png) && typeof p.text === "string")
     return { id, post: { net: p.net, png: p.png, text: p.text, filename: safeName(p.filename) } };
-  const s = d.share as Record<string, unknown> | undefined;
-  if (s && isPng(s.png) && typeof s.text === "string") return { id, share: { png: s.png, text: s.text, filename: safeName(s.filename) } };
   return undefined;
 }
 
@@ -36,7 +30,7 @@ const isPng = (v: unknown): v is Blob => typeof Blob !== "undefined" && v instan
 const safeName = (v: unknown) => (typeof v === "string" && FILENAME.test(v) ? v : "unslop.png");
 
 export interface ShareEnv {
-  navigator: Pick<Navigator, "clipboard"> & Partial<Pick<Navigator, "share" | "canShare">>;
+  navigator: Pick<Navigator, "clipboard">;
   /** Saves the file to downloads. Throws when it cannot. */
   save: (blob: Blob, filename: string) => void;
   /** The older copy path, used when the clipboard API refuses (for example "Document is not focused"). */
@@ -74,31 +68,6 @@ export function textareaCopy(doc: Document): (text: string) => boolean {
       box.remove();
     }
   };
-}
-
-/** One press of Share: the share sheet if there is one for files, else save the card and copy the text. */
-export async function shareCard(png: Blob, text: string, filename: string, env: ShareEnv): Promise<ShareOutcome> {
-  const nav = env.navigator;
-  const file = new File([png], filename, { type: "image/png" });
-  if (nav.share && nav.canShare?.({ files: [file] })) {
-    try {
-      await nav.share({ files: [file], text });
-      return "shared";
-    } catch (err) {
-      if (err instanceof Error && err.name === "AbortError") return "cancelled";
-      // The sheet failed for another reason (no target, activation gone): fall back to saving.
-    }
-  }
-  let saved = false;
-  try {
-    env.save(png, filename);
-    saved = true;
-  } catch {
-    saved = false;
-  }
-  const copied = await copyText(text, env);
-  if (saved) return copied ? "saved-copied" : "saved";
-  return copied ? "copied" : "failed";
 }
 
 /** Saves a file with an anchor click: extension pages may, and no downloads permission is needed. */

@@ -5,7 +5,7 @@
  */
 import { extensionApi } from "./browser.ts";
 import { LAST_REPORT_KEY, lastReportFromStorage } from "./report-download.ts";
-import { anchorSave, clipboardImage, copyText, frameAsk, openTab, postTo, shareCard, textareaCopy } from "./report-share.ts";
+import { anchorSave, clipboardImage, copyText, frameAsk, openTab, postTo, textareaCopy } from "./report-share.ts";
 
 const frame = document.getElementById("report-frame");
 const stored = extensionApi()
@@ -22,11 +22,10 @@ window.addEventListener("message", (event) => {
     reply("pending");
     const env = { navigator, save: anchorSave(document), legacyCopy: textareaCopy(document) };
     if ("copy" in ask) void copyText(ask.copy, env).then((ok) => reply(ok ? "copied" : "failed"));
-    else if ("post" in ask) {
+    else {
       const { net, png, text, filename } = ask.post;
       void postTo(net, png, text, filename, { save: env.save, copyImage: clipboardImage(document, navigator), open: openTab(window) }).then(reply);
     }
-    else void shareCard(ask.share.png, ask.share.text, ask.share.filename, env).then(reply);
     return;
   }
   if (!event.data?.unslopFrameReady) return;
