@@ -131,3 +131,14 @@ test("the extension page takes a post ask only for a known network and a PNG", (
   assert.equal(frameAsk({ unslopAsk: "2", post: { net: "https://evil.example/", png, text: "t" } }), undefined);
   assert.equal(frameAsk({ unslopAsk: "2", post: { net: "x", png: new Blob(["x"]), text: "t" } }), undefined);
 });
+
+test("without a pause the tab opens right after the copy; a fresh Open press may ask only to open a known network", async () => {
+  const calls: string[] = [];
+  const e: PostEnv = { copyImage: async () => { calls.push("copy"); }, save: () => {}, open: (u) => (calls.push(u), true) };
+  assert.equal(await postTo("threads", png, "hi", "unslop-2026-01-01.png", e), "posted");
+  assert.deepEqual(calls, ["copy", "https://www.threads.com/intent/post?text=hi"]);
+  const ask = frameAsk({ unslopAsk: "3", open: { net: "linkedin", text: "t" } });
+  assert.ok(ask && "open" in ask);
+  assert.deepEqual(ask.open, { net: "linkedin", text: "t" });
+  assert.equal(frameAsk({ unslopAsk: "3", open: { net: "javascript:alert(1)", text: "t" } }), undefined);
+});

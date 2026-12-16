@@ -163,7 +163,7 @@ canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;margin-bottom:6px}
 .opt{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.opt input{width:20px;height:20px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.guide{margin-top:12px;padding:14px 16px;border:2px solid var(--ink);border-radius:10px}.guide .gt{margin:0 0 6px;font-weight:700}.guide ol{margin:0;padding-left:20px;line-height:1.6}.guide kbd{font:inherit;font-weight:800;padding:1px 6px;border:1px solid currentColor;border-radius:5px}
+.guide{margin-top:12px;padding:14px 16px;border:2px solid var(--ink);border-radius:10px}.guide .gt{margin:0 0 6px;font-weight:700}.guide ol{margin:0;padding-left:20px;line-height:1.6}.guide .btn{margin-top:10px}.guide kbd{font:inherit;font-weight:800;padding:1px 6px;border:1px solid currentColor;border-radius:5px}
 .posts{margin-top:18px;gap:8px}.posts .btn{padding:0 14px}.postto{flex-basis:100%;font-size:15px;font-weight:600}
 .note{font-size:14px;color:var(--mut)}
 .tbl{overflow-x:auto}
@@ -294,7 +294,7 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 <div class="acts posts" role="group" aria-label="${t("html.share.postTo")}"><span class="postto">${t("html.share.postTo")}</span>${NETWORKS.map((n) => `<button class="btn ghost" id="post-${n}" data-net="${n}" type="button">${NETWORK_NAME[n]}</button>`).join("")}</div>
 <p class="note">${t("html.share.postHint")}</p>
 <p class="toast" id="sharetoast" role="status"></p>
-<div class="guide" id="pasteguide" hidden><p class="gt" id="guidetitle"></p><ol><li id="guidestep"></li><li id="guidepaste"></li></ol></div>
+<div class="guide" id="pasteguide" hidden><p class="gt" id="guidetitle"></p><ol><li id="guidestep"></li><li id="guidepaste"></li></ol><button class="btn" id="guideopen" type="button" hidden></button></div>
 <p class="note">${t("html.share.note")}</p></div></div></div></section>
 </main>
 <footer><div class="wrap">${esc(t("html.footer", { version: r.version }))} · <a href="${HOW_WE_CHECK_URL}" target="_blank" rel="noopener">${esc(t("html.howWeCheck"))}</a></div></footer>
@@ -324,7 +324,12 @@ const draw=()=>drawCard($("card"),D,opt);
 const postText=()=>{const l=[(opt("name")?D.name:${q(t("html.myChannel"))})+": "+D.verdict+"."];if(opt("read"))l.push(${jsText(t, "html.card.checked", { n: "D.read.videos" })}+(D.read.scripts?${jsText(t, "html.card.scripts", { n: "D.read.scripts" })}:"")+(D.read.comments?${jsText(t, "html.post.comments", { n: "D.read.comments" })}:"")+".");if(opt("fix")&&D.fixing.length)l.push(${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })}+".");l.push(${q(t("html.post.footer"))});return l.join("\\n")};
 const KEY=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?"⌘V":"Ctrl+V";
 const guide=n=>{const net=NETNAME[n];$("guidetitle").textContent=${jsText(t, "html.guide.title", { net: "net" })};$("guidestep").textContent=n==="facebook"?${q(t("html.guide.fb"))}:${q(t("html.guide.box"))};const parts=(${jsText(t, "html.guide.paste", { key: '"%KEY%"' })}).split("%KEY%");const li=$("guidepaste");li.textContent=parts[0];const k=document.createElement("kbd");k.textContent=KEY;li.append(k,parts[1]||"");$("pasteguide").hidden=false};
-for(const n of Object.keys(COMPOSE)){const btn=$("post-"+n);if(btn)btn.addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("pasteguide").hidden=true;$("card").toBlob(b=>{if(!b){el.textContent=${q(t("html.js.saveBlocked"))};return}const txt=postText(),name="unslop-"+D.date+".png";guide(n);el.textContent=POSTED("posted",n);viaParent({post:{net:n,png:b,text:txt,filename:name}}).then(r=>r===null?postLocal(n,b,txt,name):r).then(r=>{if(r==="posted")return;$("pasteguide").hidden=true;el.textContent=POSTED(r,n)})},"image/png")})}
+// When the browser did not let the tab open on its own (the pause outlasted the click), a fresh press opens it.
+let openNet=null;
+const showOpen=n=>{openNet=n;const net=NETNAME[n],b=$("guideopen");b.textContent=${jsText(t, "html.guide.open", { net: "net" })};b.hidden=false};
+const openLocal=(n,txt)=>{const w=window.open(composeUrl(n,txt),"_blank");if(!w)return"blocked";w.opener=null;return"opened"};
+$("guideopen").addEventListener("click",()=>{const n=openNet;if(!n)return;const txt=postText(),el=$("sharetoast");viaParent({open:{net:n,text:txt}}).then(r=>r===null?openLocal(n,txt):r).then(r=>{const net=NETNAME[n];if(r==="opened"){$("guideopen").hidden=true;el.textContent=""}else el.textContent=${jsText(t, "html.js.popupStillBlocked", { net: "net" })}})});
+for(const n of Object.keys(COMPOSE)){const btn=$("post-"+n);if(btn)btn.addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("pasteguide").hidden=true;$("guideopen").hidden=true;$("card").toBlob(b=>{if(!b){el.textContent=${q(t("html.js.saveBlocked"))};return}const txt=postText(),name="unslop-"+D.date+".png";guide(n);el.textContent=POSTED("posted",n);viaParent({post:{net:n,png:b,text:txt,filename:name}}).then(r=>r===null?postLocal(n,b,txt,name):r).then(r=>{if(r==="posted")return;if(r==="blocked"){showOpen(n);el.textContent=POSTED(r,n);return}$("pasteguide").hidden=true;el.textContent=POSTED(r,n)})},"image/png")})}
 draw();
 }
 </script>

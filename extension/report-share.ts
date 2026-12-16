@@ -9,7 +9,8 @@ import { composeUrl, isNetwork, type Network } from "../src/share-targets.ts";
 /** What a frame may ask for. Anything else in a message is ignored. */
 export type FrameAsk =
   | { id: string; copy: string }
-  | { id: string; post: { net: Network; png: Blob; text: string; filename: string } };
+  | { id: string; post: { net: Network; png: Blob; text: string; filename: string } }
+  | { id: string; open: { net: Network; text: string } };
 
 const FILENAME = /^unslop-\d{4}-\d{2}-\d{2}\.png$/;
 
@@ -20,6 +21,8 @@ export function frameAsk(data: unknown): FrameAsk | undefined {
   const id = d.unslopAsk;
   if (typeof id !== "string" || !id) return undefined;
   if (typeof d.copy === "string") return { id, copy: d.copy };
+  const o = d.open as Record<string, unknown> | undefined;
+  if (o && isNetwork(o.net) && typeof o.text === "string") return { id, open: { net: o.net, text: o.text } };
   const p = d.post as Record<string, unknown> | undefined;
   if (p && isNetwork(p.net) && isPng(p.png) && typeof p.text === "string")
     return { id, post: { net: p.net, png: p.png, text: p.text, filename: safeName(p.filename) } };
