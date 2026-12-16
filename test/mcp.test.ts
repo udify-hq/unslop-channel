@@ -17,7 +17,7 @@ test("the MCP server exposes the engine and returns the same verdicts as the CLI
 
   const text = (r: unknown) => ((r as { content: { text: string }[] }).content[0]!.text);
   const audit = JSON.parse(text(await client.callTool({ name: "audit_channel", arguments: { snapshotPath: path("channels/templated-channel.json") } })));
-  assert.equal(audit.overall.level, "fail");
+  assert.equal(audit.overall.level, "review");
 
   const gate = JSON.parse(text(await client.callTool({ name: "check_video_draft", arguments: { stage: "script", dir: path("drafts/good-draft") } })));
   assert.equal(gate.result, "pass");
@@ -51,7 +51,7 @@ test("audit_channel returns a summary, the report path and an inline view for ho
   assert.match(readFileSync(r.structuredContent.reportPath, "utf8"), /Share your result/);
   assert.match(r.content[1]!.text, /Full HTML report/);
   assert.ok(r.structuredContent.reportPath.endsWith(`-${(r.structuredContent.card as unknown as { date: string }).date}.html`));
-  assert.match(r.structuredContent.html, /Fix first: Mass-produced uploads/);
+  assert.match(r.structuredContent.html, /Fix first: Same script, new topic/);
   assert.doesNotMatch(r.structuredContent.html, /\/100|<script/i);
 
   const view = await client.readResource({ uri: "ui://unslop/report.html" });
@@ -77,7 +77,7 @@ test("audit_channel still returns the check when the report file cannot be writt
     const r = (await client.callTool({ name: "audit_channel", arguments: { snapshotPath: path("channels/templated-channel.json") } })) as { isError?: boolean; structuredContent?: unknown; content: { text: string }[] };
     assert.notEqual(r.isError, true);
     assert.equal(r.content.length, 1);
-    assert.equal(JSON.parse(r.content[0]!.text).overall.level, "fail");
+    assert.equal(JSON.parse(r.content[0]!.text).overall.level, "review");
     assert.equal(r.structuredContent, undefined);
   } finally {
     if (saved === undefined) delete process.env.TMPDIR;
@@ -143,8 +143,8 @@ test("lang on the MCP tools gives the words in that language and the same result
   // The inline view: each language copy copies, draws and speaks in its own language, whatever lang was asked.
   type View = { structuredContent: { cards: Record<string, { fixes: string[] }>; words: Record<string, { copied: string }>; html: string } };
   const view = ((await client.callTool({ name: "audit_channel", arguments: { snapshotPath } })) as View).structuredContent;
-  assert.match(view.cards.en!.fixes[0]!, /Mass-produced uploads/);
-  assert.match(view.cards.vi!.fixes[0]!, /Đăng hàng loạt/);
+  assert.match(view.cards.en!.fixes[0]!, /Same script, new topic/);
+  assert.match(view.cards.vi!.fixes[0]!, /Kịch bản lặp lại/);
   assert.equal(view.words.vi!.copied, "Đã sao chép.");
   assert.match(view.html, /id="vi-copyfix"/);
   const draftView = ((await client.callTool({ name: "check_video_draft", arguments: { path: path("drafts/slop-draft"), fresh: true, noSearch: true } })) as View).structuredContent;

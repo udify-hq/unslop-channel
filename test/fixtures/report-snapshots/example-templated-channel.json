@@ -4,8 +4,8 @@
   "type": "channel-check",
   "verdict": "Needs fixing",
   "counts": {
-    "high": 1,
-    "low": 3
+    "high": 0,
+    "low": 4
   },
   "channel": {
     "id": "UCfictionalTemplated000000",
@@ -17,15 +17,15 @@
   "transcriptsAnalyzed": 12,
   "overall": {
     "verdict": "Needs fixing",
-    "level": "fail",
-    "worstSignal": "mass-production",
-    "summary": "Most serious: mass-produced uploads."
+    "level": "review",
+    "worstSignal": "script-repetition",
+    "summary": "Most serious: same script, new topic."
   },
   "summary": {
     "verdict": "Needs fixing",
     "counts": {
-      "high": 1,
-      "low": 3
+      "high": 0,
+      "low": 4
     },
     "rulesMeasured": 5,
     "rulesFlagged": 4,
@@ -105,8 +105,8 @@
       {
         "rule": "mass-production",
         "title": "Mass-produced uploads",
-        "result": "High risk",
-        "severity": "high",
+        "result": "Low risk",
+        "severity": "low",
         "calibration": "backed",
         "evidence": [
           {
@@ -131,9 +131,9 @@
       }
     ],
     "fixes": [
-      "Mass-produced uploads: Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from.",
       "Same script, new topic: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.",
-      "Same title pattern: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+      "Same title pattern: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm.",
+      "Mass-produced uploads: Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from."
     ],
     "read": {
       "videosListed": 12,
@@ -309,7 +309,7 @@
       "title": "Mass-produced uploads",
       "policyArea": "Generic or Repetitive Content; Spam policy (automated mass-production)",
       "kind": "measured",
-      "level": "fail",
+      "level": "review",
       "summary": "9 of 11 uploads came less than 10 minutes after the previous one; 12 of 12 videos went up in batches of 3 or more within 24 hours; 100% of descriptions say nothing specific about their video. Same-day batches and template descriptions are notes only, not a flag.",
       "fix": "Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from.",
       "evidence": [
@@ -337,8 +337,8 @@
         "boilerplateDescriptionShare": 1,
         "durationVariation": 0
       },
-      "verdict": "High risk",
-      "severity": "high",
+      "verdict": "Low risk",
+      "severity": "low",
       "calibration": "backed"
     },
     {
@@ -410,32 +410,6 @@
   "topFixes": [
     {
       "rank": 1,
-      "signalId": "mass-production",
-      "title": "Mass-produced uploads",
-      "kind": "measured",
-      "level": "fail",
-      "severity": "high",
-      "fix": "Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from.",
-      "evidence": [
-        {
-          "ref": "tmpl0000001",
-          "label": "Top 7 Facts About Venus That Will Blow Your Mind",
-          "detail": "published 4 min after \"Top 10 Facts About Mars That Will Blow Your Mind\""
-        },
-        {
-          "ref": "tmpl0000002",
-          "label": "Top 10 Facts About Jupiter That Will Blow Your Mind",
-          "detail": "published 4 min after \"Top 7 Facts About Venus That Will Blow Your Mind\""
-        },
-        {
-          "ref": "tmpl0000003",
-          "label": "Top 12 Facts About Saturn That Will Blow Your Mind",
-          "detail": "published 4 min after \"Top 10 Facts About Jupiter That Will Blow Your Mind\""
-        }
-      ]
-    },
-    {
-      "rank": 2,
       "signalId": "script-repetition",
       "title": "Same script, new topic",
       "kind": "measured",
@@ -461,7 +435,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 2,
       "signalId": "title-templating",
       "title": "Same title pattern",
       "kind": "measured",
@@ -480,6 +454,32 @@
         {
           "ref": "tmpl0000009",
           "label": "Top 8 Facts About Europa That Will Blow Your Mind"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "signalId": "mass-production",
+      "title": "Mass-produced uploads",
+      "kind": "measured",
+      "level": "review",
+      "severity": "low",
+      "fix": "Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from.",
+      "evidence": [
+        {
+          "ref": "tmpl0000001",
+          "label": "Top 7 Facts About Venus That Will Blow Your Mind",
+          "detail": "published 4 min after \"Top 10 Facts About Mars That Will Blow Your Mind\""
+        },
+        {
+          "ref": "tmpl0000002",
+          "label": "Top 10 Facts About Jupiter That Will Blow Your Mind",
+          "detail": "published 4 min after \"Top 7 Facts About Venus That Will Blow Your Mind\""
+        },
+        {
+          "ref": "tmpl0000003",
+          "label": "Top 12 Facts About Saturn That Will Blow Your Mind",
+          "detail": "published 4 min after \"Top 10 Facts About Jupiter That Will Blow Your Mind\""
         }
       ]
     }

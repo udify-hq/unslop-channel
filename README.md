@@ -92,7 +92,7 @@ Transcripts need no setup. Your own files always win. For the rest, Unslop picks
 | Look-alike thumbnails: one layout reused across videos | Generic or Repetitive Content | measured |
 | Reused footage: the same shots in several videos, measured on preview frames | Reused Content, Generic or Repetitive Content | measured |
 | Script repetition: on your transcripts, or on public captions of about 12 videos spread over the history | Generic or Repetitive Content | measured |
-| Mass-production patterns: upload bursts, many uploads in one day (daily batches and boilerplate descriptions are notes) | Generic or Repetitive Content, Spam policy | measured |
+| Mass-production patterns: upload bursts, many uploads in one day (daily batches and boilerplate descriptions are notes; Low risk at most) | Generic or Repetitive Content, Spam policy | measured |
 | Expert persona on health, legal, financial or political topics | AI Personas Related to Sensitive Topics | hard rule |
 | Viewer complaints in public comments (lowest weight) | What viewers say, not a policy test | measured |
 | Signs of real human work: cited sources, corrections, About page. The report names the channel's genre (factual, story, music) and only asks factual channels for sources | Bonus; a note on factual channels without sources, never scored down | measured |

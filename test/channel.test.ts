@@ -10,10 +10,12 @@ import { render } from "../src/report.ts";
 import type { Video } from "../src/types.ts";
 
 const snap = (file: string) => loadSnapshot(new URL(`../examples/channels/${file}`, import.meta.url).pathname);
+// The templated example plus an expert claim on a health topic in 4 of 12 descriptions: High risk from a policy rule (#172).
+const highRisk = () => loadSnapshot(new URL("./fixtures/high-risk-channel.json", import.meta.url).pathname);
 
-test("the templated example channel fails with three ranked fixes", () => {
+test("the templated example channel needs fixing at Low risk, with three ranked fixes (#172)", () => {
   const r = auditChannel(snap("templated-channel.json"));
-  assert.equal(r.overall.level, "fail");
+  assert.equal(r.overall.level, "review");
   assert.equal(r.topFixes.length, 3);
   assert.deepEqual(r.topFixes.map((f) => f.rank), [1, 2, 3]);
   assert.ok(r.topFixes.every((f) => f.evidence.length > 0));
@@ -37,12 +39,12 @@ test("only rules backed by calibration or taken from the policy text are High ri
       assert.equal(s.severity, "low", `${id} from ${source}`);
       assert.equal(s.level, "review", `${id} stays flagged`);
     }
-    assert.equal(r.signals.find((x) => x.id === "mass-production")!.severity, "high");
+    assert.equal(r.signals.find((x) => x.id === "mass-production")!.severity, "low");
   }
 });
 
 test("the result is set by the most serious rule, not an average", () => {
-  const { report, strengths } = auditChannelInternal(snap("templated-channel.json"));
+  const { report, strengths } = auditChannelInternal(highRisk());
   const high = report.signals.filter((s) => s.level === "fail").map((s) => s.id);
   const weakest = Object.entries(strengths).filter((e): e is [string, number] => e[1] !== null && high.includes(e[0])).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]))[0]!;
   assert.equal(report.overall.worstSignal, weakest[0]);
@@ -74,7 +76,7 @@ test("every measured rule says how far calibration backs it, and still frames ar
 });
 
 test("the summary for agents names the verdict, the flagged rules with links and the fixes", () => {
-  const r = auditChannel(snap("templated-channel.json"));
+  const r = auditChannel(highRisk());
   assert.equal(r.summary.verdict, "Needs fixing");
   assert.ok(r.summary.counts.high > 0);
   assert.ok(r.summary.rulesFlagged >= 3 && r.summary.rulesFlagged <= r.summary.rulesMeasured);
@@ -149,7 +151,7 @@ test("expert persona: someone's job told in a story is not the narrator posing a
 });
 
 test("reports render as markdown, json and html and never promise an outcome", () => {
-  const r = auditChannel(snap("templated-channel.json"));
+  const r = auditChannel(highRisk());
   const md = render(r, "md");
   assert.match(md, /## Fix these first/);
   assert.match(md, /Not affiliated with YouTube/);
@@ -219,7 +221,7 @@ test("one weak signal alone is a note and does not set the result; two weak sign
 test("the CLI exits 0 on a finished run whatever the result, and only reports the result as an exit code with --exit-code", () => {
   const cli = new URL("../src/cli.ts", import.meta.url).pathname;
   const run = (...args: string[]) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" }).status;
-  const stop = new URL("../examples/channels/templated-channel.json", import.meta.url).pathname;
+  const stop = new URL("./fixtures/high-risk-channel.json", import.meta.url).pathname;
   const clean = new URL("../examples/channels/original-channel.json", import.meta.url).pathname;
   assert.equal(run("check", "--from", stop), 0);
   assert.equal(run("check", "--from", stop, "--exit-code"), 2);

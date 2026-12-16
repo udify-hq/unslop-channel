@@ -88,12 +88,13 @@ test("headline counts high risk first, the Fix first line names the high-risk fi
   assert.match(md, /\nFix first: Rule c\n/);
   assert.match(md, /1\. \*\*Rule c\*\* \(High risk, measured\)/);
   // The channel report: the same headline in Markdown, on the page and on the share card, and the new Fix first line.
-  const ch = auditChannel(snap("templated-channel.json"));
-  assert.equal(headline(ch), "Needs fixing · 1 high risk, 3 low risk");
-  assert.match(channelReportMarkdown(ch), /\*\*Needs fixing · 1 high risk, 3 low risk\*\*[^\n]*\n\nFix first: Mass-produced uploads\n/);
+  // The templated example plus an expert claim on a health topic: High risk from a policy rule (#172).
+  const ch = auditChannel(JSON.parse(readFileSync(root("test/fixtures/high-risk-channel.json"), "utf8")) as ChannelSnapshot);
+  assert.equal(headline(ch), "Needs fixing · 1 high risk, 4 low risk");
+  assert.match(channelReportMarkdown(ch), /\*\*Needs fixing · 1 high risk, 4 low risk\*\*[^\n]*\n\nFix first: Expert claims on sensitive topics\n/);
   const html = renderChannelHtml(ch, { date: "2026-01-01" });
-  assert.match(html, /<h1>Needs fixing<span class="cnt">1 high risk, 3 low risk<\/span><\/h1><p class="first">Fix first: Mass-produced uploads<\/p>/);
-  assert.match(html, /"headline":"Needs fixing · 1 high risk, 3 low risk"/);
+  assert.match(html, /<h1>Needs fixing<span class="cnt">1 high risk, 4 low risk<\/span><\/h1><p class="first">Fix first: Expert claims on sensitive topics<\/p>/);
+  assert.match(html, /"headline":"Needs fixing · 1 high risk, 4 low risk"/);
   // The draft report leads with its first fix in the same words.
   const slop = checkDraft(loadDraftFiles(root("examples/drafts/slop-draft"), { reason: "test" }), DEFAULT_CONFIG);
   assert.match(draftReportMarkdown(slop), /\*\*Needs fixing · \d+ high risk, \d+ low risk\*\* · Fix first: /);
@@ -137,7 +138,8 @@ test("--exit-code keeps its numbers: 0 No flags, 0 Not enough data, 1 low risk o
   const run = (...args: string[]) => spawnSync(process.execPath, [CLI, ...args, "--exit-code", "--format", "json"], { encoding: "utf8", timeout: 30000 }).status;
   const tmp = mkdtempSync(join(tmpdir(), "unslop-verdict-levels-"));
   assert.equal(run("check", "--from", root("examples/channels/original-channel.json")), 0);
-  assert.equal(run("check", "--from", root("examples/channels/templated-channel.json")), 2);
+  assert.equal(run("check", "--from", root("examples/channels/templated-channel.json")), 1);
+  assert.equal(run("check", "--from", root("test/fixtures/high-risk-channel.json")), 2);
   const s = snap("templated-channel.json");
   writeFileSync(join(tmp, "few.json"), JSON.stringify({ ...s, videos: s.videos.slice(0, 3) }));
   assert.equal(run("check", "--from", join(tmp, "few.json")), 0);

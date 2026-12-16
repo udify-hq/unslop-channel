@@ -2,7 +2,7 @@
 
 Issue: #172.
 
-Status: draft, waiting for the maintainer's approval in the project chat.
+Status: approved by the maintainer on 2026-12-16 in the project chat (option A).
 
 PRD: the "Mass production" row (upload bursts, 5+ uploads in a day; Generic or Repetitive Content, Spam; measured; High risk). The row stays. What changes is the highest severity it can return.
 
@@ -56,7 +56,7 @@ Other options, for the record:
 
 ## Effect (calibration gate)
 
-Counted from the recorded metrics; re-run with the changed code before the pull request.
+Re-run on 2026-12-16 with the changed code on all three samples (before and after from the same snapshots, `calibration/v07-reasons/issue-172/before-*.jsonl` and `after-*.jsonl`); the counts match the ones first worked out from the recorded metrics.
 
 | Data | Flagged N / M, before and after | High risk N / M, before | High risk N / M, after |
 |---|---|---|---|
@@ -74,6 +74,7 @@ No channel stops being flagged. The seven demonetized and two legitimate channel
 
 ## Tests first
 
-- New fictional fixture for the first case above; watch it fail on `main` (High risk today).
+- New fictional test for the first case above; watch it fail on `main` (High risk today).
+- The templated example was the only High risk channel the tests used, and it was High risk only through mass-production. Tests about how High risk is shown now use `test/fixtures/high-risk-channel.json`: the same fictional channel with an expert claim on a health topic in 4 of 12 descriptions, High risk through the sensitive-persona policy rule.
 - Existing tests or golden cases that expect High risk from mass-production are changed to Low risk, and the pull request lists them.
 - The golden set stays clean.

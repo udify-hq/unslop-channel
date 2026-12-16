@@ -6,6 +6,9 @@ import { tr } from "../i18n.ts";
 
 export const MASS_PRODUCTION_ID = "mass-production";
 
+/** The lowest Low risk strength: upload times alone never make this rule High risk (#172). */
+const LOW_RISK_FLOOR = 41;
+
 /** Text of a description that is not shared, line for line, with most other videos. */
 export function uniqueDescriptionChars(descriptions: string[]): number[] {
   const lineSets = descriptions.map((d) => new Set(d.split(/\r?\n/).map((l) => l.trim().toLowerCase()).filter(Boolean)));
@@ -16,7 +19,7 @@ export function uniqueDescriptionChars(descriptions: string[]): number[] {
 }
 
 /**
- * Signs of batch output: uploads minutes apart and many uploads in a day. Daily batches and
+ * Signs of batch output: uploads minutes apart and many uploads in a day. Low risk at most (#172). Daily batches and
  * boilerplate descriptions are reported as notes only (#156). Uniform video length is reported
  * but never scored, because a consistent format is normal for a real channel.
  */
@@ -67,7 +70,9 @@ export function checkProduction(videos: Video[], config: Config): CheckResult {
   const boilerCfg = config.thresholds.boilerplateDescriptions;
   const boilerShare = unique.filter((n) => n < boilerCfg.minUniqueChars).length / videos.length;
 
-  let strength = strengthFromRatio(burstShare, cfg.reviewShare, cfg.failShare);
+  // Low risk at most (#172): in upload times, a creator who batch-uploads looks the same as a content farm.
+  // A channel YouTube reinstated with an apology was High risk on bursts alone, so bursts never reach High risk.
+  let strength = Math.max(LOW_RISK_FLOOR, strengthFromRatio(burstShare, cfg.reviewShare, cfg.failShare));
   const notes: string[] = [];
   if (bursts > 0) notes.push(t("production.bursts", { k: bursts, n: dated.length - 1, min: cfg.burstMinutes }));
   if (maxPerDay >= cfg.maxPerDayReview) {
