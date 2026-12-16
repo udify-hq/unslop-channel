@@ -5,6 +5,7 @@
  */
 import { extensionApi } from "./browser.ts";
 import { LAST_REPORT_KEY, lastReportFromStorage } from "./report-download.ts";
+import { anchorSave, copyText, frameAsk, shareCard, textareaCopy } from "./report-share.ts";
 
 const frame = document.getElementById("report-frame");
 const stored = extensionApi()
@@ -13,7 +14,18 @@ const stored = extensionApi()
 
 // Listen before anything else, so the frame's "ready" is not missed while storage is read.
 window.addEventListener("message", (event) => {
-  if (!(frame instanceof HTMLIFrameElement) || event.source !== frame.contentWindow || !event.data?.unslopFrameReady) return;
+  if (!(frame instanceof HTMLIFrameElement) || event.source !== frame.contentWindow) return;
+  const ask = frameAsk(event.data);
+  if (ask) {
+    const reply = (result: string) => frame.contentWindow?.postMessage({ unslopReply: ask.id, result }, "*");
+    // Say at once that this page will answer, so the frame does not try on its own (and fail) meanwhile.
+    reply("pending");
+    const env = { navigator, save: anchorSave(document), legacyCopy: textareaCopy(document) };
+    if ("copy" in ask) void copyText(ask.copy, env).then((ok) => reply(ok ? "copied" : "failed"));
+    else void shareCard(ask.share.png, ask.share.text, ask.share.filename, env).then(reply);
+    return;
+  }
+  if (!event.data?.unslopFrameReady) return;
   void stored.then((report) => {
     // The sandboxed frame has an opaque origin, so "*" is the only target that reaches it.
     const lang = new URLSearchParams(location.search).get("lang");
