@@ -150,7 +150,7 @@
       "policyArea": "Generic or Repetitive Content",
       "kind": "measured",
       "level": "review",
-      "summary": "12 of 12 recent titles share one template, and their scripts repeat too. Capped at Low risk until calibration backs this rule. Still worth fixing.",
+      "summary": "12 of 12 recent titles share one template, and their scripts repeat too. Each of these titles names a different subject; whether the videos themselves differ is what counts. Capped at Low risk until calibration backs this rule. Still worth fixing.",
       "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm.",
       "evidence": [
         {
@@ -180,7 +180,9 @@
         "topClusterShare": 1,
         "smallTemplates": 0,
         "duplicateTitles": 0,
-        "corroboratedByScripts": true
+        "corroboratedByScripts": true,
+        "distinctSlotShare": 1,
+        "numberOnlySlotShare": 0
       },
       "verdict": "Low risk",
       "severity": "low",

@@ -53,15 +53,15 @@ Flag counts do not change: demonetized 1, reinstated 0, monetized 0.
 
 ## Re-measure gate (2026-12-16)
 
-The slot is the title's words outside the group's frame, which is the words found in at least half of the group's titles. Numbers are masked and letter case is ignored. Results on the same sample, for channels whose largest template has 3 or more titles:
+The slot is the title's words outside the group's frame, which is the words found in at least half of the group's titles. A number always counts as slot. Numbers are masked and letter case is ignored. These results come from the implemented `templateSlots` on the same sample, for channels whose reported template has 3 or more titles:
 
 | | Demonetized | Reinstated | Monetized |
 |---|---|---|---|
-| Channels with a template of 3+ titles | 53 | 7 | 179 |
-| `distinctSlotShare` >= 0.8 | 37 (70%) | 4 | 111 (62%) |
-| `numberOnlySlotShare` >= 0.5 | 0 | 0 | 0 |
+| Channels with a template of 3+ titles | 44 | 3 | 156 |
+| Get the distinct-subject sentence | 32 (73%) | 2 | 93 (60%) |
+| Get the number sentence | 3 (7%) | 0 | 10 (6%) |
 
-The distinct-subject sentence does not tell the groups apart. Saying the format is allowed would reassure 37 channels YouTube had just demonetized for repetitive content. So the maintainer chose the neutral sentence and kept the fix line. The number-only sentence fired nowhere in this sample. It is kept, because it describes the pattern creators report, and it never changes the level.
+The distinct-subject sentence does not tell the groups apart. Saying the format is allowed would reassure 32 channels YouTube had just demonetized for repetitive content. So the maintainer chose the neutral sentence and kept the fix line. The number sentence is about as rare on both sides. It is kept because it names the pattern creators report, and it never changes the level.
 
 ## False positives it must not produce
 

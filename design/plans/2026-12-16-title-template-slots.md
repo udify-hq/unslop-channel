@@ -2,9 +2,9 @@
 
 Spec: `design/specs/2026-12-16-title-template-slots.md` (approved and amended 2026-12-16). Issue #170.
 
-1. **Re-measure gate (done).** On the calibration sample from 2026-12-16, using the case-free slot definition:
-   - `distinctSlotShare >= 0.8`: demonetized 37 of 53, monetized 111 of 179.
-   - `numberOnlySlotShare >= 0.5`: 0 everywhere.
+1. **Re-measure gate (done).** On the calibration sample from 2026-12-16, with the implemented case-free slot (a number always counts as slot):
+   - Distinct-subject sentence: demonetized 32 of 44, monetized 93 of 156.
+   - Number sentence: demonetized 3, monetized 10.
    - The maintainer chose the neutral sentence and kept the fix line.
 2. **Tests first** (`test/titles.test.ts`):
    - A "The Fall of X" history channel: the summary carries the series sentence, `distinctSlotShare` is 1, and the level and fix line are the same as without the change.

@@ -54,7 +54,9 @@
         "topClusterShare": 0,
         "smallTemplates": 0,
         "duplicateTitles": 0,
-        "corroboratedByScripts": false
+        "corroboratedByScripts": false,
+        "distinctSlotShare": 0,
+        "numberOnlySlotShare": 0
       },
       "verdict": "No flags",
       "calibration": "not-yet"

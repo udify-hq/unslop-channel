@@ -12,7 +12,7 @@ Nothing needs fixing in what was measured.
 
 | Rule | Result | Calibration | What was found |
 |---|---|---|---|
-| Same title pattern | Info | Not calibrated yet | 6 of 6 recent titles fall into 2 small title templates, but the scripts differ. A consistent title style is fine. |
+| Same title pattern | Info | Not calibrated yet | 6 of 6 recent titles fall into 2 small title templates, but the scripts differ. A consistent title style is fine. Each of these titles names a different subject; whether the videos themselves differ is what counts. |
 | Look-alike thumbnails | Not measured | Early signal | Needs the thumbnails of at least 5 videos; read 0. |
 | Same shots reused | Not measured | Not calibrated yet | Needs preview frames of at least 5 videos; read 0. |
 | Mostly still images | Not measured | Being calibrated | Needs preview frames of at least 5 videos longer than a minute; read 0. |

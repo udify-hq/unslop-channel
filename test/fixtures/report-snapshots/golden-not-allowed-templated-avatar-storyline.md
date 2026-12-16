@@ -28,7 +28,7 @@ Most serious: same title pattern.
 
 | Rule | Result | Calibration | What was found |
 |---|---|---|---|
-| Same title pattern | Low risk | Not calibrated yet | 8 of 8 recent titles share one template, and their scripts repeat too. Capped at Low risk until calibration backs this rule. Still worth fixing. |
+| Same title pattern | Low risk | Not calibrated yet | 8 of 8 recent titles share one template, and their scripts repeat too. Each of these titles names a different subject; whether the videos themselves differ is what counts. Capped at Low risk until calibration backs this rule. Still worth fixing. |
 | Look-alike thumbnails | Not measured | Early signal | Needs the thumbnails of at least 5 videos; read 0. |
 | Same shots reused | Not measured | Not calibrated yet | Needs preview frames of at least 5 videos; read 0. |
 | Mostly still images | Not measured | Being calibrated | Needs preview frames of at least 5 videos longer than a minute; read 0. |
