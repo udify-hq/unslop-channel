@@ -44,6 +44,21 @@ Being clear about this is the point of the project.
 - "An AI voice is the risk." The policy's own allowed examples include AI used for scripts and visuals in service of an original story. The Spam policy's mass-production example is a combination: the same music, repetitive AI imagery and AI-read scripts across many videos.
 - "Turning on the AI label hurts monetization." The disclosure page says disclosure alone does not limit a video's audience or its eligibility to earn. The Spam policy adds that disclosure is not a free pass either.
 - "Add a fixed percentage of commentary and you are fine." No percentage appears anywhere.
+- "AI pictures or an AI voice get a channel demonetized." YouTube's VP of Trust and Safety said on the Inside YouTube podcast in July 2026 (sources under the next section) that the policies are "agnostic to any tools" used to make the content. In a public count of channels demonetized in November and December 2026, AI use was visible or stated on 28% of them, while 68% used one title template with a word or number swapped ([BuildTuber](https://buildtuber.com/blog/youtube-demonetization-study-265-channels)). That count covers creators who complained in public, so it shows what the decisions looked like, not how likely one is.
+- "Enough viewer reports get a channel demonetized." The same interview: the number of flags a video or channel gets "has nothing to do with" how a channel is evaluated for the Partner Program. This is why viewer complaints carry the lowest weight in Unslop.
+- "Uploading less often keeps a channel safe." The policy names no upload frequency, and creators posting twice a month report being demonetized for repetitive content. A high pace multiplies a repeated pattern; it is not the pattern. Unslop flags upload bursts, and treats daily batches as a note.
+- "YouTube will say which video was the problem." It does not. In its public replies YouTube says "a significant portion of your channel" and names no video, which matches the policy page: a review looks at the channel as a whole.
+
+## After a channel loses monetization
+
+What YouTube has published about the process, which every channel report that needs fixing repeats in short:
+
+- **No video is named.** Start with what a reviewer looks at first: the newest and most viewed videos and the metadata. A report's evidence lists those videos.
+- **The reason matters for what to do.** Reused content is about whether the work is yours, so an appeal can show how the videos were made. Generic or repetitive, and unsatisfying or off-putting, are about the channel as a whole: YouTube asks creators to change the content, and remove what does not meet the policy, before applying again.
+- **One appeal, then a wait.** A suspension can be appealed once, within 21 days. If the appeal fails, the channel can apply again after the waiting period shown in YouTube Studio (YouTube says 90 days after a suspension; creators report that the button sometimes opens earlier).
+- **Related channels wait too.** The monetization policy says not to "apply to YPP with related channels during your suspension period". In replies to creators, YouTube has kept channels paid through the same AdSense account out of the program until the suspended channel is readmitted.
+
+Sources: [YouTube channel monetization policies](https://support.google.com/youtube/answer/1311392); Matt Halprin, YouTube's VP of Trust and Safety, with Rene Ritchie on the Inside YouTube podcast, 16 July 2026 ([Mashable](https://me.mashable.com/digital-culture/74065/youtube-reveals-which-ai-slop-videos-cant-make-money), [TechCrunch](https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/)); a TeamYouTube reply on a related-channel suspension in the [YouTube Community](https://support.google.com/youtube/thread/449154674).
 
 ## AI avatar presenters
 

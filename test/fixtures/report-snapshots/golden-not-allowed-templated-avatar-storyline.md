@@ -8,14 +8,21 @@ Most serious: same title pattern.
 
 ## Fix these first
 
-1. **Same title pattern** (Low risk, measured): Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm.
+1. **Same title pattern** (Low risk, measured): Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. (Policy: Generic or Repetitive Content)
    - Abandoned Lamb Rescued From the Storm Will Make You Cry
    - Abandoned Foal Rescued From the Storm Will Make You Cry
    - Abandoned Baby Seal Rescued From the Storm Will Make You Cry
-2. **Same script, new topic** (Low risk, measured): Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.
+2. **Same script, new topic** (Low risk, measured): Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. (Policy: Generic or Repetitive Content)
    - "Abandoned Baby Elephant Rescued From the Storm Will Make You Cry" and "Abandoned Baby Seal Rescued From the Storm Will Make You Cry" (47% of masked 5-word sequences are shared)
    - "Abandoned Puppy Rescued From the Storm Will Make You Cry" and "Abandoned Kitten Rescued From the Storm Will Make You Cry" (44% of masked 5-word sequences are shared)
    - "Abandoned Puppy Rescued From the Storm Will Make You Cry" and "Abandoned Fawn Rescued From the Storm Will Make You Cry" (44% of masked 5-word sequences are shared)
+
+## If this channel has already lost monetization
+
+- YouTube does not name the videos behind a decision. Its policy page says reviewers look at the channel as a whole, mostly the newest and most viewed videos, titles, thumbnails, descriptions and the About section. The videos listed above are where to start.
+- A reused content decision is about whether the work is yours, so an appeal can show how you made the videos. A decision for generic or repetitive, or unsatisfying or off-putting, content is about the channel as a whole: YouTube asks for changes to the content before you apply again.
+- You can appeal once, within 21 days of the suspension. If the appeal fails, you can apply again after the waiting period shown in YouTube Studio.
+- While one channel is suspended, YouTube does not allow applying with related channels, such as other channels you run or channels paid through the same AdSense account.
 
 ## Every rule, with what was found
 

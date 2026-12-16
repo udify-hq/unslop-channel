@@ -8,15 +8,22 @@ Most serious: expert claims on sensitive topics.
 
 ## Fix these first
 
-1. **Expert claims on sensitive topics** (High risk, hard rule): Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+1. **Expert claims on sensitive topics** (High risk, hard rule): Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one. (Policy: AI Personas Related to Sensitive Topics)
    - The Weight Loss Trick Hospitals Hide (health topic with the wording "I'm a doctor")
    - Anxiety Gone in Seven Days (health topic with the wording "I'm a doctor")
    - Three Signs of Diabetes You Are Ignoring (health topic with the wording "I'm a doctor")
-2. **Same script, new topic** (Low risk, measured): Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.
+2. **Same script, new topic** (Low risk, measured): Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. (Policy: Generic or Repetitive Content)
    - "Anxiety Gone in Seven Days" and "The Weight Loss Trick Hospitals Hide" (39% of masked 5-word sequences are shared)
    - "Stop Taking This Common Medication" and "Anxiety Gone in Seven Days" (37% of masked 5-word sequences are shared)
    - "Three Signs of Diabetes You Are Ignoring" and "Anxiety Gone in Seven Days" (37% of masked 5-word sequences are shared)
-3. **Signs of real human work** (Info, measured): List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review.
+3. **Signs of real human work** (Info, measured): List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review. (Policy: Bonus across all areas)
+
+## If this channel has already lost monetization
+
+- YouTube does not name the videos behind a decision. Its policy page says reviewers look at the channel as a whole, mostly the newest and most viewed videos, titles, thumbnails, descriptions and the About section. The videos listed above are where to start.
+- A reused content decision is about whether the work is yours, so an appeal can show how you made the videos. A decision for generic or repetitive, or unsatisfying or off-putting, content is about the channel as a whole: YouTube asks for changes to the content before you apply again.
+- You can appeal once, within 21 days of the suspension. If the appeal fails, you can apply again after the waiting period shown in YouTube Studio.
+- While one channel is suspended, YouTube does not allow applying with related channels, such as other channels you run or channels paid through the same AdSense account.
 
 ## Every rule, with what was found
 
