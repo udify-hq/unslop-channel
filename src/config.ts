@@ -110,6 +110,7 @@ export const DEFAULT_CONFIG: Config = {
     viewerComplaints: { minPerVideo: 2, reviewShare: 0.3 },
     sourceCiting: { factualNoteShare: 0.2 },
     scriptRepetition: { shingleSize: 5, introOutroWords: 60, review: 0.15, fail: 0.35 },
+    // failShare shapes the strength inside Low risk; upload bursts never reach High risk (#172).
     massProduction: { burstMinutes: 10, reviewShare: 0.1, failShare: 0.3, maxPerDayReview: 5, perDayBurst: 3, perDayShareReview: 0.5 },
     boilerplateDescriptions: { minUniqueChars: 40, reviewShare: 0.8 },
     sensitivePersona: { failShare: 0.3 },
@@ -221,6 +222,10 @@ export function bannedPhrases(config: Config): string[] {
  * #156 (2026-12-11): daily batches and boilerplate descriptions became notes only. mass-production then flags
  * 5 N / 1 M on the 60 pairs (strength pairs 13 / 3, p 0.02; was 19 / 4) and 20 N / 6 M on the 480 (was 38 / 33);
  * High risk unchanged (2 N / 0 M and 2 N / 1 M).
+ * #172 (2026-12-16): on 89 channels demonetized with a stated reason or reinstated, mass-production was High risk on
+ * 3 demonetized, 1 reinstated (ALS Cyborg) and 1 of 240 monetized controls, always as the only flag; no measure told the
+ * legitimate ones apart. mass-production became Low risk at most: High risk 2 / 0, 2 / 1 and 3, 1 / 1 all went to 0;
+ * flag counts unchanged (5 / 1 on the pairs, 20 / 6 on the 480).
  */
 export const CALIBRATION: Record<string, { label: import("./types.ts").CalibrationLabel; note: string }> = {
   "mass-production": { label: "backed", note: "Flagged demonetized channels clearly more often than matched monetized ones (13 pairs to 3), and on 480 more channels 20 demonetized to 6 monetized." },

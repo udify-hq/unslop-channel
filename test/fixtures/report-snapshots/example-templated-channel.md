@@ -1,25 +1,25 @@
 # Unslop channel check: Cosmic Countdown (fictional example)
 
-**Needs fixing · 1 high risk, 3 low risk** · 4 of 5 measured rules flagged · 12 videos, 12 transcripts · data: file
+**Needs fixing · 4 low risk** · 4 of 5 measured rules flagged · 12 videos, 12 transcripts · data: file
 
-Fix first: Mass-produced uploads
+Fix first: Same script, new topic
 
-Most serious: mass-produced uploads.
+Most serious: same script, new topic.
 
 ## Fix these first
 
-1. **Mass-produced uploads** (High risk, measured): Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from. (Policy: Generic or Repetitive Content; Spam policy (automated mass-production))
-   - [Top 7 Facts About Venus That Will Blow Your Mind](https://youtu.be/tmpl0000001) (published 4 min after "Top 10 Facts About Mars That Will Blow Your Mind")
-   - [Top 10 Facts About Jupiter That Will Blow Your Mind](https://youtu.be/tmpl0000002) (published 4 min after "Top 7 Facts About Venus That Will Blow Your Mind")
-   - [Top 12 Facts About Saturn That Will Blow Your Mind](https://youtu.be/tmpl0000003) (published 4 min after "Top 10 Facts About Jupiter That Will Blow Your Mind")
-2. **Same script, new topic** (Low risk, measured): Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. (Policy: Generic or Repetitive Content)
+1. **Same script, new topic** (Low risk, measured): Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. (Policy: Generic or Repetitive Content)
    - "Top 10 Facts About Mars That Will Blow Your Mind" and "Top 7 Facts About Venus That Will Blow Your Mind" (100% of 5-word phrases shared, names and numbers hidden)
    - "Top 10 Facts About Mars That Will Blow Your Mind" and "Top 10 Facts About Jupiter That Will Blow Your Mind" (100% of 5-word phrases shared, names and numbers hidden)
    - "Top 10 Facts About Mars That Will Blow Your Mind" and "Top 12 Facts About Saturn That Will Blow Your Mind" (100% of 5-word phrases shared, names and numbers hidden)
-3. **Same title pattern** (Low risk, measured): Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. (Policy: Generic or Repetitive Content)
+2. **Same title pattern** (Low risk, measured): Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. (Policy: Generic or Repetitive Content)
    - [Top 11 Facts About Io That Will Blow Your Mind](https://youtu.be/tmpl0000011)
    - [Top 10 Facts About Ceres That Will Blow Your Mind](https://youtu.be/tmpl0000010)
    - [Top 8 Facts About Europa That Will Blow Your Mind](https://youtu.be/tmpl0000009)
+3. **Mass-produced uploads** (Low risk, measured): Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from. (Policy: Generic or Repetitive Content; Spam policy (automated mass-production))
+   - [Top 7 Facts About Venus That Will Blow Your Mind](https://youtu.be/tmpl0000001) (published 4 min after "Top 10 Facts About Mars That Will Blow Your Mind")
+   - [Top 10 Facts About Jupiter That Will Blow Your Mind](https://youtu.be/tmpl0000002) (published 4 min after "Top 7 Facts About Venus That Will Blow Your Mind")
+   - [Top 12 Facts About Saturn That Will Blow Your Mind](https://youtu.be/tmpl0000003) (published 4 min after "Top 10 Facts About Jupiter That Will Blow Your Mind")
 
 ## If this channel has already lost monetization
 
@@ -37,7 +37,7 @@ Most serious: mass-produced uploads.
 | Same shots reused | Not measured | Not calibrated yet | Needs preview frames of at least 5 videos; read 0. |
 | Mostly still images | Not measured | Being calibrated | Needs preview frames of at least 5 videos longer than a minute; read 0. |
 | Same script, new topic | Low risk | Not calibrated yet | 12 of 12 scripts read like another one with only the subject swapped (on average 100% of the wording is shared with the closest one). Capped at Low risk until calibration backs this rule. Still worth fixing. |
-| Mass-produced uploads | High risk | Backed by calibration | 9 of 11 uploads came less than 10 minutes after the previous one; 12 of 12 videos went up in batches of 3 or more within 24 hours; 100% of descriptions say nothing specific about their video. Same-day batches and template descriptions are notes only, not a flag. |
+| Mass-produced uploads | Low risk | Backed by calibration | 9 of 11 uploads came less than 10 minutes after the previous one; 12 of 12 videos went up in batches of 3 or more within 24 hours; 100% of descriptions say nothing specific about their video. Same-day batches and template descriptions are notes only, not a flag. |
 | Expert claims on sensitive topics | No flags | Policy rule | No video talks about a sensitive topic as if it were an expert. |
 | Viewers complain | Not measured | Not calibrated yet | Needs at least 5 videos with 5 or more public comments; read 0. |
 | Signs of real human work | Info | - | Genre: factual (words like "facts about" and "study" in 12 of 12 videos). 0 of 12 descriptions cite sources; the About page is empty or very short. A note only: it does not change the result. |

@@ -13,14 +13,17 @@ import { LAST_REPORT_KEY, lastReportFromStorage, reportFile } from "../extension
 
 configurePlatform({});
 
+// The templated example plus an expert claim on a health topic: High risk from a policy rule (#172).
+const HIGH_RISK = "test/fixtures/high-risk-channel.json";
+
 async function reportJson(file: string, edit?: (s: ChannelSnapshot) => void): Promise<string> {
-  const snapshot: ChannelSnapshot = JSON.parse(readFileSync(`examples/channels/${file}`, "utf-8"));
+  const snapshot: ChannelSnapshot = JSON.parse(readFileSync(file.includes("/") ? file : `examples/channels/${file}`, "utf-8"));
   edit?.(snapshot);
   return render(await auditChannel(snapshot), "json");
 }
 
 test("a channel that needs fixing shows the result, the count, Fix first and every rule", async () => {
-  const report = parseChannelReport(await reportJson("templated-channel.json"));
+  const report = parseChannelReport(await reportJson(HIGH_RISK));
   assert.ok(report);
   const html = resultHtml(report);
   assert.match(html, /data-v="fail"/);
@@ -79,7 +82,7 @@ test("progress messages map to the three steps, with the transcript count", () =
 });
 
 test("rows read high risk, low risk, info, no flags, then not checked (#148)", async () => {
-  const report = parseChannelReport(await reportJson("templated-channel.json"));
+  const report = parseChannelReport(await reportJson(HIGH_RISK));
   assert.ok(report);
   const html = resultHtml(report);
   const shown = [...html.matchAll(/<span class="name">([^<]+)<\/span>/g)].map((m) => report.signals.find((s) => s.title === m[1].replace(/&amp;/g, "&"))!.level);
@@ -101,7 +104,7 @@ test("not checked rows give a plain reason and a Check again button; the since-l
 });
 
 test("the result is built in English and Vietnamese, with an EN | VI switch marking the shown one", async () => {
-  const snapshot: ChannelSnapshot = JSON.parse(readFileSync("examples/channels/templated-channel.json", "utf-8"));
+  const snapshot: ChannelSnapshot = JSON.parse(readFileSync(HIGH_RISK, "utf-8"));
   const views = resultViews(await auditChannel(snapshot));
   assert.deepStrictEqual(Object.keys(views).sort(), ["en", "vi"]);
   assert.match(views.en, /<h2>Needs fixing<\/h2>/);

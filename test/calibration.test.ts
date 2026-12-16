@@ -150,7 +150,34 @@ test("production: real upload bursts are still flagged when the descriptions are
   const vids = Array.from({ length: 12 }, (_, i) => ({ id: `b${i}`, title: `Video ${i}`, description: boiler, publishedAt: new Date(Date.UTC(2026, 8, 1 + Math.floor(i / 2) * 4, 12, (i % 2) * 3)).toISOString() }));
   const s = checkProduction(vids, DEFAULT_CONFIG);
   assert.ok(s.metrics!.burstShare >= 0.3);
-  assert.equal(s.level, "fail");
+  assert.equal(s.level, "review");
+});
+
+test("false positive guard: a creator who posts Shorts a minute apart every few days is Low risk, not High risk (#172)", () => {
+  // Fictional creator: batches of four or five short clips posted a minute apart, a few days apart, like a reinstated channel in the calibration.
+  const vids = Array.from({ length: 20 }, (_, i) => ({ id: `s${i}`, title: `Short reflection ${i}`, durationSeconds: 45, description: `A short reflection, number ${i}, recorded at home.`, publishedAt: new Date(Date.UTC(2026, 11, 1 + Math.floor(i / 5) * 3, 17, i % 5)).toISOString() }));
+  const s = checkProduction(vids, DEFAULT_CONFIG);
+  assert.ok(s.metrics!.burstShare >= 0.3);
+  assert.equal(s.level, "review");
+  assert.ok(s.strength! > 40);
+});
+
+test("production: below failShare the burst share still shapes the strength inside Low risk (#172)", () => {
+  // One burst in every five gaps: burstShare 0.2, halfway between reviewShare 0.1 and failShare 0.3.
+  const vids = Array.from({ length: 11 }, (_, i) => ({ id: `m${i}`, title: `Video ${i}`, description: `Description for video ${i}.`, publishedAt: new Date(Date.UTC(2026, 8, 1 + i, 12, 0) - (i % 5 === 1 ? 86400000 - 300000 : 0)).toISOString() }));
+  const s = checkProduction(vids, DEFAULT_CONFIG);
+  assert.equal(s.metrics!.burstShare, 0.2);
+  assert.equal(s.level, "review");
+  assert.equal(s.strength, 55);
+});
+
+test("production: bursts on almost every upload stay flagged at Low risk, with the bursts in the evidence (#172)", () => {
+  const vids = Array.from({ length: 12 }, (_, i) => ({ id: `f${i}`, title: `Video ${i}`, description: `Description for video ${i}.`, publishedAt: new Date(Date.UTC(2026, 8, 1, 12, i * 2)).toISOString() }));
+  const s = checkProduction(vids, DEFAULT_CONFIG);
+  assert.ok(s.metrics!.burstShare >= 0.9);
+  assert.equal(s.level, "review");
+  assert.equal(s.strength, 41);
+  assert.ok(s.evidence.length > 0);
 });
 
 test("production: five or more uploads in one day still flags at Low risk (#156)", () => {

@@ -16,8 +16,8 @@ const run = (...args: string[]) => {
 test("the calibration metrics script prints each rule's level, strength and raw metrics per snapshot", () => {
   const rows = run(examples);
   const templated = rows.find((r) => r.file === "templated-channel.json");
-  assert.equal(templated.result, "fail");
-  assert.equal(templated.signals["mass-production"].level, "fail");
+  assert.equal(templated.result, "review");
+  assert.equal(templated.signals["mass-production"].level, "review");
   assert.equal(typeof templated.signals["mass-production"].metrics.burstShare, "number");
   assert.equal(rows.find((r) => r.file === "original-channel.json").result, "pass");
 });
@@ -27,5 +27,5 @@ test("a config file passed to the calibration metrics script changes the thresho
   const cfg = join(dir, "config.json");
   writeFileSync(cfg, JSON.stringify({ thresholds: { massProduction: { reviewShare: 1.01, failShare: 1.02, maxPerDayReview: 999, perDayShareReview: 1.01 }, boilerplateDescriptions: { reviewShare: 1.01 } } }));
   const templated = run(examples, "--config", cfg).find((r) => r.file === "templated-channel.json");
-  assert.notEqual(templated.signals["mass-production"].level, "fail");
+  assert.equal(templated.signals["mass-production"].level, "pass");
 });

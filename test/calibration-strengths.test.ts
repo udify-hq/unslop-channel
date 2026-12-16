@@ -9,9 +9,9 @@ test("the calibration script prints each rule's internal strength from saved sna
   const [head, ...rows] = out.stdout.trim().split("\n");
   assert.match(head!, /^file,channel,result,overall,minStrength,title-templating,/);
   const templated = rows.find((r) => r.startsWith("templated-channel.json"))!.split(",");
-  assert.equal(templated[2], "fail");
-  // Mass-production (backed) sets the result; script repetition keeps its measured strength 0 at Low risk.
-  assert.equal(templated[3], "10");
+  assert.equal(templated[2], "review");
+  // Mass-production is Low risk at most (#172), so no rule makes it High risk; script repetition keeps its measured strength 0 at Low risk.
+  assert.equal(templated[3], "0");
   assert.equal(templated[4], "0");
   const original = rows.find((r) => r.startsWith("original-channel.json"))!.split(",");
   assert.equal(original[2], "pass");

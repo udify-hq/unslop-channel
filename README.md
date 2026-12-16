@@ -28,20 +28,19 @@ A one-page report. This one is for a fictional channel that reuses one outline a
 ```text
 # Unslop channel check: Cosmic Countdown (fictional example)
 
-Needs fixing · 1 high risk, 3 low risk · 4 of 5 measured rules flagged · 12 videos, 12 transcripts
+Needs fixing · 4 low risk · 4 of 5 measured rules flagged · 12 videos, 12 transcripts
 
-Fix first: Mass-production patterns
+Fix first: Same script, new topic
 
 ## Fix these first
 
-1. Mass-production patterns (High risk, measured): Space uploads out ...
+1. Same script, new topic (Low risk, measured): Write each script from its own research
+   instead of filling a fixed outline. Start with the pairs listed as evidence.
+   - "Top 10 Facts About Mars ..." and "Top 7 Facts About Venus ..."
+     (100% of 5-word phrases shared, names and numbers hidden)
+2. Same title pattern (Low risk, measured): Give each video its own question or claim in the title ...
+3. Mass-produced uploads (Low risk, measured): Space uploads out ...
    - "Top 7 Facts About Venus ..." (published 4 min after "Top 10 Facts About Mars ...")
-2. Script repetition (Low risk, measured): 12 of 12 scripts read like another one with
-   the subject swapped. Write each script from its own research instead
-   of filling a fixed outline. Start with the pairs listed as evidence.
-   - "Top 7 Facts About Venus ..." and "Top 10 Facts About Mars ..."
-     (100% of masked 5-word sequences are shared)
-3. Title templating (Low risk, measured): 12 of 12 recent titles share one template. Give each video its own question or claim ...
 ```
 
 In a terminal, `npx unslop-channel check @yourchannel` writes this report as one HTML file in the current folder and opens it in your browser: the verdict, the fixes as a checklist with the videos behind each, every check with its status in plain words, and a share card you fill yourself (channel name, what was checked, each rule, what you are fixing). Nothing is uploaded; the file opens offline. `--no-open` skips opening it; `--format md|json` or `--out` keeps the old behaviour for scripts and agents, except that `--format html --out file` in a terminal also opens the file (`--no-open` stops that). Nothing opens when the output goes to a pipe. `--deep` reads the transcript of every closely checked video instead of about 12, for about a minute more.
@@ -92,7 +91,7 @@ Transcripts need no setup. Your own files always win. For the rest, Unslop picks
 | Look-alike thumbnails: one layout reused across videos | Generic or Repetitive Content | measured |
 | Reused footage: the same shots in several videos, measured on preview frames | Reused Content, Generic or Repetitive Content | measured |
 | Script repetition: on your transcripts, or on public captions of about 12 videos spread over the history | Generic or Repetitive Content | measured |
-| Mass-production patterns: upload bursts, many uploads in one day (daily batches and boilerplate descriptions are notes) | Generic or Repetitive Content, Spam policy | measured |
+| Mass-production patterns: upload bursts, many uploads in one day (daily batches and boilerplate descriptions are notes; Low risk at most) | Generic or Repetitive Content, Spam policy | measured |
 | Expert persona on health, legal, financial or political topics | AI Personas Related to Sensitive Topics | hard rule |
 | Viewer complaints in public comments (lowest weight) | What viewers say, not a policy test | measured |
 | Signs of real human work: cited sources, corrections, About page. The report names the channel's genre (factual, story, music) and only asks factual channels for sources | Bonus; a note on factual channels without sources, never scored down | measured |

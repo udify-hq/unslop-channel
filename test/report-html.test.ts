@@ -12,6 +12,8 @@ import { channelReportMarkdown } from "../src/report.ts";
 import { SHARE_CARD_BANNED, headline, postText, renderChannelFragment, renderChannelHtml, verdictLine } from "../src/report-html.ts";
 
 const snap = (file: string) => loadSnapshot(new URL(`../examples/channels/${file}`, import.meta.url).pathname);
+// The templated example plus an expert claim on a health topic: High risk from a policy rule (#172).
+const highRisk = () => loadSnapshot(new URL("./fixtures/high-risk-channel.json", import.meta.url).pathname);
 
 test("the HTML report is one self-contained file that makes no network request", () => {
   for (const f of ["templated-channel.json", "original-channel.json"]) {
@@ -26,7 +28,7 @@ test("the HTML report is one self-contained file that makes no network request",
 });
 
 test("the verdict sets the page colour, and a clean channel says there is nothing to fix", () => {
-  const stop = renderChannelHtml(auditChannel(snap("templated-channel.json")));
+  const stop = renderChannelHtml(auditChannel(highRisk()));
   assert.match(stop, /<body data-v="fail">/);
   assert.match(stop, /Fix these 3 first/);
   assert.match(stop, /High risk · Fix first/);
@@ -74,7 +76,8 @@ test("the share card and post text make no prediction and always disclaim YouTub
     for (const t of [headline(r), verdictLine(r), postText(r, { name: true, read: true, fixing: true }), postText(r, { name: false, read: false, fixing: false })]) assert.doesNotMatch(t, SHARE_CARD_BANNED);
     assert.match(postText(r, { name: false, read: false, fixing: false }), /^My channel: .*\nChecked with Unslop.*Not YouTube data, not affiliated with YouTube/);
   }
-  assert.equal(headline(auditChannel(snap("templated-channel.json"))), "Needs fixing · 1 high risk, 3 low risk");
+  assert.equal(headline(auditChannel(snap("templated-channel.json"))), "Needs fixing · 4 low risk");
+  assert.equal(headline(auditChannel(highRisk())), "Needs fixing · 1 high risk, 4 low risk");
 });
 
 test("a terminal run without --format or --out writes and opens HTML; pipes and explicit formats do not", () => {
