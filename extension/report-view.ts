@@ -5,7 +5,7 @@
  */
 import { extensionApi } from "./browser.ts";
 import { LAST_REPORT_KEY, lastReportFromStorage } from "./report-download.ts";
-import { anchorSave, copyText, frameAsk, shareCard } from "./report-share.ts";
+import { anchorSave, copyText, frameAsk, shareCard, textareaCopy } from "./report-share.ts";
 
 const frame = document.getElementById("report-frame");
 const stored = extensionApi()
@@ -20,7 +20,7 @@ window.addEventListener("message", (event) => {
     const reply = (result: string) => frame.contentWindow?.postMessage({ unslopReply: ask.id, result }, "*");
     // Say at once that this page will answer, so the frame does not try on its own (and fail) meanwhile.
     reply("pending");
-    const env = { navigator, save: anchorSave(document) };
+    const env = { navigator, save: anchorSave(document), legacyCopy: textareaCopy(document) };
     if ("copy" in ask) void copyText(ask.copy, env).then((ok) => reply(ok ? "copied" : "failed"));
     else void shareCard(ask.share.png, ask.share.text, ask.share.filename, env).then(reply);
     return;

@@ -13,7 +13,7 @@ import { auditChannel } from "../src/channel.ts";
 import { renderChannelHtml } from "../src/report-html.ts";
 import type { ChannelSnapshot } from "../src/types.ts";
 import { requireArtifact, requireBrowser } from "./chromium-ci.ts";
-import { frameAsk, shareCard, type ShareEnv } from "../extension/report-share.ts";
+import { copyText, frameAsk, shareCard, type ShareEnv } from "../extension/report-share.ts";
 
 test("Share in the extension's full report saves the card and copies the post text", async (t) => {
   const extDir = join(process.cwd(), "dist-extension", "chromium");
@@ -111,8 +111,19 @@ test("without a share sheet, Share says exactly what it managed to do", async ()
 
 test("the extension page takes only a well-formed ask from the report frame", () => {
   assert.deepEqual(frameAsk({ unslopAsk: "1", copy: "x" }), { id: "1", copy: "x" });
-  assert.equal(frameAsk({ unslopAsk: "1", share: { png, text: "t", filename: "../../evil.exe" } })?.share.filename, "unslop.png");
+  const ask = frameAsk({ unslopAsk: "1", share: { png, text: "t", filename: "../../evil.exe" } });
+  assert.ok(ask && "share" in ask);
+  assert.equal(ask.share.filename, "unslop.png");
   assert.equal(frameAsk({ unslopAsk: "1", share: { png: new Blob(["x"], { type: "text/html" }), text: "t" } }), undefined);
   assert.equal(frameAsk({ copy: "x" }), undefined);
   assert.equal(frameAsk("x"), undefined);
+});
+
+test("when the clipboard API refuses (the press was in the frame), the copy goes through a focused text box", async () => {
+  const { env: e } = env({ clip: false });
+  const copied: string[] = [];
+  assert.equal(await copyText("post", { ...e, legacyCopy: (t) => (copied.push(t), true) }), true);
+  assert.deepEqual(copied, ["post"]);
+  assert.equal(await shareCard(png, "p", "unslop-2026-01-01.png", { ...e, legacyCopy: () => true }), "saved-copied");
+  assert.equal(await copyText("post", { ...e, legacyCopy: () => false }), false);
 });

@@ -33,15 +33,41 @@ export interface ShareEnv {
   navigator: Pick<Navigator, "clipboard"> & Partial<Pick<Navigator, "share" | "canShare">>;
   /** Saves the file to downloads. Throws when it cannot. */
   save: (blob: Blob, filename: string) => void;
+  /** The older copy path, used when the clipboard API refuses (for example "Document is not focused"). */
+  legacyCopy?: (text: string) => boolean;
 }
 
-export async function copyText(text: string, env: Pick<ShareEnv, "navigator">): Promise<boolean> {
+export async function copyText(text: string, env: Pick<ShareEnv, "navigator" | "legacyCopy">): Promise<boolean> {
   try {
     await env.navigator.clipboard.writeText(text);
     return true;
   } catch {
-    return false;
+    // The press happened in the report frame, so this page may not hold focus and the clipboard API may refuse.
+    try {
+      return env.legacyCopy?.(text) ?? false;
+    } catch {
+      return false;
+    }
   }
+}
+
+/** Copies through a focused text box: it takes focus itself, so it works when the press was in the frame. */
+export function textareaCopy(doc: Document): (text: string) => boolean {
+  return (text) => {
+    const box = doc.createElement("textarea");
+    box.value = text;
+    box.setAttribute("readonly", "");
+    box.style.position = "fixed";
+    box.style.opacity = "0";
+    doc.body.appendChild(box);
+    box.focus();
+    box.select();
+    try {
+      return doc.execCommand("copy");
+    } finally {
+      box.remove();
+    }
+  };
 }
 
 /** One press of Share: the share sheet if there is one for files, else save the card and copy the text. */
