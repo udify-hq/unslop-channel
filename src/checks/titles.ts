@@ -99,7 +99,8 @@ export function duplicateTitles(titles: string[]): number[] {
  * ignored). distinctSlotShare: titles whose slot has a content word no other title of the group has,
  * a different subject each time. numberOnlySlotShare: titles whose slot is only numbers. Neither
  * changes the level: on the 2026-12-16 calibration the first fits demonetized and monetized channels
- * alike, and the second appeared on none.
+ * alike (32 of 44 demonetized, 93 of 156 monetized with a template), and the second is rare in both
+ * (3 and 10).
  */
 export function templateSlots(titles: string[], indices: number[]): { distinctSlotShare: number; numberOnlySlotShare: number } {
   if (indices.length < 3) return { distinctSlotShare: 0, numberOnlySlotShare: 0 };
