@@ -1,12 +1,26 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.6. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.7. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.6 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.6) (`manifest.json` at the zip root). 0.6.6 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.7 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.7) (`manifest.json` at the zip root). 0.6.7 asks for no new permission.
 
-## What's new in 0.6.6
+## What's new in 0.6.7
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.7
+• One Share button on the full report: share the result card and post text from your system's share sheet, or save the card and copy the text in one click.
+• Fixed: saving the card and copying the post text from the full report tab now work.
+```
+
+```
+Có gì mới ở 0.6.7
+• Một nút Chia sẻ trong báo cáo đầy đủ: chia sẻ thẻ kết quả và nội dung bài đăng qua bảng chia sẻ của máy, hoặc lưu thẻ và chép nội dung chỉ với một lần bấm.
+• Đã sửa: lưu thẻ và chép nội dung bài đăng từ tab báo cáo đầy đủ giờ hoạt động.
+```
+
+### 0.6.6
 
 ```
 New in 0.6.6
