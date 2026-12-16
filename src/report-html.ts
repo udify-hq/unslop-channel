@@ -288,7 +288,7 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 <label class="opt"><input type="checkbox" id="o-read" checked> ${t("html.share.read")}</label>
 <label class="opt"><input type="checkbox" id="o-rules" checked> ${t("html.share.rules")}</label>
 <label class="opt"><input type="checkbox" id="o-fix" checked> ${t("html.share.fix")}</label></fieldset>
-<div class="acts"><button class="btn" id="save" type="button">${t("html.share.save")}</button><button class="btn ghost" id="copytxt" type="button">${t("html.share.copy")}</button></div>
+<div class="acts"><button class="btn" id="share" type="button">${t("html.share.button")}</button></div>
 <p class="toast" id="sharetoast" role="status"></p>
 <p class="note">${t("html.share.note")}</p></div></div></div></section>
 </main>
@@ -299,15 +299,22 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 const D=JSON.parse(document.getElementById("data").textContent);
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
-const copy=(t,el)=>{const done=()=>{el.textContent=${q(t("html.js.copied"))}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{el.textContent=${q(t("html.js.copyBlocked"))}});else el.textContent=${q(t("html.js.copyUnavailable"))}};
+// In the extension the report runs in a sandboxed frame, where downloads and the clipboard are blocked without an error.
+// The extension page answers "pending" at once and then does the work; with no answer, this page tries on its own.
+const viaParent=msg=>new Promise(res=>{if(window.parent===window)return res(null);const id=String(Math.random()).slice(2);let took=false;const on=e=>{if(e.source!==window.parent||!e.data||e.data.unslopReply!==id)return;if(e.data.result==="pending"){took=true;return}removeEventListener("message",on);res(e.data.result)};addEventListener("message",on);window.parent.postMessage(Object.assign({unslopAsk:id},msg),"*");setTimeout(()=>{if(!took){removeEventListener("message",on);res(null)}},800)});
+const copyLocal=t=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);
+const copy=(t,el)=>viaParent({copy:t}).then(r=>r===null?copyLocal(t):r==="copied").then(ok=>{el.textContent=ok?${q(t("html.js.copied"))}:${q(t("html.js.copyBlocked"))}});
+// One press: the system share sheet with the card and the post text; where there is none, save the card and copy the text.
+const shareLocal=async(b,txt,name)=>{const f=new File([b],name,{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return"shared"}catch(e){if(e&&e.name==="AbortError")return"cancelled"}}let saved=false;try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);saved=true}catch(e){}const copied=await copyLocal(txt);return saved?(copied?"saved-copied":"saved"):(copied?"copied":"failed")};
+const SAID={shared:${q(t("html.js.shared"))},cancelled:"","saved-copied":${q(t("html.js.savedCopied"))},saved:${q(t("html.js.saved"))},copied:${q(t("html.js.copiedNoSave"))},failed:${q(t("html.js.saveBlocked"))}};
 document.querySelectorAll("[data-fix]").forEach(b=>{const k=D.key+":fix"+b.dataset.fix;b.checked=store.get(k)==="1";b.closest(".fix").classList.toggle("done",b.checked);b.addEventListener("change",()=>{store.set(k,b.checked?"1":"");b.closest(".fix").classList.toggle("done",b.checked)})});
 if($("copyfix"))$("copyfix").addEventListener("click",()=>copy(D.fixes.join("\\n"),$("fixtoast")));
 ${cardJs(t)}
 const opt=k=>$("o-"+k).checked;
 const draw=()=>drawCard($("card"),D,opt);
 ["name","read","rules","fix"].forEach(k=>$("o-"+k).addEventListener("change",draw));
-$("save").addEventListener("click",()=>{try{const a=document.createElement("a");a.href=$("card").toDataURL("image/png");a.download="unslop-"+D.date+".png";document.body.appendChild(a);a.click();a.remove();$("sharetoast").textContent=${q(t("html.js.saved"))}}catch(e){$("sharetoast").textContent=${q(t("html.js.saveBlocked"))}}});
-$("copytxt").addEventListener("click",()=>{const l=[(opt("name")?D.name:${q(t("html.myChannel"))})+": "+D.verdict+"."];if(opt("read"))l.push(${jsText(t, "html.card.checked", { n: "D.read.videos" })}+(D.read.scripts?${jsText(t, "html.card.scripts", { n: "D.read.scripts" })}:"")+(D.read.comments?${jsText(t, "html.post.comments", { n: "D.read.comments" })}:"")+".");if(opt("fix")&&D.fixing.length)l.push(${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })}+".");l.push(${q(t("html.post.footer"))});copy(l.join("\\n"),$("sharetoast"))});
+const postText=()=>{const l=[(opt("name")?D.name:${q(t("html.myChannel"))})+": "+D.verdict+"."];if(opt("read"))l.push(${jsText(t, "html.card.checked", { n: "D.read.videos" })}+(D.read.scripts?${jsText(t, "html.card.scripts", { n: "D.read.scripts" })}:"")+(D.read.comments?${jsText(t, "html.post.comments", { n: "D.read.comments" })}:"")+".");if(opt("fix")&&D.fixing.length)l.push(${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })}+".");l.push(${q(t("html.post.footer"))});return l.join("\\n")};
+$("share").addEventListener("click",()=>{const el=$("sharetoast");el.textContent="";$("card").toBlob(b=>{if(!b){el.textContent=SAID.failed;return}const txt=postText(),name="unslop-"+D.date+".png";viaParent({share:{png:b,text:txt,filename:name}}).then(r=>r===null?shareLocal(b,txt,name):r).then(r=>{el.textContent=SAID[r]||""})},"image/png")});
 draw();
 }
 </script>
