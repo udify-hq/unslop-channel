@@ -2,7 +2,7 @@
 
 Where Unslop is going, in order. The reasons and the requirements for each item are in [docs/PRD.md](docs/PRD.md).
 
-Last updated: 2026-12-16. There are no dates here on purpose: items ship when their tests pass, and the order is the commitment.
+Last updated: 2026-12-17. There are no dates here on purpose: items ship when their tests pass, and the order is the commitment.
 
 ## Shipped
 
@@ -25,6 +25,7 @@ Last updated: 2026-12-16. There are no dates here on purpose: items ship when th
 | 0.6.6 | Mass production (upload bursts) is Low risk at most: a channel YouTube reinstated was High risk on bursts alone, and no measure told batch uploaders apart from content farms (#172). A title-template finding says what changes inside the template: a different subject in each title, or only a number (#170) |
 | 0.6.7 | One Share button on the report's share card: it opens the system share sheet with the card and the post text where the browser can share files, and otherwise saves the card and copies the text, saying which worked. In the extension's report tab, saving and copying now work (they silently failed before). The README installs the extension from the Chrome Web Store |
 | 0.6.8 | Long videos only: Shorts are left out of every rule, the sample and the transcripts, and the report says how many Shorts were left out (#183). Comments are read on video pages behind YouTube's "confirm you're not a bot" check, so Viewers complain is measured again (#184). The share card has a Post to row for Facebook, X, Threads and LinkedIn: one press copies the card as one image and opens a new post (#182) |
+| 0.6.9 | Post to: after a network button is pressed, a box shows the paste steps (click in the post box, then Cmd+V or Ctrl+V), and the post text has no link, so Threads and others show the pasted card instead of a link preview (#186) |
 
 ## Now
 

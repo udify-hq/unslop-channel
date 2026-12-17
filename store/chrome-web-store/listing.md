@@ -1,12 +1,24 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.8. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.9. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.8 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.8) (`manifest.json` at the zip root). 0.6.8 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.9 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.9) (`manifest.json` at the zip root). 0.6.9 asks for no new permission.
 
-## What's new in 0.6.8
+## What's new in 0.6.9
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.9
+• Post to Facebook, X, Threads or LinkedIn: a box now shows the two steps to paste the result card into your post, and the post text no longer carries a link, so the card shows instead of a link preview.
+```
+
+```
+Có gì mới ở 0.6.9
+• Đăng lên Facebook, X, Threads hoặc LinkedIn: một khung hiện hai bước để dán thẻ kết quả vào bài đăng, và nội dung bài không còn kèm link, nên bài hiện thẻ thay vì ô xem trước của link.
+```
+
+### 0.6.8
 
 ```
 New in 0.6.8
