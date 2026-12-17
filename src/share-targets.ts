@@ -24,3 +24,9 @@ export function composeUrl(net: Network, text: string): string {
   const base = COMPOSE[net];
   return base.endsWith("=") ? base + encodeURIComponent(text) : base;
 }
+
+/**
+ * How long the report waits between copying the card and opening the new tab, so the reader sees the paste
+ * steps before the new tab takes the screen. Well inside the 5 seconds a click lets a page open a tab.
+ */
+export const OPEN_PAUSE_MS = 1800;
