@@ -45,7 +45,7 @@ A **small change** is a fix with a clear cause, a threshold adjustment backed by
 
 ## Approval levels
 
-Approved by the maintainer on 2026-12-18. Claude runs an improvement loop on its own (listen, pick, build, approve, measure again) and asks the maintainer only where a change is important.
+Approved by the maintainer on 2026-12-18. Claude runs an improvement loop on its own (listen, test independently, pick, build, approve, measure again) and asks the maintainer only where a change is important. Testing independently means Claude uses Unslop as a new user would each week, without waiting for reports: a fresh install of the published package and extension, checks on public channels it has not seen before (legitimate channels that look risky on the surface first, to hunt false alarms), and a review of each report by a reviewer with no context, as a creator would read it. What it finds becomes issues like any other signal.
 
 | Level | What | Who decides |
 |---|---|---|
