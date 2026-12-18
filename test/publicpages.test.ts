@@ -13,6 +13,8 @@ import { fetchChannel } from "../src/ingest/youtube.ts";
 import { isHash } from "../src/phash.ts";
 import { auditChannel } from "../src/channel.ts";
 import { DEFAULT_CONFIG } from "../src/config.ts";
+import { channelReportMarkdown } from "../src/report.ts";
+import { partialHtml } from "../src/report-html.ts";
 
 const CH = "UCfictional0000000000000";
 const vid = (i: number) => `vid${String(i).padStart(8, "0")}`;
@@ -460,8 +462,18 @@ test("a partial check behind the bot check says where to run it, not \"run again
   }
 });
 
-test("a partial check for another reason still says to run again later", () => {
-  const snap = { channel: { id: "UCx", title: "x" }, source: "file", videos: [], incomplete: ["the upload history: YouTube answered HTTP 429."] } as Parameters<typeof auditChannel>[0];
+test("a partial check for another reason still says to run again later, in every output", async () => {
+  const { fetcher } = stub({ "watch?v=": () => ({ status: 200, body: botChecked(0) }) });
+  const behind = await fetchChannel(CH, { fetcher, history: true, frames: true, comments: true, cache: false, recentVideos: 5, mostViewedVideos: 0, imageFetcher: null });
+  const { blockedBy: _, ...snap } = { ...behind, incomplete: ["the upload history: YouTube answered HTTP 429."] };
   const r = auditChannel(snap);
+  assert.equal(r.partial, true);
   assert.equal(r.blockedBy, undefined);
+  assert.match(r.overall.summary, /Run again later\.$/);
+  assert.match(r.limits[0]!, /Run again later\.$/);
+  assert.match(channelReportMarkdown(r), /Run again later for a full check\./);
+  assert.match(partialHtml(r), /Run again later for a full check\./);
+  const blocked = auditChannel(behind);
+  assert.doesNotMatch(channelReportMarkdown(blocked), /Run again later/);
+  assert.match(partialHtml(blocked), /home connection/);
 });
