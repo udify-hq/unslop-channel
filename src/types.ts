@@ -135,6 +135,8 @@ export interface ChannelSnapshot {
    * in plain words. When set, the report is partial: a clean result is never given on it.
    */
   incomplete?: string[];
+  /** Set when YouTube showed its "confirm you're not a bot" check on sampled video pages: running again from the same place rarely helps. */
+  blockedBy?: "bot-check";
   videos: Video[];
 }
 
@@ -278,6 +280,8 @@ export interface ChannelReport {
   partial?: boolean;
   /** What was missing, in plain words, when partial. */
   partialReasons?: string[];
+  /** Set when the reads were partial because YouTube showed its bot check: the advice is where to run, not to run again later. */
+  blockedBy?: "bot-check";
   /** The channel's genre as far as sources are concerned, and why. */
   genre?: { genre: "factual" | "story" | "music" | "unknown"; by: "category" | "text" | "setting" | "none"; reason: string };
   /** Set when Shorts and long videos were checked apart (#46): uploads of each format and how many of them were sampled. */

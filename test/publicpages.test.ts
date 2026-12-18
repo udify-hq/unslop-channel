@@ -12,6 +12,7 @@ import { parseComments, parseWatchPage } from "../src/ingest/watch.ts";
 import { fetchChannel } from "../src/ingest/youtube.ts";
 import { isHash } from "../src/phash.ts";
 import { auditChannel } from "../src/channel.ts";
+import { DEFAULT_CONFIG } from "../src/config.ts";
 
 const CH = "UCfictional0000000000000";
 const vid = (i: number) => `vid${String(i).padStart(8, "0")}`;
@@ -440,4 +441,27 @@ test("comments are read for sampled videos whose player shows the bot check, and
   assert.equal(snap.videos.filter((v) => (v.comments?.length ?? 0) >= 5).length, 5);
   assert.match(snap.notes!.join(" "), /5 of 5 video pages showed YouTube's "confirm you're not a bot" check/);
   assert.match(snap.incomplete!.join(" "), /not a bot" check/);
+});
+
+// Running again from the same place rarely helps after the bot check: YouTube shows it to cloud servers and VPNs
+// (every sampled page from the cloud on 2026-12-11 and 2026-12-18, none on a home connection). The advice says where to run instead.
+test("a partial check behind the bot check says where to run it, not \"run again later\"", async () => {
+  const { fetcher } = stub({ "watch?v=": () => ({ status: 200, body: botChecked(0) }) });
+  const snap = await fetchChannel(CH, { fetcher, history: true, frames: true, comments: true, cache: false, recentVideos: 5, mostViewedVideos: 0, imageFetcher: null });
+  assert.equal(snap.blockedBy, "bot-check");
+  assert.doesNotMatch(snap.notes!.join(" "), /Run again later/);
+  for (const lang of ["en", "vi"] as const) {
+    const r = auditChannel(snap, { ...DEFAULT_CONFIG, lang });
+    assert.equal(r.partial, true);
+    assert.equal(r.blockedBy, "bot-check");
+    const text = [r.overall.summary, r.limits[0]!].join(" ");
+    assert.doesNotMatch(text, lang === "en" ? /Run again later/ : /Hãy chạy lại sau/);
+    assert.match(text, lang === "en" ? /home connection/ : /mạng gia đình/);
+  }
+});
+
+test("a partial check for another reason still says to run again later", () => {
+  const snap = { channel: { id: "UCx", title: "x" }, source: "file", videos: [], incomplete: ["the upload history: YouTube answered HTTP 429."] } as Parameters<typeof auditChannel>[0];
+  const r = auditChannel(snap);
+  assert.equal(r.blockedBy, undefined);
 });

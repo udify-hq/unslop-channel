@@ -63,7 +63,7 @@ export function channelReportMarkdown(report: ChannelReport, lang: Lang = report
     "",
     `**${resultHeadline(r.overall.verdict, r.counts, t)}** · ${r.summary.rulesMeasured ? `${t("report.rulesFlagged", { k: r.summary.rulesFlagged, n: r.summary.rulesMeasured })} · ` : ""}${t("report.counts", { videos: r.videosAnalyzed, transcripts: r.transcriptsAnalyzed, source: r.dataSource })}`,
     ...(flaggedFirst(r, lang) ? ["", flaggedFirst(r, lang)!] : []),
-    ...(r.partial ? ["", `> **${t("report.partialLabel")}** ${t("report.partialText", { reasons: r.partialReasons!.join(" ") })}`] : []),
+    ...(r.partial ? ["", `> **${t("report.partialLabel")}** ${t("report.partialText", { reasons: r.partialReasons!.join(" "), advice: t(r.blockedBy === "bot-check" ? "partial.advice.botCheck" : "partial.advice.laterFull") })}`] : []),
     "",
     r.overall.summary,
     "",
