@@ -12,6 +12,9 @@ import { docxToText } from "../src/ingest/docx.ts";
 import { render } from "../src/report.ts";
 import type { Declarations, DraftReport } from "../src/types.ts";
 
+// These tests stub YouTube's public pages. A key in the shell would send reads to the Data API instead (#192).
+delete process.env.YOUTUBE_API_KEY;
+
 // Fictional draft scripts only.
 const TITLE = "Why the lighthouse keeper of Vell kept two clocks";
 const PARAS = [
@@ -424,6 +427,7 @@ test("the result sheet headline never promises anything", () => {
 });
 
 import { renderDraftHtml, renderDraftFragment, fixListMarkdown } from "../src/report-draft-html.ts";
+
 
 test("the draft HTML report: self-contained, marks in the script, answers labelled, no promises (#92)", () => {
   const prev = tmp();

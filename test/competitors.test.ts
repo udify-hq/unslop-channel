@@ -8,6 +8,9 @@ import { DEFAULT_CONFIG, resolveConfig } from "../src/config.ts";
 import { competitorCheck, verbatimShare, withoutQuotes } from "../src/gate/content.ts";
 import { ageInYears, parseSearch, pickCompetitors } from "../src/ingest/search.ts";
 
+// These tests stub YouTube's public pages. A key in the shell would send reads to the Data API instead (#192).
+delete process.env.YOUTUBE_API_KEY;
+
 // Fictional videos, channels and scripts only (#90 item 2).
 const OWN = "UCfictionalharbour00000a";
 const OTHER = "UCfictionalrival0000000b";
