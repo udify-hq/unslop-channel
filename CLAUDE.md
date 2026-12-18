@@ -14,5 +14,5 @@ The workflow in AGENTS.md is the rule. This repository does not depend on any Cl
 ## Rules
 
 - Specs and plans go in `design/specs/` and `design/plans/`, never under `docs/` (`docs/` ships to npm). A spec links its issue and PRD requirement and covers how, not what.
-- Finishing a branch means pushing it and opening a pull request. Never merge locally and never push to `main`.
+- Finishing a branch means pushing it and opening a pull request. Never merge locally and never push to `main`. Merge through GitHub only as AGENTS.md > Approval levels allows.
 - Worktrees on a local machine go in `.worktrees/` (ignored by git). A cloud session is already isolated.

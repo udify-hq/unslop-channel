@@ -37,11 +37,30 @@ Thresholds live in `src/config.ts`. A change to how a signal is computed updates
 4. **Verify.** `npm run typecheck`, `npm test` and `npm run build` pass, the golden set is clean, and the example CLI command runs. Do not report work as done before this.
 5. **Live run** (when ingestion changes). Run the built CLI on a few real public channels and report what changed.
 6. **Calibration gate.** A change to a threshold or to how a signal is computed is re-run on the calibration sample before review. The pull request states the before and after flag counts. A signal may be High risk only after calibration shows it does not flag legitimate channels.
-7. **Pull request.** Fill in the template and write `Closes #<issue>`. The Claude review workflow reviews every pull request against this file (cross-review) and posts its findings as comments; answer each finding before the pull request goes to the maintainer; mention `@claude` in a comment to ask it something. CI must be green. **One approval point:** every pull request, from any agent, is brought to the maintainer for approval in one place only, the project chat, where Claude presents it. Once the maintainer approves there, Claude merges it. Other agents never ask the maintainer to merge anywhere else and never merge themselves.
+7. **Pull request.** Fill in the template and write `Closes #<issue>`. The Claude review workflow reviews every pull request against this file (cross-review) and posts its findings as comments; answer each finding before the pull request goes to the maintainer; mention `@claude` in a comment to ask it something. CI must be green. **One approval point:** a pull request that needs the maintainer (see [Approval levels](#approval-levels)) is brought to them in one place only, the project chat, where Claude presents it. Once the maintainer approves there, Claude merges it. Claude merges a level 1 pull request itself when every level 1 condition holds. Other agents never ask the maintainer to merge anywhere else and never merge themselves.
 8. **Release.** A version bump is its own pull request, follows CONTRIBUTING > Releasing, and is merged only with the maintainer's explicit consent: merging it publishes to npm and the MCP Registry.
 9. **Docs.** After a merge that changes behaviour, update README, ROADMAP.md and docs/PRD.md to match. Claude then updates the maintainer's Notion PRD and Roadmap pages (in Vietnamese) to match, through the Notion connector, and says what it changed. Another agent without Notion access asks Claude to do it.
 
 A **small change** is a fix with a clear cause, a threshold adjustment backed by a fixture, wording, docs or a test. It skips steps 1 and 2; describe the intended change in a few lines in the issue or pull request instead.
+
+## Approval levels
+
+Approved by the maintainer on 2026-12-18. Claude runs an improvement loop on its own (listen, pick, build, approve, measure again) and asks the maintainer only where a change is important.
+
+| Level | What | Who decides |
+|---|---|---|
+| 1. Claude merges | A fix with a clear cause, a new test or golden case, wording, docs, translated READMEs, calibration and research runs | Claude, only when all four conditions below hold |
+| 2. Maintainer approves in the project chat | A release, a spec for a new check or a change to how a signal is computed, a threshold change (with before and after flag counts), any rule raised to High risk, a new extension permission, a change to ROADMAP.md order | The maintainer, on a decision card |
+| 3. Never without the maintainer's own words | A public post or reply in the maintainer's name, a submission to an outside directory or repository, more than 10 USD a month of paid API use, a change to this workflow, anything under Never | The maintainer |
+
+A level 1 pull request is merged by Claude only when:
+
+1. CI is green and the golden set is clean.
+2. No flag count changes on the calibration sample or on the fixed set of public channels used for the weekly check.
+3. Every cross-review finding has been answered.
+4. It does not touch `src/config.ts`, change a severity, or bump the version.
+
+If any condition fails, the pull request is level 2. Claude keeps at most 3 of its pull requests open at once, stops a task after it fails twice in a row, and merges nothing while CI on `main` is red.
 
 ## Cross-review checklist
 
@@ -56,8 +75,8 @@ When you review a pull request (the Claude review workflow does this on every on
 
 ## Never
 
-- Push to `main`, merge without the maintainer's approval, or bump the version in a feature pull request.
-- Merge a pull request yourself unless you are Claude acting on the maintainer's approval in the project chat, or ask the maintainer for a merge anywhere else.
+- Push to `main`, merge a level 2 or 3 change without the maintainer's approval, or bump the version in a feature pull request.
+- Merge a pull request yourself unless you are Claude, acting on the maintainer's approval in the project chat or on a level 1 pull request that meets every condition, or ask the maintainer for a merge anywhere else.
 - Commit private or real channel data, credentials or analytics.
 - Put specs, plans or notes under `docs/`.
 - Add telemetry, AI detection, or anything whose purpose is to evade detection.
