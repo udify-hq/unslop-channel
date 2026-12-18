@@ -53,7 +53,7 @@ function notMeasured(r: ChannelReport, t: T): string {
 
 /** One line under the verdict when part of the reads did not complete (#44). Never hidden. */
 export function partialHtml(r: ChannelReport, t: T = en()): string {
-  return r.partial ? `<p class="partial"><b>${t("report.partialLabel")}</b> ${esc(t("report.partialText", { reasons: r.partialReasons!.join(" ") }))}</p>` : "";
+  return r.partial ? `<p class="partial"><b>${t("report.partialLabel")}</b> ${esc(t("report.partialText", { reasons: r.partialReasons!.join(" "), advice: t(r.blockedBy === "bot-check" ? "partial.advice.botCheck" : "partial.advice.laterFull") }))}</p>` : "";
 }
 
 /** The verdict as one sentence, the way the report and the share card say it. */

@@ -193,10 +193,10 @@ export async function enrichSample(snapshot: ChannelSnapshot, pages: PageFetcher
   }
   if (botChecked) {
     const what = `${botChecked} of ${sample.length} video pages showed YouTube's "confirm you're not a bot" check, so their dates and preview frames were not read${opts.comments ? "; their comments were" : ""}.`;
-    notes.push(`Sampled videos: ${what} Run again later.`);
+    notes.push(`Sampled videos: ${what} YouTube shows this check to many cloud servers and VPNs, so running again from the same place rarely helps: run it from a computer on a home connection, or in the browser extension.`);
     if (opts.frames) incomplete.push(`sampled videos: ${what}`);
   }
   if (fromCache) notes.push(`Preview frames of ${fromCache} ${fromCache === 1 ? "video" : "videos"} came from this machine's cache; run with --no-cache to read them again.`);
   if (commentsFromCache) notes.push(`Comments of ${commentsFromCache} ${commentsFromCache === 1 ? "video" : "videos"} came from this machine's cache (read within the last ${COMMENTS_CACHE_DAYS} days); run with --no-cache to read them again.`);
-  return { ...snapshot, notes, ...(incomplete.length ? { incomplete } : {}), videos: snapshot.videos.map((v) => byId.get(v.id)!) };
+  return { ...snapshot, notes, ...(incomplete.length ? { incomplete } : {}), ...(botChecked && opts.frames ? { blockedBy: "bot-check" as const } : {}), videos: snapshot.videos.map((v) => byId.get(v.id)!) };
 }

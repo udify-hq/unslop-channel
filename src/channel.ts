@@ -196,7 +196,9 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
   const notEnough = !enough ? "few-videos" : partialClean ? "partial" : noScriptsClean ? "no-scripts" : undefined;
 
   const limits = [t("channel.limit.alignment"), t("channel.limit.mostSerious"), t("channel.limit.calibration")];
-  if (partialReasons) limits.unshift(t(partialClean ? "channel.limit.partialClean" : "channel.limit.partial", { reasons: partialReasons.join(" ") }));
+  const botCheck = !!partialReasons && snapshot.blockedBy === "bot-check";
+  const advice = t(botCheck ? "partial.advice.botCheck" : "partial.advice.later");
+  if (partialReasons) limits.unshift(t(partialClean ? "channel.limit.partialClean" : "channel.limit.partial", { reasons: partialReasons.join(" "), advice }));
   if (!enough) limits.unshift(t("channel.limit.notEnough", { n: snapshot.videos.length, min: config.minVideos }));
   if (shortsLeftOut) limits.push(t("channel.limit.shortsLeftOut", { n: shortsLeftOut, max: config.shorts.maxSeconds }));
   if (split) limits.push(t("channel.limit.split", { shorts: split.shorts.length, long: split.long.length, max: config.shorts.maxSeconds, newest: config.shorts.recentVideos, viewed: config.shorts.mostViewedVideos }));
@@ -218,7 +220,7 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
   const summary = !enough
     ? t("channel.summary.notEnough", { n: snapshot.videos.length, min: config.minVideos, noFlags })
     : partialClean
-    ? t("channel.summary.partial", { noFlags })
+    ? t("channel.summary.partial", { noFlags, advice })
     : noScriptsClean
     ? t("channel.summary.noScripts", { noFlags }) + (notes.length ? " " + t("channel.summary.oneNote", { title: notes[0]!.title.toLowerCase() }) : "")
     : !worst
@@ -263,7 +265,7 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
     summary: summaryObj,
     signals: publicSignals,
     topFixes,
-    ...(partialReasons ? { partial: true, partialReasons } : {}),
+    ...(partialReasons ? { partial: true, partialReasons, ...(botCheck ? { blockedBy: "bot-check" as const } : {}) } : {}),
     genre,
     ...(split ? { formats: { shorts: { uploads: split.shorts.length, sampled: parts[1]!.recent.length }, long: { uploads: split.long.length, sampled: parts[0]!.recent.length } } } : {}),
     limits,
