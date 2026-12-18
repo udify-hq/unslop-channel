@@ -425,6 +425,9 @@ test("the result sheet headline never promises anything", () => {
 
 import { renderDraftHtml, renderDraftFragment, fixListMarkdown } from "../src/report-draft-html.ts";
 
+// These tests stub YouTube's public pages. A key in the shell would send reads to the Data API instead (#192).
+delete process.env.YOUTUBE_API_KEY;
+
 test("the draft HTML report: self-contained, marks in the script, answers labelled, no promises (#92)", () => {
   const prev = tmp();
   writeFileSync(join(prev, "old.md"), `# Old\n\n${PARAS.slice(0, 3).join(" ")}\n`);
