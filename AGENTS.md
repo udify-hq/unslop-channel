@@ -51,14 +51,14 @@ Approved by the maintainer on 2026-12-18. Claude runs an improvement loop on its
 |---|---|---|
 | 1. Claude merges | A fix with a clear cause, a new test or golden case, wording, docs, translated READMEs, calibration and research runs | Claude, only when all four conditions below hold |
 | 2. Maintainer approves in the project chat | A release, a spec for a new check or a change to how a signal is computed, a threshold change (with before and after flag counts), any rule raised to High risk, a new extension permission, a change to ROADMAP.md order | The maintainer, on a decision card |
-| 3. Never without the maintainer's own words | A public post or reply in the maintainer's name, a submission to an outside directory or repository, more than 10 USD a month of paid API use, a change to this workflow, anything under Never | The maintainer |
+| 3. Never without the maintainer's own words | A public post or reply in the maintainer's name, a submission to an outside directory or repository, more than 10 USD a month of paid API use, a change to this workflow | The maintainer |
 
 A level 1 pull request is merged by Claude only when:
 
 1. CI is green and the golden set is clean.
-2. No flag count changes on the calibration sample or on the fixed set of public channels used for the weekly check.
-3. Every cross-review finding has been answered.
-4. It does not touch `src/config.ts`, change a severity, or bump the version.
+2. No flag count changes on the calibration sample or on the fixed set of public channels used for the weekly check (both kept outside this repository, like all real channel data).
+3. Every cross-review finding has been answered (by Claude, the author, in a pull request comment).
+4. It does not touch `src/config.ts`, `src/checks/` or `src/gate/`, change a severity, or bump the version. A fix inside a check is level 2, even with a clear cause.
 
 If any condition fails, the pull request is level 2. Claude keeps at most 3 of its pull requests open at once, stops a task after it fails twice in a row, and merges nothing while CI on `main` is red.
 
