@@ -10,7 +10,7 @@ Công cụ kiểm tra miễn phí cho kênh faceless và kênh có dùng AI. M�
 
 **[➜ Thêm vào Chrome, miễn phí](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)** · Dùng được cả trên Edge · [Firefox](../extension.md#firefox)
 
-[![Unslop kiểm tra một kênh hư cấu: bấm Check this channel trên trang kênh, side panel hiện Cần sửa, Sửa trước: Kịch bản lặp lại, cùng hai video dùng chung kịch bản](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/demo.vi.gif)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)
+[![Unslop kiểm tra một kênh hư cấu: bấm Kiểm tra kênh này trên trang kênh, side panel hiện Cần sửa, Sửa trước: Kịch bản lặp lại, cùng hai video dùng chung kịch bản](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/demo.vi.gif)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)
 
 ## YouTube không cấm AI. YouTube tắt kiếm tiền vì nội dung lặp lại, và không nói video nào.
 
@@ -31,7 +31,7 @@ Unslop nói cho bạn biết. Nó đối chiếu kênh của bạn với chính 
 
 ## Bắt đầu trong 30 giây
 
-**1. Trên trình duyệt (dễ nhất).** [Thêm Unslop vào Chrome](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj), mở một kênh YouTube bất kỳ và bấm **Check this channel**. Dùng được cả trên Edge; Firefox cài từ file zip ([hướng dẫn](../extension.md)). Bấm **VI** ở đầu báo cáo để xem bằng tiếng Việt.
+**1. Trên trình duyệt (dễ nhất).** [Thêm Unslop vào Chrome](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj), mở một kênh YouTube bất kỳ và bấm **Check this channel** (khi trình duyệt dùng tiếng Việt, nút là **Kiểm tra kênh này**). Dùng được cả trên Edge; Firefox cài từ file zip ([hướng dẫn](../extension.md)). Bấm **VI** ở đầu báo cáo để xem bằng tiếng Việt; panel sẽ nhớ lựa chọn này.
 
 **2. Nhờ AI agent** (nếu bạn dùng Claude Code, Codex hay Cursor). Dán câu này vào Claude Code, Codex, Cursor hoặc agent bất kỳ:
 

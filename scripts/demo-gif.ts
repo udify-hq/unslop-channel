@@ -1,5 +1,5 @@
 // Renders assets/demo.gif (or assets/demo.vi.gif with `vi`), the README's demo: a click on Check this channel,
-// the progress steps, then the result. The panel's own buttons are English in both; the report follows the language.
+// the progress steps, then the result. The panel's buttons and the report are in the chosen language.
 // Usage: npm run build:extension, then node scripts/demo-gif.ts [path-to-chrome] [en|vi] (needs ffmpeg on the PATH)
 // (needs playwright-core, installed with the package: npm install first).
 // The panel is the built dist-extension/chromium/panel.html with a stub for the extension APIs,
@@ -14,6 +14,7 @@ import { auditChannel } from "../src/channel.ts";
 import { loadSnapshot } from "../src/ingest/files.ts";
 import { render } from "../src/core.ts";
 import { resultViews } from "../extension/panel-view.ts";
+import { translator } from "../src/i18n.ts";
 
 const { chromium } = await import("playwright-core");
 const executablePath = process.argv[2] ?? process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
@@ -62,11 +63,14 @@ async function panel(report: Awaited<ReturnType<typeof stored>> | undefined, ste
   if (report) await page.locator("#report .langs").waitFor();
   else await page.locator("#check-btn").waitFor();
   if (step.pressed || step.at) {
-    await page.evaluate(({ at, done }) => {
+    const { t } = translator(LANG);
+    const checking = t("panel.ui.checking");
+    const progress = Array.from({ length: 13 }, (_, n) => t("panel.ui.progress", { done: n, total: 12 }));
+    await page.evaluate(({ at, done, checking, progress }) => {
       const btn = document.getElementById("check-btn") as HTMLButtonElement;
       if (!at) { btn.style.filter = "brightness(1.6)"; return; }
-      btn.textContent = "Checking…"; btn.disabled = true;
-      const sub = document.getElementById("channel-sub"); if (sub) sub.textContent = "Checking…";
+      btn.textContent = checking; btn.disabled = true;
+      const sub = document.getElementById("channel-sub"); if (sub) sub.textContent = checking;
       const order = ["data", "transcripts", "analyzing"]; const index = order.indexOf(at);
       const steps = document.getElementById("steps")!; steps.hidden = false;
       for (const [i, s] of order.entries()) {
@@ -74,11 +78,11 @@ async function panel(report: Awaited<ReturnType<typeof stored>> | undefined, ste
         li.className = `step ${i < index ? "done" : i === index ? "now" : "todo"}`;
         if (s === "transcripts" && i <= index) {
           const n = i < index ? 12 : done ?? 0;
-          li.querySelector("small")!.textContent = `${n} of 12`;
+          li.querySelector("small")!.textContent = progress[n]!;
           li.querySelector<HTMLElement>(".bar i")!.style.width = `${Math.round((n / 12) * 100)}%`;
         }
       }
-    }, { at: step.at, done: step.done });
+    }, { at: step.at, done: step.done, checking, progress });
   }
   const png = (await page.screenshot()).toString("base64");
   await page.close();

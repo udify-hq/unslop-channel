@@ -8,6 +8,7 @@ import { DEFAULT_SHORTS } from "../src/sample.ts";
  * tabs.create, tabs.update, tabs.get, tabs.remove and tabs.sendMessage need no "tabs" permission;
  * the URL of a youtube.com tab is visible because www.youtube.com is in host_permissions.
  */
+import { translator, type Lang } from "../src/i18n.ts";
 import { panelRowsToCues, type BrowserReader, type TranscriptOptions } from "../src/ingest/transcripts.ts";
 import type { PanelRow } from "../src/ingest/transcript-panel.ts";
 import { isWatchUrl, TRANSCRIPT_TYPE } from "./transcript-page-core.ts";
@@ -195,8 +196,6 @@ export function tabTranscriptOptions(reader: BrowserReader, sample: number, onPr
 }
 
 /** What the panel says before a check, so a window that appears on its own is never a surprise. */
-export function transcriptNote(way: TabWay): string {
-  return way === "window"
-    ? "To read transcripts, Firefox opens each sampled video (about 12) in a small muted window, one at a time, for about 10 seconds, then closes it. Firefox does not draw a video page in a background tab, so a window is the only way it can read one. If you are signed in to YouTube, the videos may show up in your watch history."
-    : "The check opens each sampled video (about 12) in a muted background tab, one at a time, then closes it. If you are signed in to YouTube, the videos may show up in your watch history.";
+export function transcriptNote(way: TabWay, lang: Lang = "en"): string {
+  return translator(lang).t(way === "window" ? "panel.ui.noteWindow" : "panel.ui.noteTab");
 }

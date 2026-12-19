@@ -143,7 +143,7 @@
   <header class="hd">
     <svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="120" height="120" rx="28" fill="#1c1917" stroke="#4a433e" stroke-width="4"/><circle cx="34" cy="38" r="11" fill="#ff9a85"/><rect x="54" y="32" width="50" height="12" rx="6" fill="#f5efe6"/><circle cx="34" cy="64" r="11" fill="#b5f0cc"/><rect x="54" y="58" width="50" height="12" rx="6" fill="#f5efe6"/><circle cx="34" cy="90" r="11" fill="#f5efe6"/><rect x="54" y="84" width="38" height="12" rx="6" fill="#f5efe6"/></svg>
     <b>Unslop</b>
-    <button id="options-btn" class="icon-btn" type="button" title="Options" aria-label="Options">
+    <button id="options-btn" class="icon-btn" type="button" title="Options" aria-label="Options" data-i18n-title="panel.ui.options" data-i18n-label="panel.ui.options">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
   </header>
@@ -154,11 +154,11 @@
         <div><span id="channel-ref"></span><span id="channel-sub"></span></div>
       </div>
       <ol class="steps" id="steps" hidden>
-        <li class="step todo" data-step="data"><span class="d"></span><span>Channel data</span><small></small></li>
-        <li class="step todo" data-step="transcripts"><span class="d"></span><span>Reading transcripts</span><small></small><span class="bar"><i></i></span></li>
-        <li class="step todo" data-step="analyzing"><span class="d"></span><span>Analyzing</span><small></small></li>
+        <li class="step todo" data-step="data"><span class="d"></span><span data-i18n="panel.ui.stepData">Channel data</span><small></small></li>
+        <li class="step todo" data-step="transcripts"><span class="d"></span><span data-i18n="panel.ui.stepTranscripts">Reading transcripts</span><small></small><span class="bar"><i></i></span></li>
+        <li class="step todo" data-step="analyzing"><span class="d"></span><span data-i18n="panel.ui.stepAnalyzing">Analyzing</span><small></small></li>
       </ol>
-      <button id="check-btn" class="btn" type="button">Check this channel</button>
+      <button id="check-btn" class="btn" type="button" data-i18n="panel.ui.checkChannel">Check this channel</button>
       <div id="status-line" role="status"></div>
       <p id="transcript-note">
         The check opens each sampled video (about 12) in a muted background tab, one at a time, then
@@ -169,11 +169,11 @@
     <div id="report-text"></div>
   </main>
   <footer class="ft">
-    <button id="open-full" class="lk" type="button" disabled>Open full report</button>
-    <button id="download-md" class="lk" type="button" title="Download Markdown" disabled>.md</button>
-    <button id="download-json" class="lk" type="button" title="Download JSON" disabled>.json</button>
+    <button id="open-full" class="lk" type="button" disabled data-i18n="html.openFull">Open full report</button>
+    <button id="download-md" class="lk" type="button" title="Download Markdown" data-i18n-title="panel.ui.downloadMd" disabled>.md</button>
+    <button id="download-json" class="lk" type="button" title="Download JSON" data-i18n-title="panel.ui.downloadJson" disabled>.json</button>
     <span class="sp"></span>
-    <button id="clear-data" class="text-btn" type="button">Clear data</button>
+    <button id="clear-data" class="text-btn" type="button" data-i18n="panel.ui.clearData">Clear data</button>
   </footer>
   <script type="module" src="panel.js"></script>
 </body>
