@@ -53,8 +53,14 @@ function notMeasured(r: ChannelReport, t: T): string {
 }
 
 /** One line under the verdict when part of the reads did not complete (#44). Never hidden. */
-export function partialHtml(r: ChannelReport, t: T = en()): string {
-  return r.partial ? `<p class="partial"><b>${t("report.partialLabel")}</b> ${esc(t("report.partialText", { reasons: r.partialReasons!.join(" "), advice: t(r.blockedBy === "bot-check" ? "partial.advice.botCheck" : "partial.advice.laterFull") }))}</p>` : "";
+export function partialHtml(r: ChannelReport, t: T = en(), next = ""): string {
+  return r.partial ? `<p class="partial"><b>${t("report.partialLabel")}</b> ${esc(partialText(r, t, next))}</p>` : "";
+}
+
+/** Why part of the reads did not complete, then what to do, unless the text shown right after it (next) already says what to do. */
+export function partialText(r: ChannelReport, t: T, next = ""): string {
+  const advice = t(r.blockedBy === "bot-check" ? "partial.advice.botCheck" : "partial.advice.laterFull");
+  return t("report.partialText", { reasons: r.partialReasons!.join(" "), advice: next.includes(advice) ? "" : advice }).trim();
 }
 
 /** The verdict as one sentence, the way the report and the share card say it. */
@@ -289,7 +295,7 @@ ${REPORT_CSS}</style></head>
 <body data-v="${level}">
 <header class="top">
 <div class="field"><div class="ch">${esc(r.channel.title)}<small>${esc(t("html.checkedOn", { date, version: r.version }))}</small></div>
-<h1>${headlineHtml(r, t)}</h1>${fixFirstHtml(r, t)}${partialHtml(r, t)}${level === "pass" || level === "skipped" ? `<p style="margin:0;max-width:36ch">${esc(r.overall.summary)}</p>` : ""}
+<h1>${headlineHtml(r, t)}</h1>${fixFirstHtml(r, t)}${partialHtml(r, t, level === "pass" || level === "skipped" ? r.overall.summary : "")}${level === "pass" || level === "skipped" ? `<p style="margin:0;max-width:36ch">${esc(r.overall.summary)}</p>` : ""}
 ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.card.ofRules", { n: s.rulesMeasured })}.${s.rulesFlagged ? " " + t("html.namesVideos") : ""}</span></div>` : ""}<p class="checked"><a href="#every">${esc(t("creator.checkedOf", { n: checked, m: total }))}</a></p></div>
 <div class="rules"><h3>${t("html.rulesHeading")}</h3>${rows}</div>
 </header>

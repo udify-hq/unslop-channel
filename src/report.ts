@@ -3,7 +3,7 @@ import { lookFirstTodo } from "./look-first.ts";
 
 import { CALIBRATION_LABEL } from "./config.ts";
 import { bilingualPage } from "./bilingual.ts";
-import { AFTER_DEMONETIZATION_KEYS, renderChannelHtml } from "./report-html.ts";
+import { AFTER_DEMONETIZATION_KEYS, partialText, renderChannelHtml } from "./report-html.ts";
 import { adCategoryText, adLevelText, adWhereText, answeredBy, answerWord, changedMetrics, clock, draftHeadlineText, renderDraftHtml } from "./report-draft-html.ts";
 import { fixFirstLine, fixLabel, levelText, resultHeadline, verdictText } from "./verdict-text.ts";
 import { LANGS, inLang, reportLang, translator, type Lang, type MsgKey, type Translator } from "./i18n.ts";
@@ -79,7 +79,7 @@ export function channelReportMarkdown(report: ChannelReport, lang: Lang = report
     "",
     `**${resultHeadline(r.overall.verdict, r.counts, t)}** · ${r.summary.rulesMeasured ? `${t("report.rulesFlagged", { k: r.summary.rulesFlagged, n: r.summary.rulesMeasured })} · ` : ""}${t("report.counts", { videos: r.videosAnalyzed, transcripts: r.transcriptsAnalyzed, source: r.dataSource })}`,
     ...(flaggedFirst(r, lang) ? ["", flaggedFirst(r, lang)!] : []),
-    ...(r.partial ? ["", `> **${t("report.partialLabel")}** ${t("report.partialText", { reasons: r.partialReasons!.join(" "), advice: t(r.blockedBy === "bot-check" ? "partial.advice.botCheck" : "partial.advice.laterFull") })}`] : []),
+    ...(r.partial ? ["", `> **${t("report.partialLabel")}** ${partialText(r, t, r.overall.summary)}`] : []),
     "",
     r.overall.summary,
     "",
