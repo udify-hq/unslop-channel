@@ -73,7 +73,10 @@ The README's demo, `assets/demo.gif`, is drawn from the real side panel on the s
 ```bash
 npm run build:extension
 npx -p playwright-core node scripts/demo-gif.ts /path/to/chrome
+npx -p playwright-core node scripts/demo-gif.ts /path/to/chrome vi   # assets/demo.vi.gif for the Vietnamese README
 ```
+
+`scripts/extension-images.ts` also writes `assets/extension-states.vi.png`, the same three panels in Vietnamese.
 
 Use fictional channels only.
 
