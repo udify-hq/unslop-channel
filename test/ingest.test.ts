@@ -66,6 +66,20 @@ test("no-key mode reads only the feed; key mode reads only the official API", as
   assert.ok(calls.every((u) => u.startsWith("https://www.googleapis.com/youtube/v3/")));
 });
 
+test("key mode: a channel with no public uploads gives an empty list, not an API error (#198)", async () => {
+  const apiFetcher = (playlistStatus: number) => async (url: string) => {
+    if (url.includes("/channels?"))
+      return { ok: true, status: 200, text: async () => JSON.stringify({ items: [{ id: ID, snippet: { title: "Empty" }, contentDetails: { relatedPlaylists: { uploads: "UUx" } } }] }) };
+    if (url.includes("/playlistItems?"))
+      return { ok: false, status: playlistStatus, text: async () => JSON.stringify({ error: { message: playlistStatus === 404 ? "The playlist cannot be found." : "Quota exceeded." } }) };
+    throw new Error(`unexpected call ${url}`);
+  };
+  const s = await fetchChannel("@empty", { apiKey: "k", fetcher: apiFetcher(404) });
+  assert.equal(s.videos.length, 0);
+  assert.equal(s.channel.title, "Empty");
+  await assert.rejects(fetchChannel("@empty", { apiKey: "k", fetcher: apiFetcher(403) }), /HTTP 403/);
+});
+
 test("durations and captions", () => {
   assert.equal(parseIsoDuration("PT1H2M3S"), 3723);
   assert.equal(captionsToText("1\n00:00:01,000 --> 00:00:02,000\nHello <i>there</i>\n\n2\n00:00:02,000 --> 00:00:03,000\nfriend\n"), "Hello there friend");
