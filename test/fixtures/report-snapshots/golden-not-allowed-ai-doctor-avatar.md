@@ -17,6 +17,9 @@ Most serious: expert claims on sensitive topics.
    - "Stop Taking This Common Medication" and "Anxiety Gone in Seven Days" (37% of 5-word phrases shared, names and numbers hidden)
    - "Three Signs of Diabetes You Are Ignoring" and "Anxiety Gone in Seven Days" (37% of 5-word phrases shared, names and numbers hidden)
 3. **Signs of real human work** (Info, measured): List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review. (Policy: Bonus across all areas)
+   - The Weight Loss Trick Hospitals Hide (no sources in the description)
+   - Anxiety Gone in Seven Days (no sources in the description)
+   - Three Signs of Diabetes You Are Ignoring (no sources in the description)
 
 ## Videos to look at first
 

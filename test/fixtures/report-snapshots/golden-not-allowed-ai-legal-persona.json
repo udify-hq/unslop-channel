@@ -290,7 +290,23 @@
       "level": "info",
       "summary": "Genre: not clear (the categories and words of the videos don't point to one genre). 0 of 6 descriptions cite sources; the About page is empty or very short. If this channel explains real events, pass --genre factual to check its sources.",
       "fix": "List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review.",
-      "evidence": [],
+      "evidence": [
+        {
+          "ref": "gal0000005",
+          "label": "The Contract Clause That Is Never Enforceable",
+          "detail": "no sources in the description"
+        },
+        {
+          "ref": "gal0000004",
+          "label": "How to Win a Court Case Without an Attorney",
+          "detail": "no sources in the description"
+        },
+        {
+          "ref": "gal0000003",
+          "label": "Visa Application Denied? Do This",
+          "detail": "no sources in the description"
+        }
+      ],
       "metrics": {
         "sourceCitingShare": 0,
         "videosWithCorrections": 0,
@@ -361,7 +377,23 @@
       "kind": "measured",
       "level": "info",
       "fix": "List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review.",
-      "evidence": []
+      "evidence": [
+        {
+          "ref": "gal0000005",
+          "label": "The Contract Clause That Is Never Enforceable",
+          "detail": "no sources in the description"
+        },
+        {
+          "ref": "gal0000004",
+          "label": "How to Win a Court Case Without an Attorney",
+          "detail": "no sources in the description"
+        },
+        {
+          "ref": "gal0000003",
+          "label": "Visa Application Denied? Do This",
+          "detail": "no sources in the description"
+        }
+      ]
     }
   ],
   "genre": {

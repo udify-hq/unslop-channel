@@ -117,7 +117,8 @@ export function checkHumanSignals(snapshot: ChannelSnapshot, config: Config = DE
     strength: null,
     summary,
     fix,
-    evidence: factualNote
+    // When the fix asks for sources, list the videos it applies to, not ones that already cite them.
+    evidence: fix
       ? without.slice(0, 3).map((v) => ({ ref: v.id, label: v.title, detail: t("human.noSources") }))
       : withSources.slice(0, 3).map((v) => ({ ref: v.id, label: v.title, detail: t("human.citesSources") })),
     metrics: { sourceCitingShare: round(share), videosWithCorrections: withCorrections.length, aboutChars: about.length, descriptionsRead: videos.length, ...(genre ? { genre: g! } : {}) },

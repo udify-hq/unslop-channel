@@ -17,6 +17,9 @@ Most serious: expert claims on sensitive topics.
    - "Three Stocks We Are Buying This Week" and "Is Bitcoin Going to Double?" (43% of 5-word phrases shared, names and numbers hidden)
    - "Retire Ten Years Early With This Move" and "Three Stocks We Are Buying This Week" (42% of 5-word phrases shared, names and numbers hidden)
 3. **Signs of real human work** (Info, measured): List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review. (Policy: Bonus across all areas)
+   - Is Bitcoin Going to Double? (no sources in the description)
+   - Passive Income: Our Exact Portfolio (no sources in the description)
+   - Three Stocks We Are Buying This Week (no sources in the description)
 
 ## Videos to look at first
 
