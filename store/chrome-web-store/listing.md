@@ -1,12 +1,28 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.10. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.11. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.10 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.10) (`manifest.json` at the zip root). 0.6.10 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.11 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.11) (`manifest.json` at the zip root). 0.6.11 asks for no new permission.
 
-## What's new in 0.6.10
+## What's new in 0.6.11
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.11
+• Clearer reports: a lone weak note asks you to check the videos first instead of rewriting titles, and the fix for missing sources lists the videos without them.
+• A partial check gives its advice once, not several times.
+• Vietnamese reports now translate the notes on what could not be read.
+```
+
+```
+Có gì mới ở 0.6.11
+• Báo cáo rõ hơn: một ghi chú yếu đứng một mình giờ bảo kiểm tra video trước thay vì sửa tiêu đề, và cách sửa khi thiếu nguồn liệt kê đúng các video chưa có nguồn.
+• Khi kiểm tra chưa đầy đủ, lời khuyên chỉ nói một lần.
+• Báo cáo tiếng Việt giờ dịch cả các ghi chú về phần chưa đọc được.
+```
+
+### 0.6.10
 
 ```
 New in 0.6.10
