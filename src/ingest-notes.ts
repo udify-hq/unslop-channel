@@ -82,13 +82,15 @@ const FORMATS: { re: RegExp; say: (m: RegExpExecArray, t: Translator["t"]) => st
   },
 ];
 
+const capital = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+
 export function noteText(note: string, tr: Translator): string {
   if (tr.lang === "en") return note;
   const tx = transcripts(note, tr.t);
   if (tx) return tx;
   for (const f of FORMATS) {
     const m = f.re.exec(note);
-    if (m) return f.say(m, tr.t);
+    if (m) return capital(f.say(m, tr.t));
   }
   return note;
 }
