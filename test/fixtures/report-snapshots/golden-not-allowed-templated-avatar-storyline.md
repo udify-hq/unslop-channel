@@ -8,7 +8,7 @@ Most serious: same title pattern.
 
 ## Fix these first
 
-1. **Same title pattern** (Low risk, measured): Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. (Policy: Generic or Repetitive Content)
+1. **Same title pattern** (Low risk, measured): Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. (Policy: Generic or Repetitive Content)
    - Abandoned Lamb Rescued From the Storm Will Make You Cry
    - Abandoned Foal Rescued From the Storm Will Make You Cry
    - Abandoned Baby Seal Rescued From the Storm Will Make You Cry

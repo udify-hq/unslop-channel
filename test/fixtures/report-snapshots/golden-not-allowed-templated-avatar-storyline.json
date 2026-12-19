@@ -77,7 +77,7 @@
       }
     ],
     "fixes": [
-      "Same title pattern: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm.",
+      "Same title pattern: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped.",
       "Same script, new topic: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
     ],
     "read": {
@@ -96,7 +96,7 @@
       "kind": "measured",
       "level": "review",
       "summary": "8 of 8 recent titles share one template, and their scripts repeat too. Each of these titles names a different subject; whether the videos themselves differ is what counts. Capped at Low risk until calibration backs this rule. Still worth fixing.",
-      "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm.",
+      "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped.",
       "evidence": [
         {
           "ref": "gta0000007",
@@ -299,7 +299,7 @@
       "kind": "measured",
       "level": "review",
       "severity": "low",
-      "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm.",
+      "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped.",
       "evidence": [
         {
           "ref": "gta0000007",
@@ -357,7 +357,7 @@
           "rule": "title-templating",
           "title": "Same title pattern",
           "detail": "uses the same title template as 7 other recent videos",
-          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped."
         },
         {
           "rule": "script-repetition",
@@ -376,7 +376,7 @@
           "rule": "title-templating",
           "title": "Same title pattern",
           "detail": "uses the same title template as 7 other recent videos",
-          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped."
         },
         {
           "rule": "script-repetition",
@@ -395,7 +395,7 @@
           "rule": "title-templating",
           "title": "Same title pattern",
           "detail": "uses the same title template as 7 other recent videos",
-          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped."
         },
         {
           "rule": "script-repetition",
@@ -414,7 +414,7 @@
           "rule": "title-templating",
           "title": "Same title pattern",
           "detail": "uses the same title template as 7 other recent videos",
-          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped."
         },
         {
           "rule": "script-repetition",
@@ -433,7 +433,7 @@
           "rule": "title-templating",
           "title": "Same title pattern",
           "detail": "uses the same title template as 7 other recent videos",
-          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped."
         },
         {
           "rule": "script-repetition",
