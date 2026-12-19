@@ -119,7 +119,8 @@ Either way, preview frames, comments and transcripts come from public video page
 
      export YOUTUBE_API_KEY=your-key
 
-A channel check costs about 3 quota units per 50 videos, out of 10,000 free units a day.
+A channel check costs about 2 quota units per 50 videos (about 80 for a channel with 2000 videos),
+out of 10,000 free units a day.
 The key stays on your machine and is only sent to googleapis.com.
 `;
 

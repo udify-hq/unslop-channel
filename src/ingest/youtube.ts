@@ -252,6 +252,9 @@ export function defaultPages(opts: PaceOptions = {}): Fetcher {
   return paced((url, init) => fetch(url, { ...init, headers: { "user-agent": "unslop-channel", "accept-language": "en-US,en;q=0.9", ...(init?.headers ?? {}) }, signal: AbortSignal.timeout(30_000) }), { gapMs: opts.gapMs ?? 500, wait: opts.wait ?? newWaitState() });
 }
 
+/** How many uploads are listed by default, with or without a key. */
+const MAX_HISTORY = 2000;
+
 export async function fetchChannel(input: string, opts: FetchOptions = {}): Promise<ChannelSnapshot> {
   const ref = parseChannelRef(input);
   const standIn = opts.fetcher !== undefined;
@@ -259,11 +262,11 @@ export async function fetchChannel(input: string, opts: FetchOptions = {}): Prom
   // With a stand-in page fetcher (tests, adapters) the extra reads are opt-in, so that an old stub is never asked for pages it does not know.
   const wants = (flag: boolean | undefined) => flag ?? !standIn;
   // With or without a key, the whole upload history is listed (up to 2000 videos): a key must not see less of the channel (#196).
-  let snapshot = opts.apiKey ? await fetchFromApi(ref, opts.apiKey, opts.maxVideos ?? 2000, fetcher) : await fetchFromFeed(ref, fetcher, { about: wants(opts.about) });
+  let snapshot = opts.apiKey ? await fetchFromApi(ref, opts.apiKey, opts.maxVideos ?? MAX_HISTORY, fetcher) : await fetchFromFeed(ref, fetcher, { about: wants(opts.about) });
   if (!opts.apiKey && wants(opts.history)) {
     try {
       opts.onProgress?.("Reading the upload history");
-      const history = await fetchUploadsCached(fetcher, snapshot.channel.id, opts.maxVideos ?? 2000, { cache: wants(opts.cache) });
+      const history = await fetchUploadsCached(fetcher, snapshot.channel.id, opts.maxVideos ?? MAX_HISTORY, { cache: wants(opts.cache) });
       snapshot = mergeUploads(snapshot, history.videos);
       if (history.note) snapshot = { ...snapshot, notes: [...(snapshot.notes ?? []), history.note] };
     } catch (err) {
