@@ -329,6 +329,7 @@ The channel and draft reports can be read in Vietnamese with `--lang vi` (CLI, M
 - Results in Vietnamese: Chưa thấy lỗi (No flags), Cần sửa (Needs fixing), Chưa đủ dữ liệu (Not enough data). Each finding is Rủi ro cao (High risk) or Rủi ro thấp (Low risk).
 - JSON keeps its English field names and values (verdict, level, status) in every language, so scripts and agents read it the same way; only sentences change.
 - The HTML report holds every language in one file with an EN | VI switch made of CSS only; `--lang` picks the one shown first. Markdown, JSON and terminal output stay one language per run.
+- The extension panel follows the same EN | VI switch for its own buttons, steps and notes, not only the result. It starts in Vietnamese when the browser is set to Vietnamese and remembers the language picked (#216).
 - Error messages stay in English.
 
 ### R9. Videos to look at first (approved 2026-12-19)
