@@ -23,7 +23,8 @@ for (const lang of ["en", "vi"] as const) {
     const titles = r.signals.find((s) => s.id === "title-templating")!;
     assert.equal(titles.level, "info", "the title signal stands alone, so it is a note");
     const fix = r.topFixes.find((f) => f.signalId === "title-templating");
-    if (fix) assert.doesNotMatch(fix.fix, lang === "en" ? /Give each video its own question/ : /Cho mỗi video một câu hỏi/);
+    assert.ok(fix, "the note keeps a fix in Fix these first");
+    assert.doesNotMatch(fix.fix, lang === "en" ? /Give each video its own question/ : /Cho mỗi video một câu hỏi/);
     assert.match(titles.fix ?? "", lang === "en" ? /series name/ : /tên series/);
   });
 }
