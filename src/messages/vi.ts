@@ -219,6 +219,7 @@ export const vi: Catalog = {
   "report.lookFirst": "Video nên xem trước",
   "report.lookFirstLead": "Đây là những video mà các phát hiện ở trên chỉ tới nhiều nhất. YouTube không nói họ đã xem những video nào; danh sách này chỉ là nơi các dấu hiệu Unslop đo được chỉ tới.",
   "report.lookFirstDo": "Nên làm gì:",
+  "report.lookFirstSee": "xem cách sửa ở mục {fixes} phía trên.",
   "report.everyRule": "Tất cả quy tắc và những gì tìm thấy",
   "report.col.rule": "Quy tắc",
   "report.col.result": "Kết quả",

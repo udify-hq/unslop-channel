@@ -1,4 +1,5 @@
-import type { SignalResult, Video, VideoToLookAt } from "./types.ts";
+import type { Fix, SignalResult, Video, VideoToLookAt } from "./types.ts";
+import type { Translator } from "./i18n.ts";
 
 /** Signals with weak support in published policy. Alone, one of them is a note and never sets the result. */
 export const WEAK_BASIS = new Set(["title-templating", "thumbnail-similarity", "visual-reuse", "still-frames", "viewer-complaints"]);
@@ -43,4 +44,18 @@ export function videosToLookAt(signals: SignalResult[], videos: Video[], max = L
     .sort((a, b) => Number(b.high) - Number(a.high) || b.findings.length - a.findings.length || (published.get(b.ref) ?? 0) - (published.get(a.ref) ?? 0) || a.ref.localeCompare(b.ref))
     .slice(0, max)
     .map(({ strong: _strong, ...x }) => x);
+}
+
+/**
+ * The "What to do" line for one listed video. Fixes already shown above under "Fix these first" are named, not copied,
+ * so five videos with the same problems do not repeat the same paragraph five times. A rule that is not among those
+ * fixes gives its own fix text, once for this video.
+ */
+export function lookFirstTodo(v: VideoToLookAt, topFixes: Fix[], t: Translator["t"]): string | undefined {
+  const rules = new Set(v.findings.map((f) => f.rule));
+  const named = [...topFixes].sort((a, b) => a.rank - b.rank).filter((f) => rules.has(f.signalId));
+  const shown = new Set(named.map((f) => f.signalId));
+  const rest = [...new Set(v.findings.filter((f) => !shown.has(f.rule) && f.fix).map((f) => f.fix!))];
+  const parts = [...(named.length ? [t("report.lookFirstSee", { fixes: named.map((f) => `"${f.title}"`).join(", ") })] : []), ...rest];
+  return parts.length ? parts.join(" ") : undefined;
 }

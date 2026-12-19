@@ -25,23 +25,23 @@ These are the videos the findings above point at most often. YouTube does not sa
 1. "Is Bitcoin Going to Double?" (High risk)
    - Same script, new topic: 43% of its 5-word phrases also appear in "Three Stocks We Are Buying This Week"
    - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 2. "Passive Income: Our Exact Portfolio" (High risk)
    - Same script, new topic: 43% of its 5-word phrases also appear in "Three Stocks We Are Buying This Week"
    - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 3. "Three Stocks We Are Buying This Week" (High risk)
    - Same script, new topic: 43% of its 5-word phrases also appear in "Passive Income: Our Exact Portfolio"
    - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 4. "The Mortgage Mistake Costing You Thousands" (High risk)
    - Same script, new topic: 42% of its 5-word phrases also appear in "Three Stocks We Are Buying This Week"
    - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 5. "Retire Ten Years Early With This Move" (High risk)
    - Same script, new topic: 42% of its 5-word phrases also appear in "Three Stocks We Are Buying This Week"
    - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 
 ## If this channel has already lost monetization
 

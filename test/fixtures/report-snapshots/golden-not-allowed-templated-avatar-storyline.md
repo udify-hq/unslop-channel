@@ -24,23 +24,23 @@ These are the videos the findings above point at most often. YouTube does not sa
 1. "Abandoned Lamb Rescued From the Storm Will Make You Cry"
    - Same title pattern: uses the same title template as 7 other recent videos
    - Same script, new topic: 44% of its 5-word phrases also appear in "Abandoned Puppy Rescued From the Storm Will Make You Cry"
-   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.
+   - What to do: see "Same title pattern", "Same script, new topic" above.
 2. "Abandoned Foal Rescued From the Storm Will Make You Cry"
    - Same title pattern: uses the same title template as 7 other recent videos
    - Same script, new topic: 44% of its 5-word phrases also appear in "Abandoned Puppy Rescued From the Storm Will Make You Cry"
-   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.
+   - What to do: see "Same title pattern", "Same script, new topic" above.
 3. "Abandoned Baby Seal Rescued From the Storm Will Make You Cry"
    - Same title pattern: uses the same title template as 7 other recent videos
    - Same script, new topic: 47% of its 5-word phrases also appear in "Abandoned Baby Elephant Rescued From the Storm Will Make You Cry"
-   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.
+   - What to do: see "Same title pattern", "Same script, new topic" above.
 4. "Abandoned Duckling Rescued From the Storm Will Make You Cry"
    - Same title pattern: uses the same title template as 7 other recent videos
    - Same script, new topic: 44% of its 5-word phrases also appear in "Abandoned Puppy Rescued From the Storm Will Make You Cry"
-   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.
+   - What to do: see "Same title pattern", "Same script, new topic" above.
 5. "Abandoned Fawn Rescued From the Storm Will Make You Cry"
    - Same title pattern: uses the same title template as 7 other recent videos
    - Same script, new topic: 44% of its 5-word phrases also appear in "Abandoned Puppy Rescued From the Storm Will Make You Cry"
-   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns.
+   - What to do: see "Same title pattern", "Same script, new topic" above.
 
 ## If this channel has already lost monetization
 
