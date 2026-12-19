@@ -178,6 +178,7 @@ export const en = {
   "channel.limit.thresholds": "YouTube publishes no numeric thresholds for any of this. Every threshold here is Unslop's own and can be changed in the config.",
   "channel.limit.rss": "Only the newest videos from the public feed were read (about 15), without durations or the About page.",
   "channel.limit.publicPages": "No API key was used. {n} videos were listed from the channel's public pages; exact dates, frames and comments were read for the sampled videos only, and the About page was not read.",
+  "channel.limit.publicPagesAbout": "No API key was used. {n} videos were listed from the channel's public pages; exact dates, frames and comments were read for the sampled videos only.",
   "channel.limit.titlesFlagOnly": "Title templating can only be a flag.",
   "channel.limit.noTranscripts": "No transcripts were supplied, so script repetition was not measured and title templating can only be a flag.",
   "channel.limit.captions": "Script repetition compared {n} transcripts, {k} of them captions read from YouTube for videos spread over the channel's history. Captions can be automatic, with words misheard and names left uncapitalised, so swapped names are masked less well than in a script file, and a result built on them is {low} at most.",
