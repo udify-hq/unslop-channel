@@ -31,15 +31,24 @@ export function whyList(list: string, t: Translator["t"]): string {
 }
 
 const TRANSCRIPT_PARTS =
-  /^(?:(\d+) from your files(?:, |$))?(?:(\d+) from this machine's cache(?:, |$))?(?:(\d+) from public caption tracks(?:, |$))?(?:(\d+) read from the video page in a hidden Chrome window(?:, |$))?(?:(\d+) have no captions(?:, |$))?(?:(\d+) could not be read \((.*)\))?$/;
-const HINT = " Bring those as files with --transcripts, or run again with --show-browser.";
+  /^(?:(\d+) from your files(?:, |$))?(?:(\d+) from this machine's cache(?:, |$))?(?:(\d+) from public caption tracks(?:, |$))?(?:(\d+) read from the video page in (a hidden Chrome window|a small window|a background tab)( \(it uses your YouTube session if you are signed in and may add the videos to your watch history\))?(?:, |$))?(?:(\d+) have no captions(?:, |$))?(?:(\d+) could not be read \((.*)\))?$/;
+/** The hints the CLI and the browser extension add after failed reads. */
+const HINTS: [string, Parameters<Translator["t"]>[0]][] = [
+  [" Bring those as files with --transcripts, or run again with --show-browser.", "note.tr.hint"],
+  [" Run the check again later, or check the channel with the command line tool and your own transcript files.", "note.tr.hintExtension"],
+];
+const WHERE: Record<string, Parameters<Translator["t"]>[0]> = {
+  "a hidden Chrome window": "note.tr.browser",
+  "a small window": "note.tr.window",
+  "a background tab": "note.tr.tab",
+};
 
 function transcripts(note: string, t: Translator["t"]): string | undefined {
   const head = /^Transcripts for (\d+) videos spread over the channel's history: (.*)$/.exec(note);
   if (!head) return undefined;
   let rest = head[2]!;
-  const hint = rest.endsWith(HINT);
-  if (hint) rest = rest.slice(0, -HINT.length);
+  const hint = HINTS.find(([text]) => rest.endsWith(text));
+  if (hint) rest = rest.slice(0, -hint[0].length);
   if (!rest.endsWith(".")) return undefined;
   const m = TRANSCRIPT_PARTS.exec(rest.slice(0, -1));
   if (!m || !m.slice(1).some(Boolean)) return undefined;
@@ -47,11 +56,11 @@ function transcripts(note: string, t: Translator["t"]): string | undefined {
     m[1] && t("note.tr.file", { n: m[1] }),
     m[2] && t("note.tr.cache", { n: m[2] }),
     m[3] && t("note.tr.captions", { n: m[3] }),
-    m[4] && t("note.tr.browser", { n: m[4] }),
-    m[5] && t("note.tr.none", { n: m[5] }),
-    m[6] && t("note.tr.failed", { n: m[6], why: whyList(m[7]!, t) }),
+    m[4] && t(WHERE[m[5]!]!, { n: m[4] }) + (m[6] ? " " + t("note.tr.session") : ""),
+    m[7] && t("note.tr.none", { n: m[7] }),
+    m[8] && t("note.tr.failed", { n: m[8], why: whyList(m[9]!, t) }),
   ].filter(Boolean);
-  return t("note.tr", { n: head[1]!, parts: parts.join(", ") }) + (hint ? " " + t("note.tr.hint") : "");
+  return t("note.tr", { n: head[1]!, parts: parts.join(", ") }) + (hint ? " " + t(hint[1]) : "");
 }
 
 const FORMATS: { re: RegExp; say: (m: RegExpExecArray, t: Translator["t"]) => string }[] = [
