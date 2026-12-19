@@ -23,6 +23,7 @@ Unslop does. It checks your channel against YouTube's published policies and poi
 - **Where you stand, in plain words.** *No flags*, *Needs fixing* or *Not enough data*, with each problem marked High risk or Low risk.
 - **The exact videos behind every flag.** Not "your content is repetitive", but *"Top 10 Facts About Mars" and "Top 7 Facts About Venus" share 100% of their phrasing.*
 - **The three fixes that matter most,** in order, each with the videos to start from.
+- **Videos to look at first.** When a channel needs fixing, up to 5 videos the findings point at most, each with what was found on it and what to do.
 - **A check for your next video before you publish it.** Give it a script or draft and see whether it repeats your past videos or a competitor's (with your AI agent or the command line).
 - **English or Vietnamese,** with the same result in both.
 

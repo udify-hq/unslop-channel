@@ -23,6 +23,7 @@ Unslop nói cho bạn biết. Nó đối chiếu kênh của bạn với chính 
 - **Kênh của bạn đang ở đâu, nói bằng lời thường.** *Chưa thấy lỗi*, *Cần sửa* hoặc *Chưa đủ dữ liệu*, mỗi vấn đề được ghi Rủi ro cao hoặc Rủi ro thấp.
 - **Đúng những video đứng sau mỗi cảnh báo.** Không phải "nội dung của bạn bị lặp lại", mà là *"Top 10 Facts About Mars" và "Top 7 Facts About Venus" trùng 100% câu chữ.*
 - **Ba việc quan trọng nhất cần sửa,** theo thứ tự, kèm những video nên bắt đầu.
+- **Video nên xem trước.** Khi kênh cần sửa, tối đa 5 video bị các phát hiện chỉ tới nhiều nhất, mỗi video ghi rõ lỗi gì và nên làm gì.
 - **Kiểm tra video tiếp theo trước khi đăng.** Đưa vào một kịch bản hay bản nháp để xem nó có lặp lại video cũ của bạn hoặc của đối thủ không (qua AI agent hoặc dòng lệnh).
 - **Tiếng Việt hoặc tiếng Anh,** kết quả như nhau ở cả hai.
 
