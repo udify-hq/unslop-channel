@@ -2,7 +2,7 @@
 
 Issue: #203.
 
-Status: proposed, waiting for the maintainer's approval.
+Status: approved by the maintainer on 2026-12-19 (project chat, decision card).
 
 PRD: new requirement R9 "Videos to look at first" (to be added to docs/PRD.md and the Notion PRD on approval). It serves the PRD's problem 2, "The decision comes with no evidence: a channel that loses monetization is not told which videos caused it", and stays inside G2 (deterministic, no model call) and G3 (no false alarms on allowed content). It does not change R7 (findings first, no score).
 

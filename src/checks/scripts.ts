@@ -110,6 +110,16 @@ export function checkScripts(docs: Doc[], config: Config): CheckResult {
         : t("scripts.flagged", { k: alike, n: usable.length, pct: Math.round(meanNearest * 100) }),
     fix: level === "pass" ? undefined : t("scripts.fix"),
     evidence,
+    // Both videos of every pair, each naming the other, for the "videos to look at first" list (#203).
+    videos:
+      level === "pass"
+        ? []
+        : pairs
+            .filter((p) => p.similarity >= cfg.review)
+            .flatMap((p) => [
+              { ref: p.a, label: label(p.a), detail: t("scripts.videoDetail", { pct: Math.round(p.similarity * 100), other: label(p.b) }) },
+              { ref: p.b, label: label(p.b), detail: t("scripts.videoDetail", { pct: Math.round(p.similarity * 100), other: label(p.a) }) },
+            ]),
     metrics: { scripts: usable.length, scriptsMatchingAnother: alike, meanNearestSimilarity: round(meanNearest, 3), maxPairSimilarity: pairs[0]?.similarity ?? 0 },
   };
 }

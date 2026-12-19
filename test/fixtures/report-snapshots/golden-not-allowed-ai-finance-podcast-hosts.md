@@ -18,6 +18,31 @@ Most serious: expert claims on sensitive topics.
    - "Retire Ten Years Early With This Move" and "Three Stocks We Are Buying This Week" (42% of 5-word phrases shared, names and numbers hidden)
 3. **Signs of real human work** (Info, measured): List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review. (Policy: Bonus across all areas)
 
+## Videos to look at first
+
+These are the videos the findings above point at most often. YouTube does not say which videos it looked at; this list is only where Unslop's measured signals point.
+
+1. "Is Bitcoin Going to Double?" (High risk)
+   - Same script, new topic: 43% of its 5-word phrases also appear in "Three Stocks We Are Buying This Week"
+   - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
+   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+2. "Passive Income: Our Exact Portfolio" (High risk)
+   - Same script, new topic: 43% of its 5-word phrases also appear in "Three Stocks We Are Buying This Week"
+   - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
+   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+3. "Three Stocks We Are Buying This Week" (High risk)
+   - Same script, new topic: 43% of its 5-word phrases also appear in "Passive Income: Our Exact Portfolio"
+   - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
+   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+4. "The Mortgage Mistake Costing You Thousands" (High risk)
+   - Same script, new topic: 42% of its 5-word phrases also appear in "Three Stocks We Are Buying This Week"
+   - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
+   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+5. "Retire Ten Years Early With This Move" (High risk)
+   - Same script, new topic: 42% of its 5-word phrases also appear in "Three Stocks We Are Buying This Week"
+   - Expert claims on sensitive topics: finance topic with the wording "I'm a financial advisor"
+   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+
 ## If this channel has already lost monetization
 
 - YouTube does not name the videos behind a decision. Its policy page says reviewers look at the channel as a whole, mostly the newest and most viewed videos, titles, thumbnails, descriptions and the About section. The videos listed above are where to start.

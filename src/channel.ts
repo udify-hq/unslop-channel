@@ -14,6 +14,7 @@ import { checkedVideos, formatOf, samplePlan, splitFormats, type Sample, type Vi
 import { countSeverity, resultOf, severityOf, verdictOf } from "./types.ts";
 import type { CalibrationLabel, ChannelReport, ChannelSnapshot, ChannelSummary, CheckResult, Fix, Level, SignalResult, Video } from "./types.ts";
 import { VERSION } from "./version.ts";
+import { videosToLookAt } from "./look-first.ts";
 import { tr, withLang } from "./i18n.ts";
 
 /** Signals with weak support in published policy. Alone, one of them is a note and never sets the result. */
@@ -230,7 +231,8 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
       : t("channel.summary.worst", { title: worst.title.toLowerCase() });
 
   const topFixes = rankFixes(signals);
-  const publicSignals: SignalResult[] = signals.map(({ strength: _strength, ...s }) => s);
+  // The full per-video lists feed "videos to look at first" (#203) and stay out of the public signals.
+  const publicSignals: SignalResult[] = signals.map(({ strength: _strength, videos: _videos, ...s }) => s);
   const measured = enough ? signals.filter((s) => s.strength !== null && s.level !== "skipped") : [];
   const flagged = measured.filter((s) => s.level === "review" || s.level === "fail");
   const videoUrl = (ref: string) => (/^[\w-]{11}$/.test(ref) ? `https://youtu.be/${ref}` : undefined);
@@ -251,6 +253,8 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
       apiKey: snapshot.source === "youtube-data-api",
     },
   };
+  // Output only: built from the results, after the verdict, and only when the channel needs fixing (#203).
+  const lookFirst = level === "review" || level === "fail" ? videosToLookAt(flagged, snapshot.videos) : [];
   const report: ChannelReport = {
     tool: "unslop-channel",
     version: VERSION,
@@ -268,6 +272,7 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
     ...(partialReasons ? { partial: true, partialReasons, ...(botCheck ? { blockedBy: "bot-check" as const } : {}) } : {}),
     genre,
     ...(split ? { formats: { shorts: { uploads: split.shorts.length, sampled: parts[1]!.recent.length }, long: { uploads: split.long.length, sampled: parts[0]!.recent.length } } } : {}),
+    ...(lookFirst.length ? { videosToLookAt: lookFirst } : {}),
     limits,
   };
   return { report, strengths: Object.fromEntries(signals.map((s) => [s.format === "shorts" ? `${s.id}:shorts` : s.id, s.strength])) };

@@ -39,12 +39,17 @@ export function checkProduction(videos: Video[], config: Config): CheckResult {
     return { ...base, level: "skipped", skipReason: "few-videos", strength: null, summary: t("production.needs", { n: dated.length }), evidence: [], metrics: { videos: dated.length } };
   }
   const evidence: Evidence[] = [];
+  // Every video behind the flag, for the "videos to look at first" list (#203): bursts and the busiest days.
+  // Daily batches and boilerplate descriptions are notes only (#156), so they put no video on that list.
+  const matched: Evidence[] = [];
   let bursts = 0;
   for (let i = 1; i < dated.length; i++) {
     const gapMin = (Date.parse(dated[i]!.publishedAt!) - Date.parse(dated[i - 1]!.publishedAt!)) / 60000;
     if (gapMin < cfg.burstMinutes) {
       bursts++;
-      if (evidence.length < 3) evidence.push({ ref: dated[i]!.id, label: dated[i]!.title, detail: t("production.burstDetail", { min: Math.round(gapMin), prev: dated[i - 1]!.title }) });
+      const burst = { ref: dated[i]!.id, label: dated[i]!.title, detail: t("production.burstDetail", { min: Math.round(gapMin), prev: dated[i - 1]!.title }) };
+      matched.push(burst);
+      if (evidence.length < 3) evidence.push(burst);
     }
   }
   const burstShare = bursts / (dated.length - 1);
@@ -54,6 +59,12 @@ export function checkProduction(videos: Video[], config: Config): CheckResult {
     perDay.set(day, (perDay.get(day) ?? 0) + 1);
   }
   const maxPerDay = Math.max(...perDay.values());
+  if (maxPerDay >= cfg.maxPerDayReview)
+    for (const v of dated) {
+      const day = new Date(Date.parse(v.publishedAt!)).toISOString().slice(0, 10);
+      const n = perDay.get(day)!;
+      if (n >= cfg.maxPerDayReview && !matched.some((e) => e.ref === v.id)) matched.push({ ref: v.id, label: v.title, detail: t("production.dayDetail", { n, day }) });
+    }
 
   // Several uploads inside any 24 hours, day after day. Uploads can be hours apart, so the
   // minutes-apart rule above does not see this. A rolling window avoids time zone edges.
@@ -104,6 +115,7 @@ export function checkProduction(videos: Video[], config: Config): CheckResult {
         ? undefined
         : t("production.fix"),
     evidence,
+    videos: level === "pass" ? [] : matched,
     metrics,
   };
 }

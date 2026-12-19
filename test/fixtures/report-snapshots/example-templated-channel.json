@@ -489,6 +489,168 @@
     "by": "text",
     "reason": "words like \"facts about\" and \"study\" in 12 of 12 videos"
   },
+  "videosToLookAt": [
+    {
+      "ref": "tmpl0000011",
+      "title": "Top 11 Facts About Io That Will Blow Your Mind",
+      "url": "https://youtu.be/tmpl0000011",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 11 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "thumbnail-similarity",
+          "title": "Look-alike thumbnails",
+          "detail": "its thumbnail has the same layout as 11 other recent videos",
+          "fix": "Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "100% of its 5-word phrases also appear in \"Top 10 Facts About Mars That Will Blow Your Mind\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        },
+        {
+          "rule": "mass-production",
+          "title": "Mass-produced uploads",
+          "detail": "published 4 min after \"Top 10 Facts About Ceres That Will Blow Your Mind\"",
+          "fix": "Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from."
+        }
+      ]
+    },
+    {
+      "ref": "tmpl0000010",
+      "title": "Top 10 Facts About Ceres That Will Blow Your Mind",
+      "url": "https://youtu.be/tmpl0000010",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 11 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "thumbnail-similarity",
+          "title": "Look-alike thumbnails",
+          "detail": "its thumbnail has the same layout as 11 other recent videos",
+          "fix": "Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "100% of its 5-word phrases also appear in \"Top 10 Facts About Mars That Will Blow Your Mind\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        },
+        {
+          "rule": "mass-production",
+          "title": "Mass-produced uploads",
+          "detail": "published 4 min after \"Top 8 Facts About Europa That Will Blow Your Mind\"",
+          "fix": "Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from."
+        }
+      ]
+    },
+    {
+      "ref": "tmpl0000009",
+      "title": "Top 8 Facts About Europa That Will Blow Your Mind",
+      "url": "https://youtu.be/tmpl0000009",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 11 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "thumbnail-similarity",
+          "title": "Look-alike thumbnails",
+          "detail": "its thumbnail has the same layout as 11 other recent videos",
+          "fix": "Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "100% of its 5-word phrases also appear in \"Top 10 Facts About Mars That Will Blow Your Mind\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        },
+        {
+          "rule": "mass-production",
+          "title": "Mass-produced uploads",
+          "detail": "published 4 min after \"Top 10 Facts About Titan That Will Blow Your Mind\"",
+          "fix": "Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from."
+        }
+      ]
+    },
+    {
+      "ref": "tmpl0000007",
+      "title": "Top 15 Facts About Pluto That Will Blow Your Mind",
+      "url": "https://youtu.be/tmpl0000007",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 11 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "thumbnail-similarity",
+          "title": "Look-alike thumbnails",
+          "detail": "its thumbnail has the same layout as 11 other recent videos",
+          "fix": "Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "100% of its 5-word phrases also appear in \"Top 10 Facts About Mars That Will Blow Your Mind\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        },
+        {
+          "rule": "mass-production",
+          "title": "Mass-produced uploads",
+          "detail": "published 4 min after \"Top 10 Facts About Uranus That Will Blow Your Mind\"",
+          "fix": "Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from."
+        }
+      ]
+    },
+    {
+      "ref": "tmpl0000006",
+      "title": "Top 10 Facts About Uranus That Will Blow Your Mind",
+      "url": "https://youtu.be/tmpl0000006",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 11 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "thumbnail-similarity",
+          "title": "Look-alike thumbnails",
+          "detail": "its thumbnail has the same layout as 11 other recent videos",
+          "fix": "Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "100% of its 5-word phrases also appear in \"Top 10 Facts About Mars That Will Blow Your Mind\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        },
+        {
+          "rule": "mass-production",
+          "title": "Mass-produced uploads",
+          "detail": "published 4 min after \"Top 9 Facts About Neptune That Will Blow Your Mind\"",
+          "fix": "Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from."
+        }
+      ]
+    }
+  ],
   "limits": [
     "This report shows how closely the channel lines up with YouTube's published monetization policies. It is not a prediction, and only YouTube decides monetization.",
     "The result is set by the most serious flag, not an average: one policy area is enough to lose monetization. A weak signal standing alone (titles, thumbnails, shared footage, still frames, viewer complaints) is shown as a note and does not set the result.",

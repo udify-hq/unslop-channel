@@ -157,6 +157,9 @@ export function checkTitles(videos: Video[], config: Config, scriptRepetitionLev
   const shown = bySmall ? small.flatMap((g) => g.slice(0, 2)).slice(0, 6) : top.slice(0, 5);
   const evidence: Evidence[] = share > 0 ? shown.map((i) => ({ ref: videos[i]!.id, label: videos[i]!.title })) : [];
   for (const i of dupes.slice(0, 4)) if (!evidence.some((e) => e.ref === videos[i]!.id)) evidence.push({ ref: videos[i]!.id, label: videos[i]!.title, detail: t("titles.dupeDetail") });
+  // Every video the template and the duplicates cover, for the "videos to look at first" list (#203).
+  const matched: Evidence[] = share > 0 ? top.map((i) => ({ ref: videos[i]!.id, label: videos[i]!.title, detail: t("titles.memberDetail", { k: top.length - 1 }) })) : [];
+  for (const i of dupes) if (!matched.some((e) => e.ref === videos[i]!.id)) matched.push({ ref: videos[i]!.id, label: videos[i]!.title, detail: t("titles.dupeDetail") });
   const what = bySmall ? t("titles.whatSmall", { n: small.length }) : byPhrase ? t("titles.whatPhrase", { phrase: phrase.phrase }) : t("titles.whatOne");
   const p = { k: top.length, n: titles.length, what };
   let summary: string;
@@ -180,6 +183,7 @@ export function checkTitles(videos: Video[], config: Config, scriptRepetitionLev
         ? undefined
         : t("titles.fix"),
     evidence,
+    videos: matched,
     metrics: { titles: titles.length, topClusterSize: top.length >= 3 ? top.length : 0, topClusterShare: round(share), smallTemplates: bySmall ? small.length : 0, duplicateTitles: dupes.length, corroboratedByScripts: corroborated, ...slots },
   };
 }

@@ -45,6 +45,7 @@ export function checkPersona(videos: Video[], config: Config): CheckResult {
     return { ...base, level: "info", strength: null, summary: t("persona.skippedHost"), evidence: [], metrics: {} };
   }
   const evidence: Evidence[] = [];
+  const matched: Evidence[] = [];
   let hits = 0;
   let sensitive = 0;
   for (const v of videos) {
@@ -54,7 +55,9 @@ export function checkPersona(videos: Video[], config: Config): CheckResult {
     const claim = text.match(EXPERT_CLAIM);
     if (topics.length && claim) {
       hits++;
-      if (evidence.length < 5) evidence.push({ ref: v.id, label: v.title, detail: t("persona.detail", { topics: topics.map((k) => t(`persona.topic.${k}` as MsgKey)).join(", "), wording: claim[0].trim() }) });
+      const hit = { ref: v.id, label: v.title, detail: t("persona.detail", { topics: topics.map((k) => t(`persona.topic.${k}` as MsgKey)).join(", "), wording: claim[0].trim() }) };
+      matched.push(hit);
+      if (evidence.length < 5) evidence.push(hit);
     }
   }
   const share = videos.length ? hits / videos.length : 0;
@@ -69,6 +72,7 @@ export function checkPersona(videos: Video[], config: Config): CheckResult {
         : t("persona.hits", { n: hits }),
     fix: hits === 0 ? undefined : t("persona.fix"),
     evidence,
+    videos: matched,
     metrics: { videosOnSensitiveTopics: sensitive, videosWithExpertClaim: hits, share: round(share) },
   };
 }
