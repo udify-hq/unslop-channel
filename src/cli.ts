@@ -18,6 +18,7 @@ import { renderChannelHtml, verdictLine } from "./report-html.ts";
 import { TEMPLATES } from "./templates.ts";
 import type { DraftReport, Stage } from "./types.ts";
 import { VERSION } from "./version.ts";
+import { errorText } from "./errors.ts";
 
 const HELP = `unslop-channel ${VERSION}
 Originality gate and channel check for faceless and AI-assisted YouTube channels.
@@ -71,8 +72,8 @@ Options
   --previous <folder>     Earlier scripts of the channel (script stage)
   --judgments <file>      Reviewer verdicts to include (video gate only): [{ "id", "verdict", "note" }]
   --config <file>         Channel config (default: unslop.config.yaml if present)
-  --max-videos <n>        How many videos to list (default: 50 with an API key, the whole
-                          upload history without one)
+  --max-videos <n>        How many videos to list (default: the whole upload history,
+                          up to 2000, with or without an API key)
   --no-history            Do not read the upload history page; newest ~15 videos only
   --no-frames             Do not read preview frames of the sampled videos
   --no-comments           Do not read viewer comments of the sampled videos
@@ -119,7 +120,8 @@ Either way, preview frames, comments and transcripts come from public video page
 
      export YOUTUBE_API_KEY=your-key
 
-A channel check costs about 3 quota units per 50 videos, out of 10,000 free units a day.
+A channel check costs about 2 quota units per 50 videos (about 80 for a channel with 2000 videos),
+out of 10,000 free units a day.
 The key stays on your machine and is only sent to googleapis.com.
 `;
 
@@ -342,7 +344,7 @@ main(process.argv.slice(2)).then(
     if (code >= 0) process.exitCode = code;
   },
   (err: unknown) => {
-    process.stderr.write(`unslop-channel: ${err instanceof Error ? err.message : String(err)}\n`);
+    process.stderr.write(`unslop-channel: ${errorText(err)}\n`);
     process.exitCode = 3;
   },
 );

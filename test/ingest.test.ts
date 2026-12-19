@@ -90,6 +90,27 @@ test("key mode: a channel with no public uploads gives an empty list, not an API
   await assert.rejects(fetchChannel("@empty", { apiKey: "k", fetcher: laterPage }), /HTTP 404/);
 });
 
+// A key must not see less of the channel than no key: the uploads list is read to the same depth, the whole history
+// up to 2000 videos (#196). Here a channel with 120 uploads, served 50 to a page.
+test("key mode lists the whole upload history by default, like no-key mode", async () => {
+  const all = Array.from({ length: 120 }, (_, i) => `vid${String(i).padStart(8, "0")}`);
+  const apiFetcher = async (url: string) => {
+    const u = new URL(url);
+    let body: unknown;
+    if (u.pathname.endsWith("/channels")) body = { items: [{ id: ID, snippet: { title: "Tidepool Atlas" }, contentDetails: { relatedPlaylists: { uploads: "UUx" } } }] };
+    else if (u.pathname.endsWith("/playlistItems")) {
+      const start = Number(u.searchParams.get("pageToken") ?? 0);
+      const next = start + 50;
+      body = { items: all.slice(start, next).map((videoId) => ({ contentDetails: { videoId } })), ...(next < all.length ? { nextPageToken: String(next) } : {}) };
+    } else body = { items: u.searchParams.get("id")!.split(",").map((id) => ({ id, snippet: { title: id, publishedAt: "2026-08-03T15:00:00Z" }, contentDetails: { duration: "PT8M20S" } })) };
+    return { ok: true, status: 200, text: async () => JSON.stringify(body) };
+  };
+  const s = await fetchChannel(ID, { apiKey: "k", fetcher: apiFetcher });
+  assert.equal(s.videos.length, 120);
+  const capped = await fetchChannel(ID, { apiKey: "k", fetcher: apiFetcher, maxVideos: 60 });
+  assert.equal(capped.videos.length, 60);
+});
+
 test("durations and captions", () => {
   assert.equal(parseIsoDuration("PT1H2M3S"), 3723);
   assert.equal(captionsToText("1\n00:00:01,000 --> 00:00:02,000\nHello <i>there</i>\n\n2\n00:00:02,000 --> 00:00:03,000\nfriend\n"), "Hello there friend");
