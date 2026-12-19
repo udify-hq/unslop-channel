@@ -183,6 +183,7 @@ export const vi: Catalog = {
   "channel.limit.thresholds": "YouTube không công bố ngưỡng bằng con số cho bất kỳ điều nào ở đây. Mọi ngưỡng trong báo cáo là của riêng Unslop và có thể đổi trong file cấu hình.",
   "channel.limit.rss": "Chỉ đọc các video mới nhất từ feed công khai (khoảng 15 video), không có thời lượng và không có trang Giới thiệu.",
   "channel.limit.publicPages": "Không dùng API key. {n} video được lấy từ các trang công khai của kênh; ngày đăng chính xác, khung hình và bình luận chỉ được đọc ở các video trong mẫu, còn trang Giới thiệu thì không đọc.",
+  "channel.limit.publicPagesAbout": "Không dùng API key. {n} video được lấy từ các trang công khai của kênh; ngày đăng chính xác, khung hình và bình luận chỉ được đọc ở các video trong mẫu.",
   "channel.limit.titlesFlagOnly": "Tiêu đề theo khuôn chỉ có thể dừng ở mức dấu hiệu.",
   "channel.limit.noTranscripts": "Không có transcript, nên chưa đo được kịch bản lặp lại, và tiêu đề theo khuôn chỉ có thể dừng ở mức dấu hiệu.",
   "channel.limit.captions": "Phần kịch bản lặp lại so sánh {n} transcript, trong đó {k} bản là phụ đề đọc từ YouTube của các video rải khắp lịch sử kênh. Phụ đề có thể là phụ đề tự động, nghe nhầm từ và không viết hoa tên riêng, nên việc che những tên bị thay kém chính xác hơn so với file kịch bản, và kết quả dựa trên phụ đề cao nhất chỉ là {low}.",

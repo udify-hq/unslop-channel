@@ -209,7 +209,7 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
   if (!split && shortsCount * 2 >= snapshot.videos.length && snapshot.videos.length) limits.push(t("channel.limit.mostlyShorts", { max: config.shorts.maxSeconds }));
   limits.push(t("channel.limit.thresholds"));
   if (snapshot.source === "rss") limits.push(t("channel.limit.rss"));
-  if (snapshot.source === "public-pages") limits.push(t("channel.limit.publicPages", { n: snapshot.videos.length }));
+  if (snapshot.source === "public-pages") limits.push(t(snapshot.channel.about !== undefined ? "channel.limit.publicPagesAbout" : "channel.limit.publicPages", { n: snapshot.videos.length }));
   for (const note of snapshot.notes ?? []) limits.push(note);
   for (const p of parts) {
     const label = (text: string) => (p.format ? `${t(`format.${p.format}`)}: ${text}` : text);
