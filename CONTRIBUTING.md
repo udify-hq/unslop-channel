@@ -45,12 +45,34 @@ Load the Chromium folder unpacked in Chrome or Edge (`chrome://extensions/` or `
 
 Thresholds live in `src/config.ts`. If you change how a signal is computed, update its entry in `src/explain.ts` in the same pull request.
 
+## How it is built
+
+```text
+ingest  ->  checks  ->  result  ->  report
+```
+
+- `src/ingest/` reads a channel (public feed and pages, Data API, or a JSON snapshot) and draft files.
+- `src/checks/` and `src/gate/` are small pure functions: data in, result and evidence out. No network, no model.
+- `src/channel.ts` and `src/gate/index.ts` combine them: worst signal wins (a lone title or thumbnail flag is only a note), top three fixes ranked.
+- `src/report.ts` renders Markdown, JSON or a self-contained HTML page.
+- `src/cli.ts` and `src/mcp.ts` are thin shells over the same functions.
+- `skills/` holds the two `SKILL.md` workflows and the video gate's judgment rubric.
+
+The ordered plan is in [ROADMAP.md](ROADMAP.md), and the requirements behind it are in [docs/PRD.md](docs/PRD.md).
+
 ## README hero image
 
 `assets/hero.png` shows two real runs of the HTML report side by side: the fictional `examples/channels/templated-channel.json` (Needs fixing, with its first fix) and `examples/channels/original-channel.json` (No flags). Only the thumbnails are drawn by the script, because the fictional channel has none. When the report changes, render it again:
 
 ```bash
 npx -p playwright-core node scripts/hero.ts /path/to/chrome
+```
+
+The README's demo, `assets/demo.gif`, is drawn from the real side panel on the same fictional channel: the click on **Check this channel**, the progress steps, then the result. Build the extension first, and have `ffmpeg` installed:
+
+```bash
+npm run build:extension
+npx -p playwright-core node scripts/demo-gif.ts /path/to/chrome
 ```
 
 Use fictional channels only.
