@@ -15,6 +15,7 @@ import { countSeverity, resultOf, severityOf, verdictOf } from "./types.ts";
 import type { CalibrationLabel, ChannelReport, ChannelSnapshot, ChannelSummary, CheckResult, Fix, Level, SignalResult, Video } from "./types.ts";
 import { VERSION } from "./version.ts";
 import { tr, withLang } from "./i18n.ts";
+import { partialReason } from "./partial-reasons.ts";
 
 /** Signals with weak support in published policy. Alone, one of them is a note and never sets the result. */
 export const WEAK_BASIS = new Set(["title-templating", "thumbnail-similarity", "visual-reuse", "still-frames", "viewer-complaints"]);
@@ -184,7 +185,8 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
   let level: Level = worst ? worst.level : "skipped";
   // When part of the reads did not complete (YouTube refused, or a local cause such as no YouTube tab), what was skipped could have been flagged: a clean result is never given on it.
   // A problem found in what was read still stands.
-  const partialReasons = snapshot.incomplete?.length ? snapshot.incomplete : undefined;
+  // Shown in the report's language (#210); the snapshot keeps them as the ingest code wrote them.
+  const partialReasons = snapshot.incomplete?.length ? snapshot.incomplete.map((r) => partialReason(r, t)) : undefined;
   const partialClean = !!partialReasons && level === "pass";
   if (partialClean) level = "skipped";
   // Script repetition is the strongest signal. When fewer than two transcripts were read at all (not supplied, not
