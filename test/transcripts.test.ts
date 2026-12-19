@@ -271,6 +271,18 @@ test("most transcripts lost to a block marks the snapshot incomplete (#44)", asy
   });
 });
 
+test("the same browser error on many videos is listed once, without each video's address (#205)", async () => {
+  await withCache(async () => {
+    const snap = await attachFetchedTranscripts(snapshot(10, { captions: "locked" }), noPages, {
+      ...base,
+      openBrowser: reader((id) => ({ reason: `page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.youtube.com/watch?v=${id}&hl=en` })),
+    });
+    const line = snap.incomplete!.find((x) => x.startsWith("transcripts:"))!;
+    assert.match(line, /could not be read \(net::ERR_TUNNEL_CONNECTION_FAILED; reading stopped after three failures in a row\)\.$/);
+    assert.doesNotMatch(snap.notes!.join(" "), /https:\/\/www\.youtube\.com\/watch/);
+  });
+});
+
 test("transcripts too short to compare are counted apart, so the not-measured line agrees with the check (#70)", () => {
   // Three videos have a transcript, but two are a few words long (a jingle, a one-line short): only one can be compared.
   const short = "music plays over the closing card";
