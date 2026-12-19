@@ -1,5 +1,6 @@
-// Renders assets/demo.gif, the README's demo: a click on Check this channel, the progress steps, then the result.
-// Usage: npm run build:extension, then node scripts/demo-gif.ts [path-to-chrome] (needs ffmpeg on the PATH)
+// Renders assets/demo.gif (or assets/demo.vi.gif with `vi`), the README's demo: a click on Check this channel,
+// the progress steps, then the result. The panel's own buttons are English in both; the report follows the language.
+// Usage: npm run build:extension, then node scripts/demo-gif.ts [path-to-chrome] [en|vi] (needs ffmpeg on the PATH)
 // (needs playwright-core, installed with the package: npm install first).
 // The panel is the built dist-extension/chromium/panel.html with a stub for the extension APIs,
 // showing the saved report of a real run on the fictional example channels. Only the channel
@@ -16,6 +17,8 @@ import { resultViews } from "../extension/panel-view.ts";
 
 const { chromium } = await import("playwright-core");
 const executablePath = process.argv[2] ?? process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
+const LANG: "en" | "vi" = process.argv[3] === "vi" ? "vi" : "en";
+const SAME = LANG === "vi" ? "Kịch bản lặp lại" : "Same script, new topic";
 const dist = new URL("../dist-extension/chromium/", import.meta.url);
 const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm", ".png": "image/png", ".json": "application/json" };
 const server = createServer((req, res) => {
@@ -42,7 +45,7 @@ const browser = await chromium.launch({ executablePath, args: ["--no-sandbox"] }
 type Step = { pressed?: boolean; at?: "data" | "transcripts" | "analyzing"; done?: number };
 async function panel(report: Awaited<ReturnType<typeof stored>> | undefined, step: Step = {}): Promise<string> {
   const page = await browser.newPage({ viewport: { width: 380, height: 1400 }, deviceScaleFactor: 2 });
-  const lang = "en";
+  const lang = LANG;
   await page.addInitScript(({ report, lang }) => {
     const data = report ? { lastReport: report, panelLang: lang } : { panelLang: lang };
     const ev = { addListener() {} };
@@ -118,7 +121,7 @@ function frame(shot: string, opts: { scroll?: number; cursor?: boolean; highligh
 .tabs{display:flex;gap:20px;font-size:13px;color:#6b665f;border-bottom:1px solid #eee;margin-bottom:16px}.tabs span{padding-bottom:8px}.tabs .on{color:#111;border-bottom:2px solid #111;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}
 .vid{position:relative;border-radius:10px;padding:0;transition:none}.vid img{width:100%;border-radius:8px;display:block}.vid b{display:block;font-size:12px;line-height:1.3;margin-top:6px;font-weight:600}.vid small{font-size:11px;color:#777}
-${opts.highlight ? `.vid.same img{outline:4px solid #e5484d;outline-offset:2px}.vid:not(.same){opacity:.35}.vid.same::after{content:"Same script, new topic";position:absolute;left:8px;top:8px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px}` : ""}
+${opts.highlight ? `.vid.same img{outline:4px solid #e5484d;outline-offset:2px}.vid:not(.same){opacity:.35}.vid.same::after{content:"${SAME}";position:absolute;left:8px;top:8px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px}` : ""}
 .side{width:340px;flex:none;border-left:1px solid #e2ded8;overflow:hidden;background:#fff}.side img{width:340px;display:block;margin-top:-${opts.scroll ?? 0}px}
 .cur{position:absolute;left:${28 + 1044 - 340 + 190}px;top:${26 + 38 + 150}px;width:28px}
 </style></head><body><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">youtube.com/@cosmiccountdown/videos</span><span class="ext"><img src="data:image/png;base64,${ICON}"></span></div>
@@ -155,8 +158,9 @@ list += `file '${join(dir, `f${scenes.length - 1}.png`)}'\n`; // ffmpeg's concat
 writeFileSync(join(dir, "list.txt"), list);
 await browser.close();
 server.close();
-const out = new URL("../assets/demo.gif", import.meta.url).pathname;
+const name = LANG === "vi" ? "demo.vi.gif" : "demo.gif";
+const out = new URL(`../assets/${name}`, import.meta.url).pathname;
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", join(dir, "list.txt"),
   "-vf", "scale=880:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a", "-loop", "0", out]);
 rmSync(dir, { recursive: true, force: true });
-console.log("Wrote assets/demo.gif");
+console.log(`Wrote assets/${name}`);

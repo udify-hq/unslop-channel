@@ -1,4 +1,5 @@
-// Renders assets/extension-panel.png and assets/extension-states.png from the real side panel.
+// Renders assets/extension-panel.png, assets/extension-states.png and its Vietnamese twin
+// assets/extension-states.vi.png from the real side panel.
 // Usage: npm run build:extension, then node scripts/extension-images.ts [path-to-chrome]
 // (needs playwright-core, installed with the package: npm install first).
 // The panel is the built dist-extension/chromium/panel.html with a stub for the extension APIs,
@@ -60,6 +61,7 @@ async function panel(report: Awaited<ReturnType<typeof stored>>, colorScheme: "l
 const red = await stored("templated-channel.json", "@cosmiccountdown");
 const green = await stored("original-channel.json", "@tidepoolatlas");
 const panels = { redLight: await panel(red, "light", "en"), redDark: await panel(red, "dark", "en"), green: await panel(green, "light", "en") };
+const panelsVi = { redLight: await panel(red, "light", "vi"), redDark: await panel(red, "dark", "vi"), green: await panel(green, "light", "vi") };
 
 const PLANETS: Record<string, [string, string]> = { Mars: ["#e8663d", "#8f2a12"], Venus: ["#f2c46d", "#a8692a"], Jupiter: ["#e9b98a", "#9b5d34"], Saturn: ["#f0d79a", "#a5813c"], Mercury: ["#b9b4ad", "#5f5a55"], Neptune: ["#5b8cf0", "#1d3b8f"], Uranus: ["#8fe0e6", "#2f8a94"], Io: ["#f3e06b", "#b08a1c"], Ceres: ["#a9a29a", "#4d4842"], Pluto: ["#e8d3be", "#8a6c55"], Europa: ["#e6dccb", "#8f7c63"], Titan: ["#f0a94e", "#9a5a15"] };
 function thumb(title: string): string {
@@ -91,21 +93,23 @@ const hero = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 <div class="tabs"><span>Home</span><span class="on">Videos</span><span>Shorts</span><span>Playlists</span></div><div class="grid">${vids}</div></div>
 <div class="side"><img src="${panels.redLight}"></div></div></div>
 </body></html>`;
-const trio = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+const trio = (p: typeof panels, caption: [string, string, string]) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}body{width:1100px;height:640px;overflow:hidden;font-family:Inter,system-ui,sans-serif;background:#e7e3dd;display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:24px}
 figure{width:330px}figure div{height:560px;overflow:hidden;border-radius:12px;box-shadow:0 14px 34px -12px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}figure img{width:330px;display:block}
 figcaption{font-size:13px;color:#44403c;margin-top:10px;text-align:center;font-weight:500}
 </style></head><body>
-<figure><div><img src="${panels.redLight}"></div><figcaption>Needs fixing · fictional templated channel</figcaption></figure>
-<figure><div><img src="${panels.green}"></div><figcaption>No flags · fictional original channel</figcaption></figure>
-<figure><div><img src="${panels.redDark}"></div><figcaption>Dark mode follows your system</figcaption></figure>
+<figure><div><img src="${p.redLight}"></div><figcaption>${caption[0]}</figcaption></figure>
+<figure><div><img src="${p.green}"></div><figcaption>${caption[1]}</figcaption></figure>
+<figure><div><img src="${p.redDark}"></div><figcaption>${caption[2]}</figcaption></figure>
 </body></html>`;
 const page = await browser.newPage({ viewport: { width: 1100, height: 650 }, deviceScaleFactor: 2 });
 await page.setContent(hero);
 await page.screenshot({ path: new URL("../assets/extension-panel.png", import.meta.url).pathname });
 await page.setViewportSize({ width: 1100, height: 640 });
-await page.setContent(trio);
+await page.setContent(trio(panels, ["Needs fixing · fictional templated channel", "No flags · fictional original channel", "Dark mode follows your system"]));
 await page.screenshot({ path: new URL("../assets/extension-states.png", import.meta.url).pathname });
+await page.setContent(trio(panelsVi, ["Cần sửa · kênh hư cấu dùng khuôn mẫu", "Chưa thấy lỗi · kênh hư cấu làm nội dung riêng", "Chế độ tối theo hệ thống"]));
+await page.screenshot({ path: new URL("../assets/extension-states.vi.png", import.meta.url).pathname });
 await browser.close();
 server.close();
-console.log("Wrote assets/extension-panel.png and assets/extension-states.png");
+console.log("Wrote assets/extension-panel.png, assets/extension-states.png and assets/extension-states.vi.png");

@@ -2,13 +2,15 @@
 
 [English](../../README.md)
 
+[![Available in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/eahlahhpecnhpkpndoepdiffhmiondaj?style=flat-square&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) [![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udify-hq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udify-hq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](../../LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
+
 **Biết ngay video nào có thể khiến kênh YouTube của bạn bị tắt kiếm tiền, và nên sửa gì trước.**
 
 Công cụ kiểm tra miễn phí cho kênh faceless và kênh có dùng AI. Một cú bấm, không cần đăng ký. Unslop đọc các trang YouTube công khai, và kết quả nằm lại trên máy bạn.
 
 **[➜ Thêm vào Chrome, miễn phí](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)** · Dùng được cả trên Edge · [Firefox](../extension.md#firefox)
 
-[![Unslop kiểm tra một kênh hư cấu: bấm Check this channel trên trang kênh, side panel hiện Needs fixing, Fix first: Same script, new topic, cùng hai video dùng chung kịch bản](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/demo.gif)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)
+[![Unslop kiểm tra một kênh hư cấu: bấm Check this channel trên trang kênh, side panel hiện Cần sửa, Sửa trước: Kịch bản lặp lại, cùng hai video dùng chung kịch bản](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/demo.vi.gif)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)
 
 ## YouTube không cấm AI. YouTube tắt kiếm tiền vì nội dung lặp lại, và không nói video nào.
 
@@ -25,7 +27,7 @@ Unslop nói cho bạn biết. Nó đối chiếu kênh của bạn với chính 
 - **Kiểm tra video tiếp theo trước khi đăng.** Đưa vào một kịch bản hay bản nháp để xem nó có lặp lại video cũ của bạn hoặc của đối thủ không (qua AI agent hoặc dòng lệnh).
 - **Tiếng Việt hoặc tiếng Anh,** kết quả như nhau ở cả hai.
 
-![Ba side panel của Unslop: Needs fixing trên một kênh hư cấu dùng khuôn mẫu, No flags trên một kênh hư cấu làm nội dung riêng, và kết quả Needs fixing ở chế độ tối](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-states.png)
+![Ba side panel của Unslop bằng tiếng Việt: Cần sửa trên một kênh hư cấu dùng khuôn mẫu, Chưa thấy lỗi trên một kênh hư cấu làm nội dung riêng, và kết quả Cần sửa ở chế độ tối](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-states.vi.png)
 
 ## Bắt đầu trong 30 giây
 
