@@ -4,7 +4,7 @@ Issue: #30 (evidence pack for appeals), narrowed to the appeal video.
 
 Status: proposed, waiting for the maintainer's approval.
 
-PRD: new requirement R10 "Appeal outline" (to be added to docs/PRD.md and the Notion PRD on approval). It serves the PRD's problem 2 ("the decision comes with no evidence") and builds on R9 (videos to look at first). It stays inside G2 (deterministic, no model call) and G3 (no false alarms on allowed content), and changes no result. It moves #30 from Later to Now in ROADMAP.md (a roadmap order change, so level 2).
+PRD: new requirement R10 "Appeal outline" (to be added to docs/PRD.md and the Notion PRD on approval). It serves the PRD's problem 2 ("the decision comes with no evidence") and builds on R9 (videos to look at first). It stays inside G2 (deterministic, no model call) and G3 (no false alarms on allowed content), and changes no result. It adds this narrower item to Now in ROADMAP.md; the broader "Evidence pack export" item stays in Later (a roadmap order change, so level 2).
 
 ## Why
 
@@ -28,15 +28,15 @@ A new section in the channel report, after "If this channel has already lost mon
 >    - Mass-produced uploads: your production schedule, and how long one video takes from research to upload.
 >    - Reused footage / still frames: where the footage or images come from (licences, your own shots), and the editing timeline of one video.
 >    - Expert persona on a sensitive topic: who you are, your credentials or sources, and how the video says so.
->    - Viewer complaints: what you changed after them.
+>    - Viewer complaints: if you changed something after them, what you changed (the line never assumes a change was made).
 > 3. **The channel as a whole:** two or three recent videos that show the same process.
 > 4. **Before you submit:** unlisted, new upload, under 5 minutes, no appeal text in the description, narration in a supported language (Vietnamese and English included) or English subtitles that are not auto-generated. Do not delete videos before appealing: YouTube reviews the channel as it is.
 
 - Each line comes from a fixed message per rule (EN and VI), filled with the report's own titles and video names. No model writes anything.
-- Only rules that fired appear in step 2. If a rule has no message, it is left out.
+- Only rules that fired appear in step 2. Every measured rule that can fire has a message (the six above, which cover title templating, thumbnail similarity, mass production, visual reuse, still frames, script repetition, sensitive persona and viewer complaints). "Signs of real human work" is a note and never fires, so it never appears. A test checks that every rule id that can fire has a message in both languages.
 - Wording never promises an outcome (PROMISE_WORDS test) and never suggests hiding, deleting or changing videos to pass a review. Fixing the channel stays in "Fix these first".
 - Markdown and HTML (a collapsed `<details>` like the after-demonetization block). JSON: `appealOutline: { policyAreas: [{ area, rules: [id], videos: [ref] }] }`, additive. Not in draft checks.
-- The deadlines and format come from YouTube's page above; the section links to it, and the facts live in one message per language so a change is one edit.
+- The deadlines and format come from YouTube's page above (read on 2026-12-19; its wording: "Video only (you should not put any appeal info in the description)", "feature English subtitles that aren't auto-generated", "you shouldn't delete videos before submitting your appeal"); the implementation PR checks each line against the page again; the section links to it, and the facts live in one message per language so a change is one edit.
 
 ## How
 
