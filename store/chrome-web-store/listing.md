@@ -1,12 +1,28 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.9. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.10. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.9 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.9) (`manifest.json` at the zip root). 0.6.9 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.10 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.10) (`manifest.json` at the zip root). 0.6.10 asks for no new permission.
 
-## What's new in 0.6.9
+## What's new in 0.6.10
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.10
+• Videos to look at first: the report lists up to 5 videos the findings point at most, what each one shows and what to do.
+• The panel's buttons and the reason a check is partial now follow the panel language (English or Vietnamese).
+• Clearer fixes: no more "run again with transcripts" when the scripts were already compared.
+```
+
+```
+Có gì mới ở 0.6.10
+• Video nên xem trước: báo cáo liệt kê tối đa 5 video mà các phát hiện chỉ tới nhiều nhất, mỗi video có vấn đề gì và nên làm gì.
+• Các nút trong panel và lý do kiểm tra chưa đầy đủ giờ theo ngôn ngữ của panel (tiếng Anh hoặc tiếng Việt).
+• Cách sửa rõ hơn: không còn bảo "chạy lại kèm transcript" khi kịch bản đã được so sánh.
+```
+
+### 0.6.9
 
 ```
 New in 0.6.9
