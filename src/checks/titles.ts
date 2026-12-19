@@ -183,7 +183,7 @@ export function checkTitles(videos: Video[], config: Config, scriptRepetitionLev
         ? undefined
         : t("titles.fix"),
     evidence,
-    videos: matched,
+    videos: level === "pass" ? [] : matched,
     metrics: { titles: titles.length, topClusterSize: top.length >= 3 ? top.length : 0, topClusterShare: round(share), smallTemplates: bySmall ? small.length : 0, duplicateTitles: dupes.length, corroboratedByScripts: corroborated, ...slots },
   };
 }

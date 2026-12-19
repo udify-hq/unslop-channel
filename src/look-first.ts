@@ -1,5 +1,7 @@
-import { WEAK_BASIS } from "./channel.ts";
 import type { SignalResult, Video, VideoToLookAt } from "./types.ts";
+
+/** Signals with weak support in published policy. Alone, one of them is a note and never sets the result. */
+export const WEAK_BASIS = new Set(["title-templating", "thumbnail-similarity", "visual-reuse", "still-frames", "viewer-complaints"]);
 
 /** How many videos the list names at most. */
 export const LOOK_FIRST_MAX = 5;

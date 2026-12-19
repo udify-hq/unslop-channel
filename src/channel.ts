@@ -14,11 +14,10 @@ import { checkedVideos, formatOf, samplePlan, splitFormats, type Sample, type Vi
 import { countSeverity, resultOf, severityOf, verdictOf } from "./types.ts";
 import type { CalibrationLabel, ChannelReport, ChannelSnapshot, ChannelSummary, CheckResult, Fix, Level, SignalResult, Video } from "./types.ts";
 import { VERSION } from "./version.ts";
-import { videosToLookAt } from "./look-first.ts";
+import { videosToLookAt, WEAK_BASIS } from "./look-first.ts";
 import { tr, withLang } from "./i18n.ts";
 
-/** Signals with weak support in published policy. Alone, one of them is a note and never sets the result. */
-export const WEAK_BASIS = new Set(["title-templating", "thumbnail-similarity", "visual-reuse", "still-frames", "viewer-complaints"]);
+export { WEAK_BASIS };
 
 /** Calibration labels that allow High risk: backed by the last calibration run, or a hard rule taken from the policy text. */
 export const HIGH_RISK_LABELS: ReadonlySet<CalibrationLabel> = new Set<CalibrationLabel>(["backed", "policy-rule"]);
