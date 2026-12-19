@@ -1,0 +1,162 @@
+// Renders assets/demo.gif, the README's demo: a click on Check this channel, the progress steps, then the result.
+// Usage: npm run build:extension, then node scripts/demo-gif.ts [path-to-chrome] (needs ffmpeg on the PATH)
+// (needs playwright-core, installed with the package: npm install first).
+// The panel is the built dist-extension/chromium/panel.html with a stub for the extension APIs,
+// showing the saved report of a real run on the fictional example channels. Only the channel
+// page next to it and the video thumbnails are drawn here; the fictional channel has none.
+import { createServer } from "node:http";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { extname, join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { auditChannel } from "../src/channel.ts";
+import { loadSnapshot } from "../src/ingest/files.ts";
+import { render } from "../src/core.ts";
+import { resultViews } from "../extension/panel-view.ts";
+
+const { chromium } = await import("playwright-core");
+const executablePath = process.argv[2] ?? process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
+const dist = new URL("../dist-extension/chromium/", import.meta.url);
+const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm", ".png": "image/png", ".json": "application/json" };
+const server = createServer((req, res) => {
+  try {
+    const path = new URL(`.${new URL(req.url ?? "/", "http://x").pathname}`, dist);
+    const body = readFileSync(path);
+    res.writeHead(200, { "content-type": types[extname(path.pathname)] ?? "application/octet-stream" }).end(body);
+  } catch {
+    res.writeHead(404).end();
+  }
+}).listen(0, "127.0.0.1");
+await new Promise((r) => server.once("listening", r));
+const port = (server.address() as { port: number }).port;
+
+async function stored(file: string, ref: string) {
+  const snap = loadSnapshot(new URL(`../examples/channels/${file}`, import.meta.url).pathname);
+  const report = auditChannel(snap);
+  return { ref, markdown: render(report, "md"), json: render(report, "json"), views: resultViews(report), html: "x" }; // html only has to be non-empty: it enables the Open full report button
+}
+const snap = JSON.parse(readFileSync(new URL("../examples/channels/templated-channel.json", import.meta.url), "utf8"));
+const browser = await chromium.launch({ executablePath, args: ["--no-sandbox"] });
+
+/** The built panel, as a picture: with a saved report, or before a check with `state` set on its progress steps. */
+type Step = { pressed?: boolean; at?: "data" | "transcripts" | "analyzing"; done?: number };
+async function panel(report: Awaited<ReturnType<typeof stored>> | undefined, step: Step = {}): Promise<string> {
+  const page = await browser.newPage({ viewport: { width: 380, height: 1400 }, deviceScaleFactor: 2 });
+  const lang = "en";
+  await page.addInitScript(({ report, lang }) => {
+    const data = report ? { lastReport: report, panelLang: lang } : { panelLang: lang };
+    const ev = { addListener() {} };
+    Object.assign(globalThis, {
+      chrome: {
+        storage: { local: { get: async () => data, set: async () => {}, clear: async () => {} } },
+        runtime: { getURL: (p: string) => p, openOptionsPage() {}, getManifest: () => ({}) },
+        action: { onClicked: ev },
+        tabs: { query: async () => [{ id: 1, active: true, url: "https://www.youtube.com/@cosmiccountdown" }], sendMessage: async () => {}, create: async () => ({}), update: async () => {}, get: async () => ({}), remove: async () => {}, onActivated: ev, onUpdated: ev },
+      },
+    });
+  }, { report, lang });
+  await page.goto(`http://127.0.0.1:${port}/panel.html`);
+  if (report) await page.locator("#report .langs").waitFor();
+  else await page.locator("#check-btn").waitFor();
+  if (step.pressed || step.at) {
+    await page.evaluate(({ at, done }) => {
+      const btn = document.getElementById("check-btn") as HTMLButtonElement;
+      if (!at) { btn.style.filter = "brightness(1.6)"; return; }
+      btn.textContent = "Checking…"; btn.disabled = true;
+      const sub = document.getElementById("channel-sub"); if (sub) sub.textContent = "Checking…";
+      const order = ["data", "transcripts", "analyzing"]; const index = order.indexOf(at);
+      const steps = document.getElementById("steps")!; steps.hidden = false;
+      for (const [i, s] of order.entries()) {
+        const li = steps.querySelector<HTMLElement>(`[data-step="${s}"]`)!;
+        li.className = `step ${i < index ? "done" : i === index ? "now" : "todo"}`;
+        if (s === "transcripts" && i <= index) {
+          const n = i < index ? 12 : done ?? 0;
+          li.querySelector("small")!.textContent = `${n} of 12`;
+          li.querySelector<HTMLElement>(".bar i")!.style.width = `${Math.round((n / 12) * 100)}%`;
+        }
+      }
+    }, { at: step.at, done: step.done });
+  }
+  const png = (await page.screenshot()).toString("base64");
+  await page.close();
+  return `data:image/png;base64,${png}`;
+}
+const red = await stored("templated-channel.json", "@cosmiccountdown");
+const shots = {
+  idle: await panel(undefined),
+  pressed: await panel(undefined, { pressed: true }),
+  data: await panel(undefined, { at: "data" }),
+  t4: await panel(undefined, { at: "transcripts", done: 4 }),
+  t9: await panel(undefined, { at: "transcripts", done: 9 }),
+  analyzing: await panel(undefined, { at: "analyzing" }),
+  result: await panel(red),
+};
+
+const PLANETS: Record<string, [string, string]> = { Mars: ["#e8663d", "#8f2a12"], Venus: ["#f2c46d", "#a8692a"], Jupiter: ["#e9b98a", "#9b5d34"], Saturn: ["#f0d79a", "#a5813c"], Mercury: ["#b9b4ad", "#5f5a55"], Neptune: ["#5b8cf0", "#1d3b8f"], Uranus: ["#8fe0e6", "#2f8a94"], Io: ["#f3e06b", "#b08a1c"], Ceres: ["#a9a29a", "#4d4842"], Pluto: ["#e8d3be", "#8a6c55"], Europa: ["#e6dccb", "#8f7c63"], Titan: ["#f0a94e", "#9a5a15"] };
+function thumb(title: string): string {
+  const n = /Top (\d+)/.exec(title)?.[1] ?? "10"; const name = /About (\w+)/.exec(title)?.[1] ?? "Mars";
+  const [a, b] = PLANETS[name] ?? ["#c9c9c9", "#555"];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><defs><radialGradient id="g" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><rect width="320" height="180" fill="#0b0d1a"/><circle cx="40" cy="30" r="1.5" fill="#fff"/><circle cx="150" cy="20" r="1" fill="#fff"/><circle cx="290" cy="160" r="1.2" fill="#fff"/><circle cx="230" cy="96" r="66" fill="url(#g)"/><text x="18" y="112" font-family="Impact,Arial Black,sans-serif" font-size="88" font-weight="900" fill="#ffd400" stroke="#000" stroke-width="6" paint-order="stroke">${n}</text><text x="20" y="160" font-family="Impact,Arial Black,sans-serif" font-size="26" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">${name.toUpperCase()}!</text></svg>`;
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
+const vids = snap.videos.slice(0, 9).map((v: { title: string }, i: number) => `<div class="vid${i < 2 ? " same" : ""}"><img src="${thumb(v.title)}"><b>${v.title}</b><small>Cosmic Countdown</small></div>`).join("");
+const ICON = readFileSync(new URL("../dist-extension/chromium/icon-32.png", import.meta.url)).toString("base64");
+const CURSOR = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2 3.8 7.3-2.6 1.3-3.8-7.3L5 20z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>').toString("base64")}`;
+/** One frame: the fictional channel page, the panel picture scrolled by `scroll` pixels, an optional cursor and highlight. */
+function frame(shot: string, opts: { scroll?: number; cursor?: boolean; highlight?: boolean } = {}): string {
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:1100px;height:650px;overflow:hidden;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 700px at 15% 0%,#fff6ea 0,#f4efe6 45%,#ebe4d8 100%);position:relative}
+.win{position:absolute;left:28px;top:26px;width:1044px;height:598px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(40,25,10,.38),0 0 0 1px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.bar{height:38px;background:#f1efec;border-bottom:1px solid #e2ded8;display:flex;align-items:center;gap:6px;padding:0 12px;flex:none}
+.bar i{width:11px;height:11px;border-radius:50%;background:#d6d2cc}
+.url{margin-left:14px;flex:1;height:24px;border-radius:7px;background:#fff;border:1px solid #e2ded8;font-size:12px;color:#6b665f;display:flex;align-items:center;padding:0 10px}
+.ext{width:26px;height:26px;border-radius:6px;background:#e4e0da;display:flex;align-items:center;justify-content:center;margin-left:8px}.ext img{width:16px}
+.body{flex:1;display:flex;min-height:0}
+.page{flex:1;padding:22px 24px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:16px;margin-bottom:18px}.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3b3632,#8a7f76)}
+.ch h1{font-size:22px;letter-spacing:-.01em}.ch p{font-size:12.5px;color:#6b665f;margin-top:3px}
+.tabs{display:flex;gap:20px;font-size:13px;color:#6b665f;border-bottom:1px solid #eee;margin-bottom:16px}.tabs span{padding-bottom:8px}.tabs .on{color:#111;border-bottom:2px solid #111;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}
+.vid{position:relative;border-radius:10px;padding:0;transition:none}.vid img{width:100%;border-radius:8px;display:block}.vid b{display:block;font-size:12px;line-height:1.3;margin-top:6px;font-weight:600}.vid small{font-size:11px;color:#777}
+${opts.highlight ? `.vid.same img{outline:4px solid #e5484d;outline-offset:2px}.vid:not(.same){opacity:.35}.vid.same::after{content:"Same script, new topic";position:absolute;left:8px;top:8px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px}` : ""}
+.side{width:340px;flex:none;border-left:1px solid #e2ded8;overflow:hidden;background:#fff}.side img{width:340px;display:block;margin-top:-${opts.scroll ?? 0}px}
+.cur{position:absolute;left:${28 + 1044 - 340 + 190}px;top:${26 + 38 + 150}px;width:28px}
+</style></head><body><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">youtube.com/@cosmiccountdown/videos</span><span class="ext"><img src="data:image/png;base64,${ICON}"></span></div>
+<div class="body"><div class="page"><div class="ch"><div class="av"></div><div><h1>Cosmic Countdown</h1><p>@cosmiccountdown · fictional example channel · 12 videos</p></div></div>
+<div class="tabs"><span>Home</span><span class="on">Videos</span><span>Shorts</span><span>Playlists</span></div><div class="grid">${vids}</div></div>
+<div class="side"><img src="${shot}"></div></div></div>${opts.cursor ? `<img class="cur" src="${CURSOR}">` : ""}
+</body></html>`;
+}
+
+// [frame, seconds on screen]
+const scenes: [string, number][] = [
+  [frame(shots.idle), 1.4],
+  [frame(shots.idle, { cursor: true }), 0.7],
+  [frame(shots.pressed, { cursor: true }), 0.3],
+  [frame(shots.data), 0.7],
+  [frame(shots.t4), 0.6],
+  [frame(shots.t9), 0.6],
+  [frame(shots.analyzing), 0.6],
+  [frame(shots.result, { scroll: 240 }), 2.4],
+  [frame(shots.result, { scroll: 470 }), 1.4],
+  [frame(shots.result, { scroll: 470, highlight: true }), 4.5],
+];
+const dir = mkdtempSync(join(tmpdir(), "unslop-gif-"));
+const page = await browser.newPage({ viewport: { width: 1100, height: 650 }, deviceScaleFactor: 1 });
+let list = "";
+for (const [i, [html, seconds]] of scenes.entries()) {
+  await page.setContent(html);
+  await page.waitForTimeout(100);
+  const file = join(dir, `f${i}.png`);
+  await page.screenshot({ path: file });
+  list += `file '${file}'\nduration ${seconds}\n`;
+}
+list += `file '${join(dir, `f${scenes.length - 1}.png`)}'\n`; // ffmpeg's concat demuxer needs the last file twice for its duration to count
+writeFileSync(join(dir, "list.txt"), list);
+await browser.close();
+server.close();
+const out = new URL("../assets/demo.gif", import.meta.url).pathname;
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", join(dir, "list.txt"),
+  "-vf", "scale=880:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a", "-loop", "0", out]);
+rmSync(dir, { recursive: true, force: true });
+console.log("Wrote assets/demo.gif");
