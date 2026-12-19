@@ -17,6 +17,9 @@ Most serious: expert claims on sensitive topics.
    - "Visa Application Denied? Do This" and "How to Win a Court Case Without an Attorney" (36% of 5-word phrases shared, names and numbers hidden)
    - "Custody Rules Every Parent Gets Wrong" and "Visa Application Denied? Do This" (36% of 5-word phrases shared, names and numbers hidden)
 3. **Signs of real human work** (Info, measured): List the sources for each video in its description, and say on the About page who makes the channel and how. This is the easiest evidence to show in a monetization review. (Policy: Bonus across all areas)
+   - The Contract Clause That Is Never Enforceable (no sources in the description)
+   - How to Win a Court Case Without an Attorney (no sources in the description)
+   - Visa Application Denied? Do This (no sources in the description)
 
 ## Videos to look at first
 
