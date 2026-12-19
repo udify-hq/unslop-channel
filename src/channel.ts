@@ -144,6 +144,8 @@ function checkPart(snapshot: ChannelSnapshot, videos: Video[], sample: Sample, c
     lone.verdict = verdictOf("info");
     delete lone.severity;
     lone.summary += " " + t("channel.noteOnly");
+    // A note does not ask the creator to change titles or thumbnails: it asks them to check the videos first.
+    if (lone.fix) lone.fix = t("channel.noteFix");
     asNote.add(lone);
   }
   // Missing sources on a factual channel can ask for a fix, but never set the result: YouTube's policies do not require sources.
