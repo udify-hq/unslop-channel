@@ -144,6 +144,11 @@ export interface BrowserOptions {
  * Start the Chrome installed on this machine with a fresh temporary profile.
  * Returns a reason instead when Chrome or the automation library is not there.
  */
+/** The page's own request for the transcript: get_panel on the current page, get_transcript on the older one. */
+const TRANSCRIPT_ANSWER = /\/youtubei\/v1\/(get_transcript|get_panel)/;
+/** How long to wait for that answer once the panel is in the page. */
+const ANSWER_GRACE_MS = 2_000;
+
 export async function openBrowser(opts: BrowserOptions = {}): Promise<BrowserReader | { reason: string }> {
   let chromium: typeof import("playwright-core").chromium;
   try {
@@ -168,14 +173,18 @@ export async function openBrowser(opts: BrowserOptions = {}): Promise<BrowserRea
         const wait = opts.timeoutMs ?? (opts.show ? 120_000 : 20_000);
         const answers: Promise<Cue[]>[] = [];
         page.on("response", (r) => {
-          if (/\/youtubei\/v1\/(get_transcript|get_panel)/.test(r.url()) && r.ok()) answers.push(r.json().then(parseTranscriptPanelCues, () => []));
+          if (TRANSCRIPT_ANSWER.test(r.url()) && r.ok()) answers.push(r.json().then(parseTranscriptPanelCues, () => []));
         });
         await page.goto(watchUrl(videoId), { waitUntil: "domcontentloaded", timeout: 30_000 });
         if (/consent\.|\/sorry\//.test(page.url()) && !opts.show) return { reason: "YouTube showed a consent or verification page; run again with --show-browser to answer it" };
+        // Listen before pressing, so an answer that comes after the panel is in the page is still waited for (#200).
+        const answered = page.waitForResponse((r) => TRANSCRIPT_ANSWER.test(r.url()), { timeout: wait }).catch(() => undefined);
         const pressed = await page.evaluate(pressShowTranscript, opts.timeoutMs ?? 12_000);
         if (!pressed) return { reason: NO_BUTTON };
         // The panel on screen is the proof that the transcript arrived; the answer behind it is the fuller copy when it can be read.
         await page.waitForSelector("ytd-transcript-segment-renderer, transcript-segment-view-model", { timeout: wait, state: "attached" }).catch(() => undefined);
+        // The panel can be in the page before its answer: give the answer a short grace, not the whole wait.
+        await Promise.race([answered, page.waitForTimeout(ANSWER_GRACE_MS)]);
         const joined = (cues: Cue[]) => clean(cues.map((c) => c.text).join(" "));
         const fromAnswers = (await Promise.all(answers)).sort((a, b) => joined(b).length - joined(a).length)[0] ?? [];
         const onScreen = panelRowsToCues(await page.evaluate(readPanel));

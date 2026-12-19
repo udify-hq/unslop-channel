@@ -181,7 +181,8 @@ test("the installed Chrome reads a transcript panel from a page, hidden, and lea
          <div id="panel" hidden><ytd-transcript-segment-renderer><div class="segment-text">read from</div></ytd-transcript-segment-renderer><ytd-transcript-segment-renderer><div class="segment-timestamp">1:02</div><div class="segment-text">the panel itself</div></ytd-transcript-segment-renderer></div></body></html>`;
   const server = createServer((req, res) => {
     if (req.url?.includes("get_panel")) res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ responseContext: { visitorData: "x" } }));
-    else if (req.url?.includes("get_transcript")) res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(panel));
+    // A slow answer: the panel is already in the page, so only waiting for the answer gives the right copy (#200).
+    else if (req.url?.includes("get_transcript")) setTimeout(() => res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(panel)), req.headers.referer?.endsWith("/slow") ? 600 : 0);
     else res.writeHead(200, { "content-type": "text/html" }).end(html(req.url!.slice(1)));
   });
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
@@ -191,6 +192,7 @@ test("the installed Chrome reads a transcript panel from a page, hidden, and lea
     if ("reason" in browser) return t.skip(browser.reason);
     // The times come along with the text, so a draft report can point at the moment in the video.
     assert.deepEqual(await browser.read("answer"), { text: "the tide comes in and goes out again", cues: [{ t: 0, text: "the tide comes in" }, { t: 4, text: "and goes out again" }] });
+    assert.deepEqual(await browser.read("slow"), { text: "the tide comes in and goes out again", cues: [{ t: 0, text: "the tide comes in" }, { t: 4, text: "and goes out again" }] });
     assert.deepEqual(await browser.read("dom"), { text: "read from the panel itself", cues: [{ t: 0, text: "read from" }, { t: 62, text: "the panel itself" }] });
     assert.deepEqual(await browser.read("modern"), { text: "a newer panel read from the screen", cues: [{ t: 0, text: "a newer panel" }, { t: 7, text: "read from the screen" }] });
     assert.deepEqual(await browser.read("none"), { reason: "the page has no transcript button" });
