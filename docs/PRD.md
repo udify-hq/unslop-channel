@@ -331,6 +331,17 @@ The channel and draft reports can be read in Vietnamese with `--lang vi` (CLI, M
 - The HTML report holds every language in one file with an EN | VI switch made of CSS only; `--lang` picks the one shown first. Markdown, JSON and terminal output stay one language per run.
 - Error messages stay in English.
 
+### R9. Videos to look at first (approved 2026-12-19)
+
+Spec: [design/specs/2026-12-19-videos-to-look-at-first.md](../design/specs/2026-12-19-videos-to-look-at-first.md). Issue #203.
+
+YouTube does not say which videos led to a decision, and creators ask for that more than anything else. When a channel's result is Needs fixing, the Markdown, HTML and JSON reports end the fixes with **Videos to look at first**: up to 5 videos that the measured findings point at most often, each with the problems found on it and one "What to do" line.
+
+- Built from the measured results only; it changes no level, severity or result, and is not a score.
+- A finding counts only when its rule is flagged (Low or High risk); notes, Info and the sources check never count. One rule counts once per video.
+- A video is listed when a High risk finding names it, or when two different flagged rules name it and at least one is not a weak signal. Order: High risk first, then the number of findings, then newest.
+- The section says YouTube does not name the videos it looked at, so the list is only where Unslop's signals point. No list on No flags or Not enough data.
+
 ### R5. Later candidates
 
 Not yet specified in detail. Each needs its own requirements before work starts.

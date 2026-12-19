@@ -50,6 +50,7 @@ Approved 2026-12-07 ([spec](design/specs/2026-12-07-report-redesign.md)). The 0.
 - [x] Shorter, plainer explanations: each row says what was found first and says it once, without repeating the calibration status; "below the threshold" reads "not enough to flag"; when nothing was found, the row says "None of the N videos…" (#164)
 - [x] Policy area on each fix and what to do after demonetization: every fix in the Markdown and HTML report names its policy area (for example "Policy: Generic or Repetitive Content"), and a channel that needs fixing gets the steps YouTube publishes for a channel that has already lost monetization (#167)
 - [x] Result wording: No flags, Needs fixing or Not enough data, each finding High risk or Low risk, the headline counts them and a "Fix first:" line names the most serious (#107, [spec](design/specs/2026-12-08-verdict-levels.md))
+- [x] Videos to look at first: when a channel needs fixing, the report names up to 5 videos the measured findings point at most, each with what was found and what to do. YouTube never says which videos it looked at; creators on X ask for this most. Output only, the result is unchanged (#203, [spec](design/specs/2026-12-19-videos-to-look-at-first.md)). On `main`, in the next release
 
 ### 3. Check a draft without a form
 
