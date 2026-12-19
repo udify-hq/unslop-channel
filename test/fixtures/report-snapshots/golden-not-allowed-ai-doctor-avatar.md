@@ -25,23 +25,23 @@ These are the videos the findings above point at most often. YouTube does not sa
 1. "The Weight Loss Trick Hospitals Hide" (High risk)
    - Same script, new topic: 39% of its 5-word phrases also appear in "Anxiety Gone in Seven Days"
    - Expert claims on sensitive topics: health topic with the wording "I'm a doctor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 2. "Anxiety Gone in Seven Days" (High risk)
    - Same script, new topic: 39% of its 5-word phrases also appear in "The Weight Loss Trick Hospitals Hide"
    - Expert claims on sensitive topics: health topic with the wording "I'm a doctor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 3. "Three Signs of Diabetes You Are Ignoring" (High risk)
    - Same script, new topic: 37% of its 5-word phrases also appear in "Anxiety Gone in Seven Days"
    - Expert claims on sensitive topics: health topic with the wording "I'm a doctor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 4. "Stop Taking This Common Medication" (High risk)
    - Same script, new topic: 37% of its 5-word phrases also appear in "Anxiety Gone in Seven Days"
    - Expert claims on sensitive topics: health topic with the wording "I'm a doctor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 5. "The Real Cause of Morning Fatigue" (High risk)
    - Same script, new topic: 35% of its 5-word phrases also appear in "Anxiety Gone in Seven Days"
    - Expert claims on sensitive topics: health topic with the wording "I'm a doctor"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 
 ## If this channel has already lost monetization
 

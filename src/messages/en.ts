@@ -214,6 +214,7 @@ export const en = {
   "report.lookFirst": "Videos to look at first",
   "report.lookFirstLead": "These are the videos the findings above point at most often. YouTube does not say which videos it looked at; this list is only where Unslop's measured signals point.",
   "report.lookFirstDo": "What to do:",
+  "report.lookFirstSee": "see {fixes} above.",
   "report.everyRule": "Every rule, with what was found",
   "report.col.rule": "Rule",
   "report.col.result": "Result",

@@ -25,23 +25,23 @@ These are the videos the findings above point at most often. YouTube does not sa
 1. "The Contract Clause That Is Never Enforceable" (High risk)
    - Same script, new topic: 36% of its 5-word phrases also appear in "How to Win a Court Case Without an Attorney"
    - Expert claims on sensitive topics: legal topic with the wording "I'm a lawyer"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 2. "How to Win a Court Case Without an Attorney" (High risk)
    - Same script, new topic: 36% of its 5-word phrases also appear in "Custody Rules Every Parent Gets Wrong"
    - Expert claims on sensitive topics: legal topic with the wording "I'm a lawyer"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 3. "Visa Application Denied? Do This" (High risk)
    - Same script, new topic: 36% of its 5-word phrases also appear in "How to Win a Court Case Without an Attorney"
    - Expert claims on sensitive topics: legal topic with the wording "I'm a lawyer"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 4. "Custody Rules Every Parent Gets Wrong" (High risk)
    - Same script, new topic: 36% of its 5-word phrases also appear in "How to Win a Court Case Without an Attorney"
    - Expert claims on sensitive topics: legal topic with the wording "I'm a lawyer"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 5. "Fired Without Notice: What the Law Says" (High risk)
    - Same script, new topic: 35% of its 5-word phrases also appear in "How to Win a Court Case Without an Attorney"
    - Expert claims on sensitive topics: legal topic with the wording "I'm a lawyer"
-   - What to do: Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Remove the expert framing unless a real, named and credentialed person presents the video. Cite the professionals and sources instead of speaking as one.
+   - What to do: see "Expert claims on sensitive topics", "Same script, new topic" above.
 
 ## If this channel has already lost monetization
 

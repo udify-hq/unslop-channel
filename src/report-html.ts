@@ -1,4 +1,5 @@
 import type { ChannelReport, Evidence, Level } from "./types.ts";
+import { lookFirstTodo } from "./look-first.ts";
 import { bilingualFragment, bilingualPage } from "./bilingual.ts";
 import { inLang, reportLang, translator, type Lang, type MsgKey, type Translator } from "./i18n.ts";
 import { checkedCount, chipText, creatorOrder, trustNote, whatWeSaw } from "./creator-view.ts";
@@ -98,8 +99,8 @@ function lookFirstHtml(r: ChannelReport, t: Translator["t"], thumbs: Record<stri
   if (!list.length) return "";
   const items = list
     .map((v) => {
-      const fixes = [...new Set(v.findings.map((f) => f.fix).filter((x): x is string => !!x))];
-      return `<li class="look"><div class="vids">${evidenceHtml({ ref: v.ref, label: v.title }, thumbs)}</div>${v.high ? `<em class="chip">${esc(t("severity.high"))}</em>` : ""}<ul>${v.findings.map((f) => `<li><b>${esc(f.title)}</b>${f.detail ? `: ${esc(f.detail)}` : ""}</li>`).join("")}</ul>${fixes.length ? `<p><b>${esc(t("report.lookFirstDo"))}</b> ${esc(fixes.join(" "))}</p>` : ""}</li>`;
+      const todo = lookFirstTodo(v, r.topFixes, t);
+      return `<li class="look"><div class="vids">${evidenceHtml({ ref: v.ref, label: v.title }, thumbs)}</div>${v.high ? `<em class="chip">${esc(t("severity.high"))}</em>` : ""}<ul>${v.findings.map((f) => `<li><b>${esc(f.title)}</b>${f.detail ? `: ${esc(f.detail)}` : ""}</li>`).join("")}</ul>${todo ? `<p><b>${esc(t("report.lookFirstDo"))}</b> ${esc(todo)}</p>` : ""}</li>`;
     })
     .join("");
   return `<h2 id="lookfirst">${esc(t("report.lookFirst"))}</h2><p class="lead">${esc(t("report.lookFirstLead"))}</p><ol class="lookfirst">${items}</ol>`;

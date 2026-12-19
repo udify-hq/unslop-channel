@@ -102,3 +102,30 @@ test("channel report: No flags and Not enough data have no list", async () => {
   assert.equal(few.verdict, "Not enough data");
   assert.equal(few.videosToLookAt, undefined);
 });
+
+test("What to do points at the fixes above by name instead of repeating them; a rule not among them gives its fix once per video", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { auditChannel } = await import("../src/channel.ts");
+  const { channelReportMarkdown } = await import("../src/report.ts");
+  const { renderChannelHtml } = await import("../src/report-html.ts");
+  const snap = JSON.parse(readFileSync(new URL("../examples/channels/templated-channel.json", import.meta.url), "utf8"));
+  const r = auditChannel(snap);
+  const md = channelReportMarkdown(r);
+  const section = md.slice(md.indexOf("## Videos to look at first"), md.indexOf("## If this channel"));
+  const todo = section.split("\n").filter((l) => l.includes("What to do:"));
+  assert.equal(todo.length, r.videosToLookAt!.length);
+  const top = r.topFixes.map((f) => f.title);
+  for (const line of todo) {
+    // Fixes already listed above are named, not copied.
+    for (const f of r.topFixes) assert.ok(!line.includes(f.fix), line);
+    assert.ok(top.some((title) => line.includes(`"${title}"`)), line);
+  }
+  assert.match(todo[0]!, /^ {3}- What to do: see "[^"]+"(, "[^"]+")* above\./);
+  const vi = channelReportMarkdown(r, "vi");
+  assert.match(vi, /Nên làm gì: xem cách sửa ở mục "[^"]+"/);
+  const html = renderChannelHtml(r, { date: "2026-01-01" });
+  const start = html.indexOf('id="lookfirst"');
+  const block = html.slice(start, html.indexOf("</ol>", start));
+  assert.match(block, /see &quot;/);
+  assert.ok(!block.includes(r.topFixes[0]!.fix.slice(0, 40)));
+});

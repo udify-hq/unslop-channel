@@ -1,4 +1,5 @@
 import type { ChannelReport, DraftReport, Evidence, Fix, GateReport, JudgmentItem } from "./types.ts";
+import { lookFirstTodo } from "./look-first.ts";
 
 import { CALIBRATION_LABEL } from "./config.ts";
 import { bilingualPage } from "./bilingual.ts";
@@ -54,8 +55,8 @@ function lookFirstMd(r: ChannelReport, t: Translator["t"]): string[] {
     // The title is not bold: a title such as "Stop doing this" must not read like a verdict.
     out.push(`${i + 1}. ${v.url ? `[${v.title}](${v.url})` : `"${v.title}"`}${v.high ? ` (${t("severity.high")})` : ""}`);
     for (const f of v.findings) out.push(`   - ${f.title}${f.detail ? `: ${f.detail}` : ""}`);
-    const fixes = [...new Set(v.findings.map((f) => f.fix).filter((x): x is string => !!x))];
-    if (fixes.length) out.push(`   - ${t("report.lookFirstDo")} ${fixes.join(" ")}`);
+    const todo = lookFirstTodo(v, r.topFixes, t);
+    if (todo) out.push(`   - ${t("report.lookFirstDo")} ${todo}`);
   });
   return [...out, ""];
 }
