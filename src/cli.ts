@@ -18,6 +18,7 @@ import { renderChannelHtml, verdictLine } from "./report-html.ts";
 import { TEMPLATES } from "./templates.ts";
 import type { DraftReport, Stage } from "./types.ts";
 import { VERSION } from "./version.ts";
+import { errorText } from "./errors.ts";
 
 const HELP = `unslop-channel ${VERSION}
 Originality gate and channel check for faceless and AI-assisted YouTube channels.
@@ -342,7 +343,7 @@ main(process.argv.slice(2)).then(
     if (code >= 0) process.exitCode = code;
   },
   (err: unknown) => {
-    process.stderr.write(`unslop-channel: ${err instanceof Error ? err.message : String(err)}\n`);
+    process.stderr.write(`unslop-channel: ${errorText(err)}\n`);
     process.exitCode = 3;
   },
 );

@@ -17,6 +17,7 @@ import { draftHeadlineText, fixListMarkdown, renderDraftFragment, renderDraftHtm
 const DRAFT_LEVEL = { pass: "pass", warn: "review", block: "fail", skipped: "skipped" } as const;
 import { VERSION } from "./version.ts";
 import { inLang, LANGS, parseLang, reportLang, translator, type Lang } from "./i18n.ts";
+import { errorText } from "./errors.ts";
 
 /** One value per language, for the inline view: each language copy uses its own (#98). */
 const perLang = <T>(f: (lang: Lang) => T): Record<Lang, T> => Object.fromEntries(LANGS.map((l) => [l, f(l)])) as Record<Lang, T>;
@@ -28,7 +29,7 @@ async function reply(fn: () => Promise<string> | string): Promise<ToolResult> {
   try {
     return { content: [{ type: "text", text: await fn() }] };
   } catch (err) {
-    return { content: [{ type: "text", text: err instanceof Error ? err.message : String(err) }], isError: true };
+    return { content: [{ type: "text", text: errorText(err) }], isError: true };
   }
 }
 
@@ -81,7 +82,7 @@ export function createMcpServer(): McpServer {
           return { content: [text] };
         }
       } catch (err) {
-        return { content: [{ type: "text" as const, text: err instanceof Error ? err.message : String(err) }], isError: true };
+        return { content: [{ type: "text" as const, text: errorText(err) }], isError: true };
       }
     },
   );
@@ -163,7 +164,7 @@ export function createMcpServer(): McpServer {
           return { content: [text] };
         }
       } catch (err) {
-        return { content: [{ type: "text" as const, text: err instanceof Error ? err.message : String(err) }], isError: true };
+        return { content: [{ type: "text" as const, text: errorText(err) }], isError: true };
       }
     },
   );
