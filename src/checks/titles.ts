@@ -181,7 +181,9 @@ export function checkTitles(videos: Video[], config: Config, scriptRepetitionLev
     fix:
       level === "pass" || scriptRepetitionLevel === "pass"
         ? undefined
-        : t("titles.fix"),
+        : corroborated
+          ? t("titles.fix")
+          : t("titles.fix") + " " + t("titles.fixRerun"),
     evidence,
     videos: level === "pass" ? [] : matched,
     metrics: { titles: titles.length, topClusterSize: top.length >= 3 ? top.length : 0, topClusterShare: round(share), smallTemplates: bySmall ? small.length : 0, duplicateTitles: dupes.length, corroboratedByScripts: corroborated, ...slots },

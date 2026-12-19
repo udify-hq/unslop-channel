@@ -12,7 +12,7 @@ Most serious: same script, new topic.
    - "Top 10 Facts About Mars That Will Blow Your Mind" and "Top 7 Facts About Venus That Will Blow Your Mind" (100% of 5-word phrases shared, names and numbers hidden)
    - "Top 10 Facts About Mars That Will Blow Your Mind" and "Top 10 Facts About Jupiter That Will Blow Your Mind" (100% of 5-word phrases shared, names and numbers hidden)
    - "Top 10 Facts About Mars That Will Blow Your Mind" and "Top 12 Facts About Saturn That Will Blow Your Mind" (100% of 5-word phrases shared, names and numbers hidden)
-2. **Same title pattern** (Low risk, measured): Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. (Policy: Generic or Repetitive Content)
+2. **Same title pattern** (Low risk, measured): Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. (Policy: Generic or Repetitive Content)
    - [Top 11 Facts About Io That Will Blow Your Mind](https://youtu.be/tmpl0000011)
    - [Top 10 Facts About Ceres That Will Blow Your Mind](https://youtu.be/tmpl0000010)
    - [Top 8 Facts About Europa That Will Blow Your Mind](https://youtu.be/tmpl0000009)
@@ -30,31 +30,31 @@ These are the videos the findings above point at most often. YouTube does not sa
    - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
    - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
    - Mass-produced uploads: published 4 min after "Top 10 Facts About Ceres That Will Blow Your Mind"
-   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ.
+   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text.
 2. [Top 10 Facts About Ceres That Will Blow Your Mind](https://youtu.be/tmpl0000010)
    - Same title pattern: uses the same title template as 11 other recent videos
    - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
    - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
    - Mass-produced uploads: published 4 min after "Top 8 Facts About Europa That Will Blow Your Mind"
-   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ.
+   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text.
 3. [Top 8 Facts About Europa That Will Blow Your Mind](https://youtu.be/tmpl0000009)
    - Same title pattern: uses the same title template as 11 other recent videos
    - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
    - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
    - Mass-produced uploads: published 4 min after "Top 10 Facts About Titan That Will Blow Your Mind"
-   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ.
+   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text.
 4. [Top 15 Facts About Pluto That Will Blow Your Mind](https://youtu.be/tmpl0000007)
    - Same title pattern: uses the same title template as 11 other recent videos
    - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
    - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
    - Mass-produced uploads: published 4 min after "Top 10 Facts About Uranus That Will Blow Your Mind"
-   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ.
+   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text.
 5. [Top 10 Facts About Uranus That Will Blow Your Mind](https://youtu.be/tmpl0000006)
    - Same title pattern: uses the same title template as 11 other recent videos
    - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
    - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
    - Mass-produced uploads: published 4 min after "Top 9 Facts About Neptune That Will Blow Your Mind"
-   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ.
+   - What to do: see "Same script, new topic", "Same title pattern", "Mass-produced uploads" above. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text.
 
 ## If this channel has already lost monetization
 
