@@ -161,7 +161,7 @@ export async function fetchFromApi(ref: ChannelRef, key: string, maxVideos: numb
     const q = new URLSearchParams({ ...params, key });
     const res = await fetcher(`https://www.googleapis.com/youtube/v3/${path}?${q}`);
     const body = JSON.parse(await res.text()) as ApiList<T>;
-    if (!res.ok && res.status === 404 && emptyOn404) return {};
+    if (res.status === 404 && emptyOn404) return {};
     if (!res.ok) throw new Error(`YouTube Data API ${path} failed (HTTP ${res.status}): ${body.error?.message ?? "unknown error"}`);
     return body;
   };
@@ -186,7 +186,7 @@ export async function fetchFromApi(ref: ChannelRef, key: string, maxVideos: numb
       playlistId: ch.contentDetails.relatedPlaylists.uploads,
       maxResults: "50",
       ...(pageToken ? { pageToken } : {}),
-    }, ids.length === 0);
+    }, pageToken === undefined);
     for (const it of page.items ?? []) ids.push(it.contentDetails.videoId);
     pageToken = page.nextPageToken;
   } while (pageToken && ids.length < maxVideos);

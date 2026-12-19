@@ -78,6 +78,16 @@ test("key mode: a channel with no public uploads gives an empty list, not an API
   assert.equal(s.videos.length, 0);
   assert.equal(s.channel.title, "Empty");
   await assert.rejects(fetchChannel("@empty", { apiKey: "k", fetcher: apiFetcher(403) }), /HTTP 403/);
+
+  // A 404 on a later page is a real error, not an empty channel.
+  const laterPage = async (url: string) => {
+    if (url.includes("/channels?"))
+      return { ok: true, status: 200, text: async () => JSON.stringify({ items: [{ id: ID, snippet: { title: "Empty" }, contentDetails: { relatedPlaylists: { uploads: "UUx" } } }] }) };
+    if (url.includes("/playlistItems?") && !url.includes("pageToken="))
+      return { ok: true, status: 200, text: async () => JSON.stringify({ items: [], nextPageToken: "p2" }) };
+    return { ok: false, status: 404, text: async () => JSON.stringify({ error: { message: "The playlist cannot be found." } }) };
+  };
+  await assert.rejects(fetchChannel("@empty", { apiKey: "k", fetcher: laterPage }), /HTTP 404/);
 });
 
 test("durations and captions", () => {
