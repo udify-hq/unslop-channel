@@ -163,6 +163,7 @@ export const en = {
   "channel.promises": "{k} of {n} recent titles make a strong promise, for example \"{example}\": check that each video shows evidence for it.",
   "channel.uncalibratedCap": "Capped at {low} until calibration backs this rule. Still worth fixing.",
   "channel.noteOnly": "A note only: it does not change the result.",
+  "channel.noteFix": "Nothing to change yet: this is a note. First check whether the videos themselves repeat: run the check with transcripts, or in the browser extension. A shared series name or a consistent look is fine on its own.",
   "channel.limit.alignment": "This report shows how closely the channel lines up with YouTube's published monetization policies. It is not a prediction, and only YouTube decides monetization.",
   "channel.limit.mostSerious": "The result is set by the most serious flag, not an average: one policy area is enough to lose monetization. A weak signal standing alone (titles, thumbnails, shared footage, still frames, viewer complaints) is shown as a note and does not set the result.",
   "channel.limit.calibration": "Each rule says how far calibration backs it. On 59 popularity-matched pairs of demonetized and monetized channels (2026-12-07), only mass-production told them apart clearly; look-alike thumbnails pointed the right way; the other rules did not separate yet.",

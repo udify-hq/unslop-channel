@@ -168,6 +168,7 @@ export const vi: Catalog = {
   "channel.promises": "{k} trong {n} tiêu đề gần đây hứa rất mạnh, ví dụ \"{example}\": hãy xem từng video có đưa ra bằng chứng cho lời hứa đó không.",
   "channel.uncalibratedCap": "Tạm để ở mức {low} vì quy tắc này chưa được hiệu chỉnh. Vẫn nên sửa.",
   "channel.noteOnly": "Chỉ là ghi chú: không làm thay đổi kết quả.",
+  "channel.noteFix": "Chưa cần sửa gì: đây chỉ là ghi chú. Trước hết hãy xem bản thân các video có lặp lại không: chạy kiểm tra kèm transcript, hoặc dùng tiện ích trình duyệt. Dùng chung một tên series hay một phong cách nhất quán thì tự nó không sao.",
   "channel.limit.alignment": "Báo cáo này cho biết kênh khớp đến đâu với các chính sách kiếm tiền mà YouTube đã công bố. Đây không phải dự đoán, và chỉ YouTube mới quyết định việc kiếm tiền.",
   "channel.limit.mostSerious": "Kết quả tính theo dấu hiệu nặng nhất, không lấy trung bình: chỉ cần vướng một mục chính sách là đủ để mất kiếm tiền. Một dấu hiệu yếu đứng một mình (tiêu đề, thumbnail, cảnh quay dùng chung, hình tĩnh, người xem phàn nàn) chỉ hiện dưới dạng ghi chú và không quyết định kết quả.",
   "channel.limit.calibration": "Mỗi quy tắc đều ghi rõ hiệu chỉnh ủng hộ nó đến đâu. Trên 59 cặp kênh có độ phổ biến tương đương, một bên bị tắt kiếm tiền và một bên đang kiếm tiền (2026-12-07), chỉ dấu hiệu sản xuất hàng loạt phân biệt rõ được hai nhóm; thumbnail na ná nhau đi đúng hướng; các quy tắc còn lại chưa phân biệt được.",
