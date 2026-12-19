@@ -9,7 +9,8 @@ const base: ChannelSnapshot = { channel: { id: "UCfictionalGarden00000000", titl
 
 async function limits(s: ChannelSnapshot): Promise<string> {
   const r: any = await auditChannel(s, DEFAULT_CONFIG);
-  return JSON.stringify(r.limits ?? r);
+  assert.ok(Array.isArray(r.limits));
+  return JSON.stringify(r.limits);
 }
 
 test("public pages: the limits do not say the About page was not read when it was", async () => {
