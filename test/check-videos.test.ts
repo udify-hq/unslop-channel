@@ -107,9 +107,11 @@ test("script repetition: both videos of each close pair are listed, each naming 
   const r = checkScripts(docs, DEFAULT_CONFIG);
   assert.equal(r.level, "fail");
   assert.ok(r.videos!.length >= 2);
-  for (const v of r.videos!) {
-    const label = docs.find((d) => d.ref === v.ref)!.label;
-    assert.ok(!v.detail!.includes(`"${label}"`) || docs.filter((d) => d.label === label).length > 1);
-  }
+  // Each pair puts both videos on the list, and each one names the other as its partner.
+  const pair = r.videos!.slice(0, 2);
+  const label = (ref: string) => docs.find((d) => d.ref === ref)!.label;
+  assert.ok(pair[0]!.detail!.includes(label(pair[1]!.ref)));
+  assert.ok(pair[1]!.detail!.includes(label(pair[0]!.ref)));
+  assert.ok(!pair[0]!.detail!.includes(label(pair[0]!.ref)) || label(pair[0]!.ref) === label(pair[1]!.ref));
   assert.deepEqual(checkScripts(docsOf("original-channel.json"), DEFAULT_CONFIG).videos, []);
 });

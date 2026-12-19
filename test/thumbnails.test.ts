@@ -75,6 +75,8 @@ test("9 of 15 look-alike thumbnails are a flag, with the videos as evidence", ()
   assert.equal(r.metrics.largestGroupSize, 9);
   assert.equal(r.evidence.length, 5);
   assert.ok(r.fix);
+  // Every look-alike is named for the "videos to look at first" list, not only the five shown (#203).
+  assert.deepEqual(r.videos!.map((v) => v.ref).sort(), Array.from({ length: 9 }, (_, i) => `v${String(i).padStart(10, "0")}`));
 });
 
 test("look-alike thumbnails can never be High risk, even when every one matches", () => {
@@ -100,6 +102,7 @@ test("false positive guard: brand-consistent thumbnails on different pictures pa
   assert.equal(r.strength, 100);
   assert.equal(r.fix, undefined);
   assert.equal(r.evidence.length, 0);
+  assert.deepEqual(r.videos, []);
 });
 
 test("false positive guard: a few look-alikes below the threshold pass, and differing scripts clear a flag", () => {

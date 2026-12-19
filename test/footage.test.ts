@@ -242,6 +242,7 @@ test("stills: with scoring on, a slideshow channel is flagged, never above Low r
   assert.ok(r.strength! >= 41);
   assert.equal(r.metrics.slideshowVideos, 8);
   assert.ok(r.evidence.length > 0 && r.evidence.length <= 5);
+  assert.equal(r.videos!.length, 8); // every slideshow video, for the "videos to look at first" list (#203)
   assert.match(r.summary, /^8 of 8 videos are mostly a series of still pictures/);
   assert.match(r.fix!, /A still picture under narration is allowed/);
 });
@@ -253,7 +254,11 @@ test("stills: with scoring on, fixed camera, drifting camera, podcast cover, fas
   const podcast = Array.from({ length: 8 }, (_, v) => still(v, Array<string>(300).fill(hash(42))));
   const fastCuts = Array.from({ length: 8 }, (_, v) => still(v, own(v, 200)));
   const mixed = Array.from({ length: 30 }, (_, v) => still(v, v < 3 ? slideshow(v, 36, 5) : own(v, 200)));
-  for (const [name, set] of Object.entries({ fixed, drift, podcast, fastCuts, mixed })) assert.equal(checkStills(set, SCORED).level, "pass", name);
+  for (const [name, set] of Object.entries({ fixed, drift, podcast, fastCuts, mixed })) {
+    const r = checkStills(set, SCORED);
+    assert.equal(r.level, "pass", name);
+    assert.deepEqual(r.videos, [], name);
+  }
 });
 
 test("stills: music is Info, Shorts are left out, and under 5 videos with frames is Not measured", () => {
