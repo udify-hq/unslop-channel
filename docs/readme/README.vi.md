@@ -2,6 +2,8 @@
 
 [English](../../README.md)
 
+[![Available in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/eahlahhpecnhpkpndoepdiffhmiondaj?style=flat-square&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) [![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udify-hq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udify-hq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](../../LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
+
 **Biết ngay video nào có thể khiến kênh YouTube của bạn bị tắt kiếm tiền, và nên sửa gì trước.**
 
 Công cụ kiểm tra miễn phí cho kênh faceless và kênh có dùng AI. Một cú bấm, không cần đăng ký. Unslop đọc các trang YouTube công khai, và kết quả nằm lại trên máy bạn.
