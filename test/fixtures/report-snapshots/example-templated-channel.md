@@ -21,6 +21,41 @@ Most serious: same script, new topic.
    - [Top 10 Facts About Jupiter That Will Blow Your Mind](https://youtu.be/tmpl0000002) (published 4 min after "Top 7 Facts About Venus That Will Blow Your Mind")
    - [Top 12 Facts About Saturn That Will Blow Your Mind](https://youtu.be/tmpl0000003) (published 4 min after "Top 10 Facts About Jupiter That Will Blow Your Mind")
 
+## Videos to look at first
+
+These are the videos the findings above point at most often. YouTube does not say which videos it looked at; this list is only where Unslop's measured signals point.
+
+1. [Top 11 Facts About Io That Will Blow Your Mind](https://youtu.be/tmpl0000011)
+   - Same title pattern: uses the same title template as 11 other recent videos
+   - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
+   - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
+   - Mass-produced uploads: published 4 min after "Top 10 Facts About Ceres That Will Blow Your Mind"
+   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from.
+2. [Top 10 Facts About Ceres That Will Blow Your Mind](https://youtu.be/tmpl0000010)
+   - Same title pattern: uses the same title template as 11 other recent videos
+   - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
+   - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
+   - Mass-produced uploads: published 4 min after "Top 8 Facts About Europa That Will Blow Your Mind"
+   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from.
+3. [Top 8 Facts About Europa That Will Blow Your Mind](https://youtu.be/tmpl0000009)
+   - Same title pattern: uses the same title template as 11 other recent videos
+   - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
+   - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
+   - Mass-produced uploads: published 4 min after "Top 10 Facts About Titan That Will Blow Your Mind"
+   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from.
+4. [Top 15 Facts About Pluto That Will Blow Your Mind](https://youtu.be/tmpl0000007)
+   - Same title pattern: uses the same title template as 11 other recent videos
+   - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
+   - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
+   - Mass-produced uploads: published 4 min after "Top 10 Facts About Uranus That Will Blow Your Mind"
+   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from.
+5. [Top 10 Facts About Uranus That Will Blow Your Mind](https://youtu.be/tmpl0000006)
+   - Same title pattern: uses the same title template as 11 other recent videos
+   - Look-alike thumbnails: its thumbnail has the same layout as 11 other recent videos
+   - Same script, new topic: 100% of its 5-word phrases also appear in "Top 10 Facts About Mars That Will Blow Your Mind"
+   - Mass-produced uploads: published 4 min after "Top 9 Facts About Neptune That Will Blow Your Mind"
+   - What to do: Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm. Keep the brand (font, colours, logo) but build each thumbnail around a picture that belongs to that video, so that two of them cannot be told apart only by the text. Run the check again with transcripts to confirm the videos themselves differ. Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns. Space uploads out and publish only what has been reviewed. Write a description for each video that says what this video covers and where its facts come from.
+
 ## If this channel has already lost monetization
 
 - YouTube does not name the videos behind a decision. Its policy page says reviewers look at the channel as a whole, mostly the newest and most viewed videos, titles, thumbnails, descriptions and the About section. The videos listed above are where to start.

@@ -131,6 +131,7 @@ export function checkFootage(videos: Video[], config: Config): CheckResult {
         : t("footage.flagged", { pct: Math.round(mean * 100), k: heavy, n: usable.length })),
     fix: level === "pass" ? undefined : t("footage.fix"),
     evidence,
+    videos: level === "pass" ? [] : order.filter(([x]) => x >= cfg.reviewShare).map(([x, i]) => ({ ref: usable[i]!.id, label: usable[i]!.title, detail: t("footage.detail", { pct: Math.round(x * 100) }) })),
     metrics: { videosWithFrames: usable.length, framesCompared: frames, meanReusedShare: round(mean), videosMostlyReused: heavy, meanStillShare: round(meanStill), maxDistance: cfg.maxDistance },
   };
 }

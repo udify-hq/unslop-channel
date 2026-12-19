@@ -163,6 +163,16 @@ function baseExplanations(config: Config): Explanation[] {
       basis: L("explain.gate.cut.basis"),
     },
     {
+      id: "videos-to-look-at-first",
+      title: L("explain.look-first.title"),
+      kind: L("explain.kind.apart"),
+      policyArea: "None (how the report lists videos)",
+      how: L("explain.look-first.how"),
+      thresholds: { maxVideos: 5 },
+      knownFalsePositives: L("explain.look-first.fp"),
+      basis: L("explain.look-first.basis"),
+    },
+    {
       id: "ads",
       title: L("explain.ads.title"),
       kind: L("explain.kind.apart"),

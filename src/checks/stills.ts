@@ -119,6 +119,7 @@ export function checkStills(videos: Video[], config: Config, genre?: string): Ch
         ? undefined
         : t("stills.fix"),
     evidence,
+    videos: level === "pass" ? [] : slides.map(({ v, h }) => ({ ref: v.id, label: v.title, detail: held(h) })),
     metrics,
   };
 }

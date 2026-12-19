@@ -65,6 +65,7 @@ export function checkThumbnails(videos: Video[], config: Config, scriptRepetitio
         ? undefined
         : t("thumbs.fix"),
     evidence,
+    videos: share > 0 && level !== "pass" ? group.map((i) => ({ ref: hashed[i]!.id, label: hashed[i]!.title, detail: t("thumbs.memberDetail", { k: group.length - 1 }) })) : [],
     metrics: { thumbnails: hashed.length, largestGroupSize: group.length >= 3 ? group.length : 0, largestGroupShare: round(share), maxDistance: cfg.maxDistance, corroboratedByScripts: corroborated },
   };
 }

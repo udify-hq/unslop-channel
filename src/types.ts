@@ -70,6 +70,22 @@ export interface SignalResult {
   skipReason?: SkipReason;
   /** Set when Shorts and long videos were checked apart: which format this finding is about (#46). */
   format?: "shorts" | "long";
+  /**
+   * Every video the rule matched, each with what was found in it (evidence is only a sample). Used to build the
+   * "videos to look at first" list (#203) and left out of the public signals.
+   */
+  videos?: Evidence[];
+}
+
+/** A video that several findings point at, for the "videos to look at first" list (#203). */
+export interface VideoToLookAt {
+  ref: string;
+  title: string;
+  url?: string;
+  /** True when a High risk finding points at it. */
+  high: boolean;
+  /** One entry per rule, in the order the rules are reported. */
+  findings: { rule: string; title: string; detail?: string; fix?: string }[];
 }
 
 /** Why a rule could not be measured. The creator views pick a plain sentence from it. */
@@ -286,6 +302,8 @@ export interface ChannelReport {
   genre?: { genre: "factual" | "story" | "music" | "unknown"; by: "category" | "text" | "setting" | "none"; reason: string };
   /** Set when Shorts and long videos were checked apart (#46): uploads of each format and how many of them were sampled. */
   formats?: Record<"shorts" | "long", { uploads: number; sampled: number }>;
+  /** Needs fixing only: the videos that several findings point at, most first (#203). Not the videos YouTube looked at. */
+  videosToLookAt?: VideoToLookAt[];
   limits: string[];
 }
 

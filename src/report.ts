@@ -45,6 +45,21 @@ function judgmentsMd(items: JudgmentItem[], t: Translator["t"] = translator().t)
   return out;
 }
 
+/** "Videos to look at first" (#203): each video, what each finding saw in it, and what to do. */
+function lookFirstMd(r: ChannelReport, t: Translator["t"]): string[] {
+  const list = r.videosToLookAt ?? [];
+  if (!list.length) return [];
+  const out = [`## ${t("report.lookFirst")}`, "", t("report.lookFirstLead"), ""];
+  list.forEach((v, i) => {
+    // The title is not bold: a title such as "Stop doing this" must not read like a verdict.
+    out.push(`${i + 1}. ${v.url ? `[${v.title}](${v.url})` : `"${v.title}"`}${v.high ? ` (${t("severity.high")})` : ""}`);
+    for (const f of v.findings) out.push(`   - ${f.title}${f.detail ? `: ${f.detail}` : ""}`);
+    const fixes = [...new Set(v.findings.map((f) => f.fix).filter((x): x is string => !!x))];
+    if (fixes.length) out.push(`   - ${t("report.lookFirstDo")} ${fixes.join(" ")}`);
+  });
+  return [...out, ""];
+}
+
 function afterDemonetizationMd(r: ChannelReport, t: Translator["t"]): string[] {
   if (r.overall.level !== "review" && r.overall.level !== "fail") return [];
   return [`## ${t("report.ifDemonetized")}`, "", ...AFTER_DEMONETIZATION_KEYS.map((k) => `- ${t(k)}`), ""];
@@ -71,6 +86,7 @@ export function channelReportMarkdown(report: ChannelReport, lang: Lang = report
     "",
     ...fixesMd(r.topFixes, t, new Map(r.signals.map((s) => [s.id, s.policyArea]))),
     "",
+    ...lookFirstMd(r, t),
     ...afterDemonetizationMd(r, t),
     `## ${t("report.everyRule")}`,
     "",

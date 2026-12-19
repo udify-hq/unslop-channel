@@ -347,6 +347,103 @@
     "by": "text",
     "reason": "words like \"story\" in 8 of 8 videos"
   },
+  "videosToLookAt": [
+    {
+      "ref": "gta0000007",
+      "title": "Abandoned Lamb Rescued From the Storm Will Make You Cry",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 7 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "44% of its 5-word phrases also appear in \"Abandoned Puppy Rescued From the Storm Will Make You Cry\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        }
+      ]
+    },
+    {
+      "ref": "gta0000006",
+      "title": "Abandoned Foal Rescued From the Storm Will Make You Cry",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 7 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "44% of its 5-word phrases also appear in \"Abandoned Puppy Rescued From the Storm Will Make You Cry\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        }
+      ]
+    },
+    {
+      "ref": "gta0000005",
+      "title": "Abandoned Baby Seal Rescued From the Storm Will Make You Cry",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 7 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "47% of its 5-word phrases also appear in \"Abandoned Baby Elephant Rescued From the Storm Will Make You Cry\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        }
+      ]
+    },
+    {
+      "ref": "gta0000004",
+      "title": "Abandoned Duckling Rescued From the Storm Will Make You Cry",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 7 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "44% of its 5-word phrases also appear in \"Abandoned Puppy Rescued From the Storm Will Make You Cry\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        }
+      ]
+    },
+    {
+      "ref": "gta0000003",
+      "title": "Abandoned Fawn Rescued From the Storm Will Make You Cry",
+      "high": false,
+      "findings": [
+        {
+          "rule": "title-templating",
+          "title": "Same title pattern",
+          "detail": "uses the same title template as 7 other recent videos",
+          "fix": "Give each video its own question or claim in the title, and make sure the script is not the same outline with the subject swapped. Run the check again with transcripts to confirm."
+        },
+        {
+          "rule": "script-repetition",
+          "title": "Same script, new topic",
+          "detail": "44% of its 5-word phrases also appear in \"Abandoned Puppy Rescued From the Storm Will Make You Cry\"",
+          "fix": "Write each script from its own research instead of filling a fixed outline. Start with the pairs listed as evidence: change the structure and the argument, not just the nouns."
+        }
+      ]
+    }
+  ],
   "limits": [
     "This report shows how closely the channel lines up with YouTube's published monetization policies. It is not a prediction, and only YouTube decides monetization.",
     "The result is set by the most serious flag, not an average: one policy area is enough to lose monetization. A weak signal standing alone (titles, thumbnails, shared footage, still frames, viewer complaints) is shown as a note and does not set the result.",

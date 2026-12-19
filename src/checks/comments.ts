@@ -58,6 +58,7 @@ export function checkComments(videos: Video[], config: Config): CheckResult {
   }
   const byKind: Record<string, number> = {};
   const evidence: Evidence[] = [];
+  const matched: Evidence[] = [];
   let total = 0;
   let complaints = 0;
   let flagged = 0;
@@ -78,6 +79,7 @@ export function checkComments(videos: Video[], config: Config): CheckResult {
     complaints += here;
     if (here >= cfg.minPerVideo) {
       flagged++;
+      matched.push({ ref: v.id, label: v.title, detail: t("comments.videoDetail", { n: here }) });
       if (evidence.length < 5) evidence.push(...quotes.slice(0, 5 - evidence.length));
     }
   }
@@ -94,6 +96,7 @@ export function checkComments(videos: Video[], config: Config): CheckResult {
     summary: t("comments.summary", { k: flagged, n: read.length, min: cfg.minPerVideo, total }) + what + " " + t("comments.notProof"),
     fix: level === "pass" ? undefined : t("comments.fix"),
     evidence: level === "pass" ? [] : evidence,
+    videos: level === "pass" ? [] : matched,
     metrics: { videosWithComments: read.length, commentsRead: total, complaintComments: complaints, videosWithComplaints: flagged, complaintVideoShare: round(share), ...(videosAboutAi ? { videosAboutAi } : {}), ...Object.fromEntries(kinds.map(([k, n]) => [`complaints: ${k}`, n])) },
   };
 }

@@ -92,6 +92,19 @@ export function postText(r: ChannelReport, opts: { name: boolean; read: boolean;
   return lines.join("\n");
 }
 
+/** "Videos to look at first" (#203), under the fixes. */
+function lookFirstHtml(r: ChannelReport, t: Translator["t"], thumbs: Record<string, string>): string {
+  const list = r.videosToLookAt ?? [];
+  if (!list.length) return "";
+  const items = list
+    .map((v) => {
+      const fixes = [...new Set(v.findings.map((f) => f.fix).filter((x): x is string => !!x))];
+      return `<li class="look"><div class="vids">${evidenceHtml({ ref: v.ref, label: v.title }, thumbs)}</div>${v.high ? `<em class="chip">${esc(t("severity.high"))}</em>` : ""}<ul>${v.findings.map((f) => `<li><b>${esc(f.title)}</b>${f.detail ? `: ${esc(f.detail)}` : ""}</li>`).join("")}</ul>${fixes.length ? `<p><b>${esc(t("report.lookFirstDo"))}</b> ${esc(fixes.join(" "))}</p>` : ""}</li>`;
+    })
+    .join("");
+  return `<h2 id="lookfirst">${esc(t("report.lookFirst"))}</h2><p class="lead">${esc(t("report.lookFirstLead"))}</p><ol class="lookfirst">${items}</ol>`;
+}
+
 function evidenceHtml(e: Evidence, thumbs: Record<string, string>): string {
   const url = videoUrl(e.ref);
   const thumb = thumbs[e.ref];
@@ -148,6 +161,7 @@ h1{font-size:clamp(32px,4.2vw,48px);margin:4px 0 0;text-wrap:balance}
 .fix .area{grid-column:2;margin:0 0 8px;font-size:13px;color:var(--mut)}.after{margin-top:18px}
 .fix.done{opacity:.55}.fix.done h3{text-decoration:line-through}
 .vids{display:flex;flex-wrap:wrap;gap:8px}
+.lookfirst{display:grid;gap:14px;padding-left:22px}.lookfirst>li{border:1px solid var(--line);border-radius:10px;padding:14px 18px}.lookfirst ul{margin:8px 0;padding-left:18px}.lookfirst p{margin:4px 0}
 .vid{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;flex:1 1 16em;color:inherit;text-decoration:none;border-radius:8px;padding:4px;font-size:14px;line-height:1.3}
 a.vid:hover{background:var(--soft)}
 .vid img,.vid .ph{width:96px;height:54px;border-radius:5px;object-fit:cover;display:block;background:var(--soft)}
@@ -280,7 +294,7 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 </header>
 <section class="read" aria-label="${t("html.whatRead")}">${read.map(([a, b]) => `<div><b>${esc(a!)}</b><span>${esc(b!)}</span></div>`).join("")}</section>
 <main>
-<section class="band"><div class="wrap">${fixes}${level === "review" || level === "fail" ? `<details class="after"><summary>${t("report.ifDemonetized")}</summary><ul>${AFTER_DEMONETIZATION_KEYS.map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul></details>` : ""}</div></section>
+<section class="band"><div class="wrap">${fixes}${lookFirstHtml(r, t, thumbs)}${level === "review" || level === "fail" ? `<details class="after"><summary>${t("report.ifDemonetized")}</summary><ul>${AFTER_DEMONETIZATION_KEYS.map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul></details>` : ""}</div></section>
 <section class="band" id="every"><div class="wrap"><h2>${t("report.everyRule")}</h2><p class="lead">${t("html.everyLead")}</p>
 <div class="tbl"><table><thead><tr><th>${t("report.col.check")}</th><th>${t("report.col.status")}</th><th>${t("report.col.saw")}</th></tr></thead><tbody>${table}</tbody></table></div>
 <details><summary>${t("html.limitsSummary")}</summary><ul>${r.limits.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details></div></section>
