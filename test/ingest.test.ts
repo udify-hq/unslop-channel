@@ -66,6 +66,30 @@ test("no-key mode reads only the feed; key mode reads only the official API", as
   assert.ok(calls.every((u) => u.startsWith("https://www.googleapis.com/youtube/v3/")));
 });
 
+test("key mode: a channel with no public uploads gives an empty list, not an API error (#198)", async () => {
+  const apiFetcher = (playlistStatus: number) => async (url: string) => {
+    if (url.includes("/channels?"))
+      return { ok: true, status: 200, text: async () => JSON.stringify({ items: [{ id: ID, snippet: { title: "Empty" }, contentDetails: { relatedPlaylists: { uploads: "UUx" } } }] }) };
+    if (url.includes("/playlistItems?"))
+      return { ok: false, status: playlistStatus, text: async () => JSON.stringify({ error: { message: playlistStatus === 404 ? "The playlist cannot be found." : "Quota exceeded." } }) };
+    throw new Error(`unexpected call ${url}`);
+  };
+  const s = await fetchChannel("@empty", { apiKey: "k", fetcher: apiFetcher(404) });
+  assert.equal(s.videos.length, 0);
+  assert.equal(s.channel.title, "Empty");
+  await assert.rejects(fetchChannel("@empty", { apiKey: "k", fetcher: apiFetcher(403) }), /HTTP 403/);
+
+  // A 404 on a later page is a real error, not an empty channel.
+  const laterPage = async (url: string) => {
+    if (url.includes("/channels?"))
+      return { ok: true, status: 200, text: async () => JSON.stringify({ items: [{ id: ID, snippet: { title: "Empty" }, contentDetails: { relatedPlaylists: { uploads: "UUx" } } }] }) };
+    if (url.includes("/playlistItems?") && !url.includes("pageToken="))
+      return { ok: true, status: 200, text: async () => JSON.stringify({ items: [], nextPageToken: "p2" }) };
+    return { ok: false, status: 404, text: async () => JSON.stringify({ error: { message: "The playlist cannot be found." } }) };
+  };
+  await assert.rejects(fetchChannel("@empty", { apiKey: "k", fetcher: laterPage }), /HTTP 404/);
+});
+
 // A key must not see less of the channel than no key: the uploads list is read to the same depth, the whole history
 // up to 2000 videos (#196). Here a channel with 120 uploads, served 50 to a page.
 test("key mode lists the whole upload history by default, like no-key mode", async () => {

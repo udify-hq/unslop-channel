@@ -157,10 +157,11 @@ interface ApiList<T> {
 }
 
 export async function fetchFromApi(ref: ChannelRef, key: string, maxVideos: number, fetcher: Fetcher): Promise<ChannelSnapshot> {
-  const api = async <T>(path: string, params: Record<string, string>): Promise<ApiList<T>> => {
+  const api = async <T>(path: string, params: Record<string, string>, emptyOn404 = false): Promise<ApiList<T>> => {
     const q = new URLSearchParams({ ...params, key });
     const res = await fetcher(`https://www.googleapis.com/youtube/v3/${path}?${q}`);
     const body = JSON.parse(await res.text()) as ApiList<T>;
+    if (res.status === 404 && emptyOn404) return {};
     if (!res.ok) throw new Error(`YouTube Data API ${path} failed (HTTP ${res.status}): ${body.error?.message ?? "unknown error"}`);
     return body;
   };
@@ -179,12 +180,13 @@ export async function fetchFromApi(ref: ChannelRef, key: string, maxVideos: numb
   const ids: string[] = [];
   let pageToken: string | undefined;
   do {
+    // A channel with no public uploads has no uploads playlist: YouTube answers 404 on the first page (#198).
     const page = await api<{ contentDetails: { videoId: string } }>("playlistItems", {
       part: "contentDetails",
       playlistId: ch.contentDetails.relatedPlaylists.uploads,
       maxResults: "50",
       ...(pageToken ? { pageToken } : {}),
-    });
+    }, pageToken === undefined);
     for (const it of page.items ?? []) ids.push(it.contentDetails.videoId);
     pageToken = page.nextPageToken;
   } while (pageToken && ids.length < maxVideos);
