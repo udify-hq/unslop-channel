@@ -15,7 +15,8 @@ import { countSeverity, resultOf, severityOf, verdictOf } from "./types.ts";
 import type { CalibrationLabel, ChannelReport, ChannelSnapshot, ChannelSummary, CheckResult, Fix, Level, SignalResult, Video } from "./types.ts";
 import { VERSION } from "./version.ts";
 import { videosToLookAt, WEAK_BASIS } from "./look-first.ts";
-import { tr, withLang } from "./i18n.ts";
+import { tr, translator, withLang } from "./i18n.ts";
+import { noteText } from "./ingest-notes.ts";
 import { partialReason } from "./partial-reasons.ts";
 
 export { WEAK_BASIS };
@@ -212,7 +213,7 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
   limits.push(t("channel.limit.thresholds"));
   if (snapshot.source === "rss") limits.push(t("channel.limit.rss"));
   if (snapshot.source === "public-pages") limits.push(t(snapshot.channel.about !== undefined ? "channel.limit.publicPagesAbout" : "channel.limit.publicPages", { n: snapshot.videos.length }));
-  for (const note of snapshot.notes ?? []) limits.push(note);
+  for (const note of snapshot.notes ?? []) limits.push(noteText(note, translator(config.lang ?? "en")));
   for (const p of parts) {
     const label = (text: string) => (p.format ? `${t(`format.${p.format}`)}: ${text}` : text);
     if (p.scripts.level === "skipped") limits.push(label(p.notMeasured ? `${p.notMeasured} ${t("channel.limit.titlesFlagOnly")}` : t("channel.limit.noTranscripts")));

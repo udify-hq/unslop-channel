@@ -1,4 +1,5 @@
 import type { Translator } from "./i18n.ts";
+import { whyList } from "./ingest-notes.ts";
 
 /**
  * Why a check is partial, in the report's language (#210). The ingest code stores each reason as an English sentence
@@ -21,7 +22,7 @@ const FORMATS: { re: RegExp; say: (m: RegExpExecArray, t: Translator["t"]) => st
   },
   {
     re: /^transcripts: (\d+) of (\d+) could not be read \((.*)\)\.$/,
-    say: (m, t) => t("partial.reason.transcripts", { k: m[1]!, n: m[2]!, why: m[3]! }),
+    say: (m, t) => t("partial.reason.transcripts", { k: m[1]!, n: m[2]!, why: whyList(m[3]!, t) }),
   },
   {
     re: /^the upload history: (.*) Only the newest videos from the public feed were read\.$/,
