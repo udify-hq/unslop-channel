@@ -71,8 +71,8 @@ Options
   --previous <folder>     Earlier scripts of the channel (script stage)
   --judgments <file>      Reviewer verdicts to include (video gate only): [{ "id", "verdict", "note" }]
   --config <file>         Channel config (default: unslop.config.yaml if present)
-  --max-videos <n>        How many videos to list (default: 50 with an API key, the whole
-                          upload history without one)
+  --max-videos <n>        How many videos to list (default: the whole upload history,
+                          up to 2000, with or without an API key)
   --no-history            Do not read the upload history page; newest ~15 videos only
   --no-frames             Do not read preview frames of the sampled videos
   --no-comments           Do not read viewer comments of the sampled videos

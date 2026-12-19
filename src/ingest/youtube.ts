@@ -258,7 +258,8 @@ export async function fetchChannel(input: string, opts: FetchOptions = {}): Prom
   const fetcher: Fetcher = opts.fetcher ?? defaultPages(opts.pace);
   // With a stand-in page fetcher (tests, adapters) the extra reads are opt-in, so that an old stub is never asked for pages it does not know.
   const wants = (flag: boolean | undefined) => flag ?? !standIn;
-  let snapshot = opts.apiKey ? await fetchFromApi(ref, opts.apiKey, opts.maxVideos ?? 50, fetcher) : await fetchFromFeed(ref, fetcher, { about: wants(opts.about) });
+  // With or without a key, the whole upload history is listed (up to 2000 videos): a key must not see less of the channel (#196).
+  let snapshot = opts.apiKey ? await fetchFromApi(ref, opts.apiKey, opts.maxVideos ?? 2000, fetcher) : await fetchFromFeed(ref, fetcher, { about: wants(opts.about) });
   if (!opts.apiKey && wants(opts.history)) {
     try {
       opts.onProgress?.("Reading the upload history");
