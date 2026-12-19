@@ -213,7 +213,9 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
   limits.push(t("channel.limit.thresholds"));
   if (snapshot.source === "rss") limits.push(t("channel.limit.rss"));
   if (snapshot.source === "public-pages") limits.push(t(snapshot.channel.about !== undefined ? "channel.limit.publicPagesAbout" : "channel.limit.publicPages", { n: snapshot.videos.length }));
-  for (const note of snapshot.notes ?? []) limits.push(noteText(note, translator(config.lang ?? "en")));
+  // A note that repeats a reason the partial-check line already gives (sampled video pages) is left out (#234).
+  const said = (note: string) => (snapshot.incomplete ?? []).some((r) => note.toLowerCase().startsWith(r.toLowerCase()));
+  for (const note of snapshot.notes ?? []) if (!(partialReasons && said(note))) limits.push(noteText(note, translator(config.lang ?? "en")));
   for (const p of parts) {
     const label = (text: string) => (p.format ? `${t(`format.${p.format}`)}: ${text}` : text);
     if (p.scripts.level === "skipped") limits.push(label(p.notMeasured ? `${p.notMeasured} ${t("channel.limit.titlesFlagOnly")}` : t("channel.limit.noTranscripts")));
