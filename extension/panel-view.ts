@@ -49,6 +49,15 @@ export function parseChannelReport(json: string): ChannelReport | undefined {
 
 const NAME: Record<Lang, string> = { en: "English", vi: "Tiếng Việt" };
 
+/**
+ * The panel's language: the one picked on the EN | VI switch, kept between sessions,
+ * else Vietnamese when the browser is set to Vietnamese, else English.
+ */
+export function panelLang(saved: unknown, browserLanguage: string | undefined): Lang {
+  if (typeof saved === "string" && (LANGS as readonly string[]).includes(saved)) return saved as Lang;
+  return /^vi\b/i.test(browserLanguage ?? "") ? "vi" : "en";
+}
+
 /** The EN | VI switch. Buttons carry data-lang; the panel listens for clicks on them. */
 export function langSwitch(current: Lang): string {
   return `<div class="langs" role="group" aria-label="Language / Ngôn ngữ">${LANGS.map(

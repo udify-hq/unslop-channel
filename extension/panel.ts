@@ -16,9 +16,9 @@ import { runGuard } from "./run-guard.ts";
 import { openTabReader, tabTranscriptOptions, transcriptNote } from "./transcript-tab.ts";
 import { pacedFetch, startWaitBudget } from "./paced-fetch.ts";
 import { loadWebpWasm } from "./webp-loader.ts";
-import { parseChannelReport, progressStep, resultHtml, resultViews, type SinceLast } from "./panel-view.ts";
+import { panelLang, parseChannelReport, progressStep, resultHtml, resultViews, type SinceLast } from "./panel-view.ts";
 import { sinceLast } from "../src/creator-view.ts";
-import { LANGS, type Lang } from "../src/i18n.ts";
+import { LANGS, translator, type Lang, type MsgKey, type Params } from "../src/i18n.ts";
 
 // Called by the unpacked-extension test from this extension page.
 // Web pages cannot see it: this file is not a content script.
@@ -54,7 +54,6 @@ configurePlatform({
 function boot(): void {
   const statusLine = document.getElementById("status-line");
   const transcriptNoteEl = document.getElementById("transcript-note");
-  if (transcriptNoteEl) transcriptNoteEl.textContent = transcriptNote(transcriptWay(extensionApi()));
   const channelRefDiv = document.getElementById("channel-ref");
   const checkBtn = document.getElementById("check-btn");
   const optionsBtn = document.getElementById("options-btn");
@@ -90,6 +89,26 @@ function boot(): void {
   let current: StoredReport | undefined;
   let checking = false;
 
+  // The panel's language: its own words and the result. Picked on the EN | VI switch and kept between
+  // sessions; before that, the browser's language. Clear data forgets the pick.
+  let lang: Lang = panelLang(undefined, navigator.language);
+  const t = (key: MsgKey, params?: Params): string => translator(lang).t(key, params);
+  // The words in panel.html carry data-i18n; this writes them in the panel's language.
+  const applyLang = (): void => {
+    document.documentElement.lang = lang;
+    document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n as MsgKey);
+    });
+    document.querySelectorAll<HTMLElement>("[data-i18n-title]").forEach((el) => {
+      el.title = t(el.dataset.i18nTitle as MsgKey);
+    });
+    document.querySelectorAll<HTMLElement>("[data-i18n-label]").forEach((el) => {
+      el.setAttribute("aria-label", t(el.dataset.i18nLabel as MsgKey));
+    });
+    if (transcriptNoteEl) transcriptNoteEl.textContent = transcriptNote(transcriptWay(extensionApi()), lang);
+  };
+  applyLang();
+
   const stepOrder = ["data", "transcripts", "analyzing"] as const;
   const stepItems = stepOrder.map((step) => stepsList.querySelector<HTMLElement>(`[data-step="${step}"]`));
 
@@ -104,7 +123,7 @@ function boot(): void {
       const note = item.querySelector("small");
       const bar = item.querySelector<HTMLElement>(".bar i");
       if (i === index && at.step === "transcripts") {
-        if (note) note.textContent = at.total ? `${at.done} of ${at.total}` : "";
+        if (note) note.textContent = at.total ? t("panel.ui.progress", { done: at.done ?? 0, total: at.total }) : "";
         if (bar) bar.style.width = at.total ? `${Math.round(((at.done ?? 0) / at.total) * 100)}%` : "0";
       }
       if (i > index && note) note.textContent = "";
@@ -146,9 +165,6 @@ function boot(): void {
     });
   };
 
-  // The language of the result view, kept between sessions. Clear data resets it to English.
-  let lang: Lang = "en";
-
   const showReport = (stored: StoredReport): void => {
     current = stored;
     const view = stored.views?.[lang] ?? stored.views?.en;
@@ -180,7 +196,10 @@ function boot(): void {
     const next = button?.getAttribute("data-lang");
     if (!next || !(LANGS as readonly string[]).includes(next) || next === lang) return;
     lang = next as Lang;
+    applyLang();
     if (current) showReport(current);
+    // The button and the channel line under it change language too.
+    if (!checking) void refreshPage().catch(() => undefined);
     void extensionApi().storage.local.set({ [PANEL_LANG_KEY]: lang }).catch(() => undefined);
   });
 
@@ -194,22 +213,22 @@ function boot(): void {
   };
 
   const refreshPage = async (): Promise<void> => {
-    checkBtn.textContent = "Check this channel";
+    checkBtn.textContent = t("panel.ui.checkChannel");
     const url = await activeTabUrl();
     if (url && isYouTubePageUrl(url)) {
       const ref = extractChannelRef(url);
       if (ref) {
         const again = current?.ref === ref;
-        setChannel(ref, again ? "Checked. Run again for fresh data" : "Ready to check", true, url);
-        if (again) checkBtn.textContent = "Check again";
+        setChannel(ref, t(again ? "panel.ui.checkedRunAgain" : "panel.ui.ready"), true, url);
+        if (again) checkBtn.textContent = t("panel.checkAgain");
         checkBtn.disabled = false;
         return;
       }
-      setChannel("No channel on this page", "Open the channel's page or one of its videos", false);
+      setChannel(t("panel.ui.noChannel"), t("panel.ui.noChannelHint"), false);
       checkBtn.disabled = true;
       return;
     }
-    setChannel("Open a YouTube channel", "Go to a channel or video page on youtube.com", false);
+    setChannel(t("panel.ui.openYouTube"), t("panel.ui.openYouTubeHint"), false);
     checkBtn.disabled = true;
   };
 
@@ -241,18 +260,20 @@ function boot(): void {
       return;
     }
     downloadText(reportFile(current.ref, "html", current.html));
-    setStatus("Saved the full report as an .html file. Open it from your downloads.", "");
+    setStatus(t("panel.ui.savedHtml"), "");
   });
 
   clearBtn.addEventListener("click", () => {
-    if (!confirm("Clear the saved API key, report and cache from this browser?")) return;
+    if (!confirm(t("panel.ui.clearConfirm"))) return;
     // A check still running must not save its report after the clear.
     runs.invalidate();
     void clearExtensionData(extensionApi(), cacheMemory, cacheWrites.settled)
       .then(() => {
-        lang = "en";
+        lang = panelLang(undefined, navigator.language);
+        applyLang();
         clearReportView();
-        setStatus("Cleared the key, report and cache stored by this extension.", "");
+        setStatus(t("panel.ui.cleared"), "");
+        void refreshPage().catch(() => undefined);
       })
       .catch((err: unknown) => {
         setStatus(err instanceof Error ? err.message : String(err), "error");
@@ -268,7 +289,7 @@ function boot(): void {
     runIsCurrent = current;
     try {
       checkBtn.disabled = true;
-      checkBtn.textContent = "Checking…";
+      checkBtn.textContent = t("panel.ui.checking");
       setStatus("Checking channel...", "loading");
       clearReportView();
 
@@ -276,7 +297,7 @@ function boot(): void {
       if (!url || !isYouTubePageUrl(url)) throw new Error("Not on a YouTube page");
       const ref = extractChannelRef(url);
       if (!ref) throw new Error("Cannot find channel reference in URL");
-      setChannel(ref, "Checking…", true, url);
+      setChannel(ref, t("panel.ui.checking"), true, url);
 
       const stored = await extensionApi().storage.local.get(API_KEY_STORAGE_KEY);
       const apiKey = readApiKey(stored);
@@ -319,7 +340,7 @@ function boot(): void {
         checkedAt: new Date().toISOString().slice(0, 10),
       };
       if (!current()) {
-        setStatus("Check stopped: the data was cleared while it ran.", "");
+        setStatus(t("panel.ui.stopped"), "");
         checking = false;
         await refreshPage();
         return;
@@ -334,7 +355,7 @@ function boot(): void {
       checking = false;
       await refreshPage();
     } catch (err) {
-      setStatus(`Error: ${err instanceof Error ? err.message : String(err)}`, "error");
+      setStatus(t("panel.ui.error", { message: err instanceof Error ? err.message : String(err) }), "error");
       checking = false;
       await refreshPage();
     }
@@ -358,8 +379,8 @@ function boot(): void {
     try {
       const all = await extensionApi().storage.local.get(null);
       fillCacheMap(cacheMemory, all);
-      const savedLang = all[PANEL_LANG_KEY];
-      if (typeof savedLang === "string" && (LANGS as readonly string[]).includes(savedLang)) lang = savedLang as Lang;
+      lang = panelLang(all[PANEL_LANG_KEY], navigator.language);
+      applyLang();
       const saved = lastReportFromStorage(all);
       if (saved) showReport(saved);
     } catch {
