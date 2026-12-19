@@ -28,11 +28,11 @@ A new section in the channel report, right after "Fix these first", only when th
 
 - At most 5 videos.
 - Order: videos cited by a High risk finding first, then by the number of Low risk findings that cite them, then newest first.
-- A video is listed only when one High risk finding cites it, or at least **two different rules** that fired cite it and at least one of them is not a weak signal. Weak signals are the ones that are only a note when they stand alone (PRD principle 3: titles, thumbnails, shared footage, still frames, viewer complaints), so two weak signals never list a video by themselves. One rule counts once per video, even when it cites the video twice (both videos of a script-repetition pair, or a video in two bursts). One Low risk finding alone does not list a video (it is already in that finding). If no video qualifies, the section is left out.
+- A video is listed only when one High risk finding cites it, or at least **two different rules** that fired cite it and at least one of them is not a weak signal. Weak signals are the ones that are only a note when they stand alone (PRD principle 3), taken from the existing `WEAK_BASIS` set in `src/channel.ts` so the two never drift: `title-templating`, `thumbnail-similarity`, `visual-reuse`, `still-frames`, `viewer-complaints`, so two weak signals never list a video by themselves. One rule counts once per video, even when it cites the video twice (both videos of a script-repetition pair, or a video in two bursts). One Low risk finding alone does not list a video (it is already in that finding). If no video qualifies, the section is left out.
 - Counted: only findings that fired (High risk or Low risk). Notes, Info and "Signs of real human work" are never counted (its evidence is good evidence, such as "cites sources").
 - Each video says what was found **in that video**, one line per finding: the finding's name and what it saw there (the same per-video detail the finding already has, such as "published 0 minutes after …" or "shares 62% of its script with …"), then one "What to do" line that gives the fix of each finding named (a finding with no fix text is left out of that line; if none has one, the line is left out). The maintainer asked for this on 2026-12-19: "chỉ rõ lỗi gì" (say exactly what the problem is). For this, `videos` carries a short detail per video, not only the id (see How).
 - Never a score or a count of points, in the report's language.
-- JSON: `videosToLookAt: [{ ref, title, url, high: boolean, findings: [{ rule, detail, fix }] }]`. HTML: the same list under "Fix these first". Draft checks: not shown (a draft is one video).
+- JSON: `videosToLookAt: [{ ref, title, url, high: boolean, findings: [{ rule, detail, fix }] }]`. HTML: the same list under "Fix these first". The JSON field is additive: existing fields keep their names and shape. Draft checks: not shown (a draft is one video).
 
 ## How
 
@@ -47,7 +47,7 @@ No network or model call. `src/config.ts` does not change.
 - It must never present a video as "the one YouTube flagged". The sentence above says so in both languages, and the section is not shown for **No flags** or **Not enough data**.
 - It must not make a weak rule look stronger: a video named by one Low risk finding only is not listed.
 - Tests (fictional fixtures, test first):
-  - a channel where one video is cited by two Low risk findings lists it; a video cited by one Low risk finding does not appear;
+  - a channel where one video is cited by two Low risk findings, one of them not in `WEAK_BASIS` (for example `mass-production` and `title-templating`), lists it; a video cited by one Low risk finding does not appear;
   - a video cited only by two weak signals (look-alike thumbnails and title templating) does not appear;
   - one rule that cites a video twice counts once;
   - a video a rule matched but left out of its 3 to 5 sample evidence is still listed (this is why `videos` exists);
