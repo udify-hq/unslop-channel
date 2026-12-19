@@ -2,7 +2,7 @@
 
 Where Unslop is going, in order. The reasons and the requirements for each item are in [docs/PRD.md](docs/PRD.md).
 
-Last updated: 2026-12-17. There are no dates here on purpose: items ship when their tests pass, and the order is the commitment.
+Last updated: 2026-12-19. There are no dates here on purpose: items ship when their tests pass, and the order is the commitment.
 
 ## Shipped
 
