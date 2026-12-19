@@ -7,9 +7,8 @@
 import { createServer } from "node:http";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { extname, join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { extname } from "node:path";
 import { auditChannel } from "../src/channel.ts";
 import { loadSnapshot } from "../src/ingest/files.ts";
 import { render } from "../src/core.ts";
