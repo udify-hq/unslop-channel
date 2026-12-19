@@ -68,6 +68,7 @@ Approved 2026-12-08 ([spec](design/specs/2026-12-08-report-language.md)). Issue 
 - [x] Every sentence of the reports in one message catalog, English unchanged word for word
 - [x] Vietnamese catalog, reviewed by a native speaker: Chưa thấy lỗi, Cần sửa, Chưa đủ dữ liệu; each finding Rủi ro cao or Rủi ro thấp
 - [x] `--lang vi` on the CLI, `lang` in the config and on the MCP tools; the HTML report and MCP view hold both languages with an EN | VI switch
+- [x] The extension panel's own buttons, steps and notes follow the panel language too, starting from the browser's language (#216)
 
 ### 2b. Full history, frames and comments without a key
 
