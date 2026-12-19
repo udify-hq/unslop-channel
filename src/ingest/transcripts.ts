@@ -140,15 +140,15 @@ export interface BrowserOptions {
   timeoutMs?: number;
 }
 
-/**
- * Start the Chrome installed on this machine with a fresh temporary profile.
- * Returns a reason instead when Chrome or the automation library is not there.
- */
 /** The page's own request for the transcript: get_panel on the current page, get_transcript on the older one. */
 const TRANSCRIPT_ANSWER = /\/youtubei\/v1\/(get_transcript|get_panel)/;
 /** How long to wait for that answer once the panel is in the page. */
 const ANSWER_GRACE_MS = 2_000;
 
+/**
+ * Start the Chrome installed on this machine with a fresh temporary profile.
+ * Returns a reason instead when Chrome or the automation library is not there.
+ */
 export async function openBrowser(opts: BrowserOptions = {}): Promise<BrowserReader | { reason: string }> {
   let chromium: typeof import("playwright-core").chromium;
   try {
