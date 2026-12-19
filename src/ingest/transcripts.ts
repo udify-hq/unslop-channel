@@ -286,7 +286,9 @@ export async function attachFetchedTranscripts(snapshot: ChannelSnapshot, pages:
   const fail = (v: Video, reason: string) => {
     v.transcriptStatus = "could-not-fetch";
     counts.failed++;
-    reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
+    // The same browser error on many videos is one reason: drop Playwright's "page.goto: " and the page address (#205).
+    const why = reason.replace(/^page\.\w+: /, "").replace(/ at https?:\/\/\S+$/, "");
+    reasons.set(why, (reasons.get(why) ?? 0) + 1);
   };
   const forBrowser: Video[] = [];
   let refused = false;
