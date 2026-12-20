@@ -102,7 +102,7 @@ Mặc định Unslop kiểm tra video dài và cho biết đã bỏ qua bao nhi�
 <details>
 <summary><strong>Có cần API key hay tài khoản không?</strong></summary>
 
-Không. Unslop đọc các trang công khai. API key miễn phí của YouTube Data API là tùy chọn: có key thì danh sách video lấy từ API chính thức thay vì trang công khai ([cách làm, tiếng Anh](../cli.md#channel-check)).
+Không. Unslop đọc các trang công khai. API key miễn phí của YouTube Data API là tùy chọn: có key thì danh sách video lấy từ API chính thức thay vì trang công khai ([cách lấy key, tiếng Anh](../api-key.md)).
 
 </details>
 

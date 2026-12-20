@@ -102,7 +102,7 @@ It checks long videos by default and says how many Shorts it left out. With the 
 <details>
 <summary><strong>Do I need an API key or an account?</strong></summary>
 
-No. Unslop reads public pages. A free YouTube Data API key is optional: with one, the video list comes from the official API instead of public pages ([how](docs/cli.md#channel-check)).
+No. Unslop reads public pages. A free YouTube Data API key is optional: with one, the video list comes from the official API instead of public pages ([how to get one](docs/api-key.md)).
 
 </details>
 

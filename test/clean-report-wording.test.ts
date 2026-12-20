@@ -151,3 +151,18 @@ test("the share card lists exactly the rules it counts, also when still frames f
   assert.equal(data.rules.length, data.measured);
   assert.equal(data.measured, r.summary.rulesMeasured);
 });
+
+for (const lang of ["en", "vi"] as const) {
+  test(`no big "No API key" tile: a small source line says what a free key adds, with a how-to link (${lang})`, () => {
+    const r = clean(lang);
+    const html = page(r, lang);
+    const tiles = html.slice(html.indexOf('<section class="read"'), html.indexOf("</section>", html.indexOf('<section class="read"')));
+    assert.doesNotMatch(tiles, lang === "en" ? /No key/ : /Không có API key/);
+    assert.match(html, lang === "en" ? /Read from the channel&#39;s public pages/ : /Đọc từ trang công khai của kênh/);
+    assert.match(html, lang === "en" ? /free YouTube API key/ : /YouTube API key miễn phí/);
+    assert.match(html, /href="https:\/\/github\.com\/udify-hq\/unslop-channel\/blob\/main\/docs\/api-key\.md"/);
+    const keyed = page({ ...r, summary: { ...r.summary, read: { ...r.summary.read, apiKey: true } } }, lang);
+    assert.match(keyed, lang === "en" ? /YouTube Data API/ : /YouTube Data API/);
+    assert.doesNotMatch(keyed, /docs\/api-key\.md/);
+  });
+}

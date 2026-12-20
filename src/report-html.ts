@@ -39,6 +39,8 @@ const videoUrl = (ref: string) => (/^[\w-]{11}$/.test(ref) ? `https://www.youtub
 const RESULT_KEY: Record<Level, [MsgKey, string]> = { pass: ["verdict.noFlags", "p"], review: ["severity.low", "f"], fail: ["severity.high", "s"], info: ["verdict.info", "i"], skipped: ["verdict.notMeasured", "i"] };
 const result = (level: Level, t: T): [string, string] => [t(RESULT_KEY[level][0]), RESULT_KEY[level][1]];
 /** Where "How does Unslop check?" points: the README section on what backs each rule. */
+/** Where "How to get a free key" points: the short guide to a YouTube Data API key. */
+export const API_KEY_HOW_URL = "https://github.com/udify-hq/unslop-channel/blob/main/docs/api-key.md";
 export const HOW_WE_CHECK_URL = "https://github.com/udify-hq/unslop-channel#why-you-can-trust-the-result";
 const isMeasured = (level: Level) => level === "pass" || level === "review" || level === "fail";
 
@@ -154,6 +156,7 @@ h1{font-size:clamp(32px,4.2vw,48px);margin:4px 0 0;text-wrap:balance}
 .checked{margin:8px 0 0;font-size:14px}.checked a{color:inherit}.trust{margin:4px 0 0;color:var(--mut);font-style:italic}
 .read{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-bottom:1px solid var(--line)}
 .read div{padding:16px max(2vw,16px);border-right:1px solid var(--line)}
+.source{margin:0;padding:10px max(4vw,16px);color:var(--mut);font-size:13px;border-bottom:1px solid var(--line)}
 .read b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1}
 .read span{font-size:14px;color:var(--mut)}
 .band{padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
@@ -263,7 +266,6 @@ function channelPage(r: ChannelReport, options: HtmlOptions = {}): string {
     [String(s.read.videosChecked), t("html.read.checked")],
     [String(s.read.transcripts), t("html.read.scripts")],
     ...(s.read.comments ? [[String(s.read.comments), t("html.read.comments")]] : []),
-    [s.read.apiKey ? t("html.read.key") : t("html.read.noKey"), s.read.apiKey ? "YouTube Data API" : t("html.read.publicPages")],
   ];
   const rows = creatorOrder(r.signals)
     .map((x) => `<div class="row"><div class="lab">${esc(x.title)}<small>${esc(whatWeSaw(x, t))}</small></div><span class="chip ${result(x.level, t)[1]}">${esc(chipText(x.level, t))}</span></div>`)
@@ -304,6 +306,7 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 <div class="rules"><h3>${t("html.rulesHeading")}</h3>${rows}</div>
 </header>
 <section class="read" aria-label="${t("html.whatRead")}">${read.map(([a, b]) => `<div><b>${esc(a!)}</b><span>${esc(b!)}</span></div>`).join("")}</section>
+<p class="source">${s.read.apiKey ? esc(t("html.read.sourceApi", { listed: s.read.videosListed, checked: s.read.videosChecked })) : `${esc(t("html.read.sourcePublic", { listed: s.read.videosListed, checked: s.read.videosChecked }))} <a href="${API_KEY_HOW_URL}" target="_blank" rel="noopener">${esc(t("html.read.keyHow"))}</a>`}</p>
 <main>
 <section class="band"><div class="wrap">${fixes}${lookFirstHtml(r, t, thumbs)}${level === "review" || level === "fail" ? `<details class="after"><summary>${t("report.ifDemonetized")}</summary><ul>${AFTER_DEMONETIZATION_KEYS.map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul></details>` : ""}</div></section>
 <section class="band" id="every"><div class="wrap"><h2>${t("report.everyRule")}</h2><p class="lead">${t("html.everyLead")}</p>
