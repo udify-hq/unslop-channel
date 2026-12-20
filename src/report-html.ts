@@ -199,7 +199,7 @@ footer{font-size:14px;color:var(--mut);padding-block:20px;border-top:1px solid v
 @media(max-width:860px){.top,.share{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}}
 .partial{margin:0 0 12px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.12);max-width:44ch}
-@media print{.share,[id$=copyfix],.langbar{display:none}}
+@media print{:root{color-scheme:light}.share-band,[id$=copyfix],[id$=print],.langbar{display:none}.field,.chip,.fix h3 em{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fix,.vid,.row,tr{break-inside:avoid}}
 `;
 
 /** Draws the 1200 x 630 share card on a canvas. Browser code, kept as text so the report and the agent view share it. */
@@ -273,14 +273,16 @@ function channelPage(r: ChannelReport, options: HtmlOptions = {}): string {
     return note ? `<p class="trust">${esc(note)}</p>` : "";
   };
   const { checked, total } = checkedCount(r);
+  // The browser's print window, where "Save as PDF" is one of the printers.
+  const printButton = `<button class="btn ghost" id="print" type="button">${t("html.print")}</button>`;
   const fixes = r.topFixes.length
     ? `<h2>${r.topFixes.length === 1 ? t("html.fixOne") : t("html.fixN", { n: r.topFixes.length })}</h2><p class="lead">${t("html.fixLead")}</p><div class="fixes">${r.topFixes
         .map(
           (f, i) =>
             `<div class="fix"><input type="checkbox" id="fix${i}" data-fix="${i}"><label for="fix${i}"><h3>${f.rank}. ${esc(f.title)} <em>${esc(chipText(f.level, t))}</em></h3></label><p>${esc(f.fix)}</p>${signal(f.signalId) ? `<p class="area">${esc(t("report.policyArea", { area: signal(f.signalId)!.policyArea }))}</p>` : ""}${fixNote(f.signalId)}<div class="vids">${f.evidence.map((e) => evidenceHtml(e, thumbs)).join("")}</div></div>`,
         )
-        .join("")}</div><p><button class="btn ghost" id="copyfix" type="button">${t("html.copyChecklist")}</button> <span class="toast" id="fixtoast" role="status"></span></p>`
-    : `<h2>${t("html.nothingFirst")}</h2><div class="calm"><b>${level === "skipped" ? t("html.tooLittle") : t("report.nothingToFix")}</b><span>${level === "skipped" ? esc(r.overall.summary) : t("html.runAgain")}</span></div>`;
+        .join("")}</div><p class="acts"><button class="btn ghost" id="copyfix" type="button">${t("html.copyChecklist")}</button>${printButton} <span class="toast" id="fixtoast" role="status"></span></p>`
+    : `<h2>${t("html.nothingFirst")}</h2><div class="calm"><b>${level === "skipped" ? t("html.tooLittle") : t("report.nothingToFix")}</b><span>${level === "skipped" ? esc(r.overall.summary) : t("html.runAgain")}</span></div><p class="acts">${printButton}</p>`;
   const table = creatorOrder(r.signals)
     .map((x) => `<tr><td>${esc(x.title)}</td><td><span class="tag ${result(x.level, t)[1]}">${esc(chipText(x.level, t))}</span></td><td>${esc(whatWeSaw(x, t))}</td></tr>`)
     .join("");
@@ -338,6 +340,10 @@ const postLocal=async(n,b,txt,name)=>{let copied=false;try{await navigator.clipb
 const POSTED=(r,n)=>{const net=NETNAME[n];return r==="posted"?${jsText(t, "html.js.posted", { net: "net" })}:r==="saved-opened"?${jsText(t, "html.js.savedOpened", { net: "net" })}:r==="opened"?${jsText(t, "html.js.openedOnly", { net: "net" })}:r==="blocked"?${jsText(t, "html.js.popupBlocked", { net: "net" })}:""};
 document.querySelectorAll("[data-fix]").forEach(b=>{const k=D.key+":fix"+b.dataset.fix;b.checked=store.get(k)==="1";b.closest(".fix").classList.toggle("done",b.checked);b.addEventListener("change",()=>{store.set(k,b.checked?"1":"");b.closest(".fix").classList.toggle("done",b.checked)})});
 if($("copyfix"))$("copyfix").addEventListener("click",()=>copy(D.fixes.join("\\n"),$("fixtoast")));
+if($("print"))$("print").addEventListener("click",()=>window.print());
+// On paper the folded sections are open, so the PDF holds everything; they fold again after.
+addEventListener("beforeprint",()=>document.querySelectorAll("details:not([open])").forEach(d=>{d.open=true;d.dataset.printOpened="1"}));
+addEventListener("afterprint",()=>document.querySelectorAll("details[data-print-opened]").forEach(d=>{d.open=false;delete d.dataset.printOpened}));
 ${cardJs(t)}
 const opt=k=>$("o-"+k).checked;
 const draw=()=>drawCard($("card"),D,opt);

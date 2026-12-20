@@ -132,7 +132,7 @@ test("creator view: no calibration label, one chip per row, every check open rig
       const { t } = translatorFor(lang);
       for (const k of ["calib.backed", "calib.early", "calib.policyRule", "calib.notYet", "calib.beingCalibrated"] as const) assert.doesNotMatch(html, new RegExp(`>${t(k)}<`), `${lang} ${k}`);
       assert.match(page, new RegExp(t("chip.pass").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-      const every = html.indexOf('id="every"'), share = html.indexOf("share-band");
+      const every = html.indexOf('id="every"'), share = html.indexOf(`class="band share-band"`);
       assert.ok(every > 0 && every < share, "every check sits before the share card");
       const section = html.slice(every, html.indexOf("</table>", every));
       assert.doesNotMatch(section, /<details/);

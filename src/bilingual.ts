@@ -14,6 +14,7 @@ export const SWITCH_CSS =
 .langbar{display:flex;justify-content:flex-end;gap:6px;max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 0;font:600 13px/1 system-ui,sans-serif}
 .langbar label{cursor:pointer;padding:6px 11px;border:1px solid currentColor;border-radius:999px;opacity:.55}
 .lang-r:focus-visible~.lang .langbar{outline:2px solid #3a7bff;outline-offset:2px}
+@media print{.langbar{display:none}}
 ` +
   LANGS.map((l) => `#lang-${l}:checked~.lang:not(.lang-${l}){display:none}\n#lang-${l}:checked~.lang-${l} label[for=lang-${l}]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}`).join("\n") +
   "\n";
