@@ -38,9 +38,9 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const videoUrl = (ref: string) => (/^[\w-]{11}$/.test(ref) ? `https://www.youtube.com/watch?v=${ref}` : null);
 const RESULT_KEY: Record<Level, [MsgKey, string]> = { pass: ["verdict.noFlags", "p"], review: ["severity.low", "f"], fail: ["severity.high", "s"], info: ["verdict.info", "i"], skipped: ["verdict.notMeasured", "i"] };
 const result = (level: Level, t: T): [string, string] => [t(RESULT_KEY[level][0]), RESULT_KEY[level][1]];
-/** Where "How does Unslop check?" points: the README section on what backs each rule. */
 /** Where "How to get a free key" points: the short guide to a YouTube Data API key. */
 export const API_KEY_HOW_URL = "https://github.com/udify-hq/unslop-channel/blob/main/docs/api-key.md";
+/** Where "How does Unslop check?" points: the README section on what backs each rule. */
 export const HOW_WE_CHECK_URL = "https://github.com/udify-hq/unslop-channel#why-you-can-trust-the-result";
 const isMeasured = (level: Level) => level === "pass" || level === "review" || level === "fail";
 
