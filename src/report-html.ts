@@ -340,7 +340,7 @@ const postLocal=async(n,b,txt,name)=>{let copied=false;try{await navigator.clipb
 const POSTED=(r,n)=>{const net=NETNAME[n];return r==="posted"?${jsText(t, "html.js.posted", { net: "net" })}:r==="saved-opened"?${jsText(t, "html.js.savedOpened", { net: "net" })}:r==="opened"?${jsText(t, "html.js.openedOnly", { net: "net" })}:r==="blocked"?${jsText(t, "html.js.popupBlocked", { net: "net" })}:""};
 document.querySelectorAll("[data-fix]").forEach(b=>{const k=D.key+":fix"+b.dataset.fix;b.checked=store.get(k)==="1";b.closest(".fix").classList.toggle("done",b.checked);b.addEventListener("change",()=>{store.set(k,b.checked?"1":"");b.closest(".fix").classList.toggle("done",b.checked)})});
 if($("copyfix"))$("copyfix").addEventListener("click",()=>copy(D.fixes.join("\\n"),$("fixtoast")));
-$("print").addEventListener("click",()=>window.print());
+if($("print"))$("print").addEventListener("click",()=>window.print());
 // On paper the folded sections are open, so the PDF holds everything; they fold again after.
 addEventListener("beforeprint",()=>document.querySelectorAll("details:not([open])").forEach(d=>{d.open=true;d.dataset.printOpened="1"}));
 addEventListener("afterprint",()=>document.querySelectorAll("details[data-print-opened]").forEach(d=>{d.open=false;delete d.dataset.printOpened}));

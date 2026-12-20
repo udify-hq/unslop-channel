@@ -51,13 +51,14 @@ test("printing the report keeps the thumbnails and the folded sections, and leav
     await page.setContent(html);
     await page.emulateMedia({ media: "print" });
     const seen = await page.evaluate(() => {
-      const shown = (sel: string) => [...document.querySelectorAll(".lang-en " + sel)].some((el) => (el as HTMLElement).offsetParent !== null || getComputedStyle(el).display !== "none" && (el as HTMLElement).getClientRects().length > 0);
+      const shown = (sel: string) => [...document.querySelectorAll(".lang-en " + sel)].some((el) => (el as HTMLElement).getClientRects().length > 0);
       window.dispatchEvent(new Event("beforeprint"));
       return {
         print: shown("#print"),
         langbar: shown(".langbar"),
         share: shown(".share-band"),
         thumbs: [...document.querySelectorAll(".lang-en .vid img")].filter((i) => (i as HTMLElement).getClientRects().length > 0).length,
+        folded: document.querySelectorAll(".lang-en details").length,
         closed: [...document.querySelectorAll(".lang-en details")].filter((d) => !(d as HTMLDetailsElement).open).length,
         ink: getComputedStyle(document.body).color,
       };
@@ -66,6 +67,7 @@ test("printing the report keeps the thumbnails and the folded sections, and leav
     assert.equal(seen.share, false, "the share card is not on paper");
     assert.equal(seen.langbar, false, "the EN | VI switch is not on paper");
     assert.ok(seen.thumbs > 0, "the thumbnails are on paper");
+    assert.ok(seen.folded > 0, "the report has folded sections to open");
     assert.equal(seen.closed, 0, "the folded sections open for the print");
     assert.equal(seen.ink, "rgb(17, 17, 17)", "dark text on paper, even in a dark browser");
     await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
