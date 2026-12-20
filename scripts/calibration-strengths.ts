@@ -15,11 +15,11 @@ import type { ChannelSnapshot } from "../src/types.ts";
 export const RULES = ["title-templating", "thumbnail-similarity", "visual-reuse", "script-repetition", "mass-production", "sensitive-persona", "viewer-complaints"];
 
 export function strengthRow(file: string, snapshot: ChannelSnapshot): string[] {
-  const { report, strengths } = auditChannelInternal(snapshot);
+  const { report, strengths, weakest } = auditChannelInternal(snapshot);
   const measured = RULES.map((id) => strengths[id]).filter((x): x is number => typeof x === "number");
   const level = (id: string) => report.signals.find((s) => s.id === id)?.level ?? "";
   // "overall" is the lowest strength among rules that set the result, the number reports used to show.
-  const overall = report.overall.worstSignal ? strengths[report.overall.worstSignal] : null;
+  const overall = weakest ? strengths[weakest] : null;
   const still = report.signals.find((s) => s.id === "still-frames")?.metrics.meanStillShare;
   return [basename(file), snapshot.channel.id, report.overall.level, String(overall ?? ""), String(measured.length ? Math.min(...measured) : ""), ...RULES.flatMap((id) => [String(strengths[id] ?? ""), level(id)]), String(still ?? "")];
 }

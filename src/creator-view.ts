@@ -63,3 +63,16 @@ export function sinceLast(prev: Pick<ChannelReport, "signals" | "channel"> | und
   const a = fired(prev), b = fired(cur);
   return { fixed: [...a].filter((id) => !b.has(id)).length, open: [...a].filter((id) => b.has(id)).length, new: [...b].filter((id) => !a.has(id)).length };
 }
+
+/** True when every fix comes from a note (nothing flagged): the fixes are suggestions, not things to fix first. */
+export function onlySuggestions(r: Pick<ChannelReport, "topFixes">): boolean {
+  return r.topFixes.length > 0 && r.topFixes.every((f) => f.level !== "review" && f.level !== "fail");
+}
+
+/** "Checked 6 of 9 checks", and when some checked rows are notes, how many count toward the result. */
+export function checkedLine(r: Pick<ChannelReport, "signals" | "summary">, t: T): string {
+  const { checked, total } = checkedCount(r);
+  const counted = r.summary.rulesMeasured;
+  const notes = checked - counted;
+  return notes > 0 && counted > 0 ? t("creator.checkedOfNotes", { n: checked, m: total, k: counted, notes }) : t("creator.checkedOf", { n: checked, m: total });
+}

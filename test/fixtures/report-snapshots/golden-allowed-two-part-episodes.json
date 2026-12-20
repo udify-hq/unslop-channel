@@ -18,7 +18,7 @@
   "overall": {
     "verdict": "No flags",
     "level": "pass",
-    "worstSignal": "mass-production",
+    "worstSignal": null,
     "summary": "None of the measured rules fired. That is not a guarantee of monetization: it only covers what was checked here."
   },
   "summary": {
@@ -148,7 +148,7 @@
       "policyArea": "AI Personas Related to Sensitive Topics",
       "kind": "hard-rule",
       "level": "pass",
-      "summary": "No video talks about a sensitive topic as if it were an expert.",
+      "summary": "A sensitive topic comes up in 1 of 7 videos (politics: 1); none of them talks about it as if it were an expert.",
       "evidence": [],
       "metrics": {
         "videosOnSensitiveTopics": 1,

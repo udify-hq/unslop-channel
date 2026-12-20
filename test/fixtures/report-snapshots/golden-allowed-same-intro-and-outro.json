@@ -18,7 +18,7 @@
   "overall": {
     "verdict": "No flags",
     "level": "pass",
-    "worstSignal": "script-repetition",
+    "worstSignal": null,
     "summary": "None of the measured rules fired. That is not a guarantee of monetization: it only covers what was checked here."
   },
   "summary": {

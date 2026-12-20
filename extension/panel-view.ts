@@ -4,7 +4,7 @@
  * switch can show either; a report stored by an earlier version is rebuilt from its JSON in English.
  */
 import { verdictLine } from "../src/report-html.ts";
-import { canRetry, checkedCount, chipText, creatorOrder, trustNote, whatWeSaw } from "../src/creator-view.ts";
+import { canRetry, checkedLine as checkedText, chipText, onlySuggestions, creatorOrder, trustNote, whatWeSaw } from "../src/creator-view.ts";
 import { fixFirstLine } from "../src/verdict-text.ts";
 import { inLang, LANGS, translator, type Lang } from "../src/i18n.ts";
 import type { ChannelReport, Evidence, Level } from "../src/types.ts";
@@ -90,14 +90,13 @@ export function resultHtml(r: ChannelReport, lang: Lang = "en", since?: SinceLas
   const big = s.rulesMeasured && s.rulesFlagged
     ? `<div class="big"><b>${s.rulesFlagged}</b><span>${esc(t("html.card.ofRules", { n: s.rulesMeasured }))}${counts ? `<br>${esc(counts)}` : ""}</span></div>`
     : "";
-  const { checked, total } = checkedCount(r);
-  const checkedLine = `<p class="checked"><a href="#every">${esc(t("creator.checkedOf", { n: checked, m: total }))}</a></p>`;
+  const checkedLine = `<p class="checked"><a href="#every">${esc(checkedText(r, t))}</a></p>`;
   const sinceLine = since ? `<p class="since">${esc(t("panel.sinceLast", { date: since.date, fixed: since.fixed, open: since.open, new: since.new }))}</p>` : "";
   const band = `<div class="verdict" data-v="${verdictField(level)}" lang="${lang}"><div class="top"><div class="kicker">${esc(r.channel.title)}</div>${langSwitch(lang)}</div><h2>${esc(result ?? "")}</h2>${big}${partial}${first ? `<p class="first">${esc(first)}</p>` : ""}${checkedLine}${sinceLine}</div>`;
 
   const signal = (id: string) => r.signals.find((x) => x.id === id);
   const fixes = r.topFixes.length
-    ? `<h3 class="sec">${esc(t("report.fixFirst"))}</h3><ol class="fixes">${r.topFixes
+    ? `<h3 class="sec">${esc(onlySuggestions(r) ? t("report.worthDoing") : t("report.fixFirst"))}</h3><ol class="fixes">${r.topFixes
         .map((f) => {
           const x = signal(f.signalId);
           const note = x ? trustNote(x, t) : "";

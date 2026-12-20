@@ -283,6 +283,7 @@ export interface ChannelReport {
   overall: {
     verdict: Verdict;
     level: Level;
+    /** The flagged rule that sets the result; null when nothing is flagged. */
     worstSignal: string | null;
     summary: string;
     /** Why the result is "Not enough data": too few videos, a partial read, or no transcripts to compare (#123). */

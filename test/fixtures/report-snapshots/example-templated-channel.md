@@ -77,6 +77,8 @@ These are the videos the findings above point at most often. YouTube does not sa
 | Viewers complain | Not measured | Not calibrated yet | Needs at least 5 videos with 5 or more public comments; read 0. |
 | Signs of real human work | Info | - | Genre: factual (words like "facts about" and "study" in 12 of 12 videos). 0 of 12 descriptions cite sources; the About page is empty or very short. A note only: it does not change the result. |
 
+A calibration label only says how far to trust a flag. When a rule is not flagged, its label does not affect the result.
+
 ## Limits
 
 - This report shows how closely the channel lines up with YouTube's published monetization policies. It is not a prediction, and only YouTube decides monetization.

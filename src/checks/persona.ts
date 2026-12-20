@@ -48,10 +48,12 @@ export function checkPersona(videos: Video[], config: Config): CheckResult {
   const matched: Evidence[] = [];
   let hits = 0;
   let sensitive = 0;
+  const seen = new Map<string, number>();
   for (const v of videos) {
     const text = `${v.title}\n${v.description ?? ""}\n${v.transcript ?? ""}`;
     const topics = sensitiveTopicsIn(text);
     if (topics.length) sensitive++;
+    for (const k of topics) seen.set(k, (seen.get(k) ?? 0) + 1);
     const claim = text.match(EXPERT_CLAIM);
     if (topics.length && claim) {
       hits++;
@@ -68,7 +70,9 @@ export function checkPersona(videos: Video[], config: Config): CheckResult {
     strength: level === "pass" ? 100 : level === "review" ? 50 : 20,
     summary:
       hits === 0
-        ? t("persona.none")
+        ? sensitive
+          ? t("persona.someTopics", { k: sensitive, n: videos.length, topics: [...seen].sort((a, b) => b[1] - a[1]).map(([k, c]) => `${t(`persona.topic.${k}` as MsgKey)}: ${c}`).join(", ") })
+          : t("persona.none")
         : t("persona.hits", { n: hits }),
     fix: hits === 0 ? undefined : t("persona.fix"),
     evidence,

@@ -2,7 +2,7 @@ import type { ChannelReport, Evidence, Level } from "./types.ts";
 import { lookFirstTodo } from "./look-first.ts";
 import { bilingualFragment, bilingualPage } from "./bilingual.ts";
 import { inLang, reportLang, translator, type Lang, type MsgKey, type Translator } from "./i18n.ts";
-import { checkedCount, chipText, creatorOrder, trustNote, whatWeSaw } from "./creator-view.ts";
+import { checkedLine, chipText, creatorOrder, onlySuggestions, trustNote, whatWeSaw } from "./creator-view.ts";
 import { fixFirstLine, resultHeadline } from "./verdict-text.ts";
 import { COMPOSE, NETWORKS, NETWORK_NAME, OPEN_PAUSE_MS } from "./share-targets.ts";
 
@@ -38,6 +38,8 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const videoUrl = (ref: string) => (/^[\w-]{11}$/.test(ref) ? `https://www.youtube.com/watch?v=${ref}` : null);
 const RESULT_KEY: Record<Level, [MsgKey, string]> = { pass: ["verdict.noFlags", "p"], review: ["severity.low", "f"], fail: ["severity.high", "s"], info: ["verdict.info", "i"], skipped: ["verdict.notMeasured", "i"] };
 const result = (level: Level, t: T): [string, string] => [t(RESULT_KEY[level][0]), RESULT_KEY[level][1]];
+/** Where "How to get a free key" points: the short guide to a YouTube Data API key. */
+export const API_KEY_HOW_URL = "https://github.com/udify-hq/unslop-channel/blob/main/docs/api-key.md";
 /** Where "How does Unslop check?" points: the README section on what backs each rule. */
 export const HOW_WE_CHECK_URL = "https://github.com/udify-hq/unslop-channel#why-you-can-trust-the-result";
 const isMeasured = (level: Level) => level === "pass" || level === "review" || level === "fail";
@@ -94,7 +96,7 @@ export function postText(r: ChannelReport, opts: { name: boolean; read: boolean;
   const s = r.summary;
   const lines = [`${opts.name ? r.channel.title : t("html.myChannel")}: ${verdictLine(r, t)}.`];
   if (opts.read) lines.push(`${t("html.card.checked", { n: s.read.videosChecked })}${s.read.transcripts ? t("html.card.scripts", { n: s.read.transcripts }) : ""}${s.read.comments ? t("html.post.comments", { n: s.read.comments }) : ""}.`);
-  if (opts.fixing && r.topFixes.length) lines.push(`${t("html.card.fixing", { list: r.topFixes.map((f) => f.title.toLowerCase()).join(", ") })}.`);
+  if (opts.fixing && r.topFixes.length) lines.push(`${t(onlySuggestions(r) ? "html.card.improving" : "html.card.fixing", { list: r.topFixes.map((f) => f.title.toLowerCase()).join(", ") })}.`);
   lines.push(t("html.post.footer"));
   return lines.join("\n");
 }
@@ -154,6 +156,7 @@ h1{font-size:clamp(32px,4.2vw,48px);margin:4px 0 0;text-wrap:balance}
 .checked{margin:8px 0 0;font-size:14px}.checked a{color:inherit}.trust{margin:4px 0 0;color:var(--mut);font-style:italic}
 .read{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-bottom:1px solid var(--line)}
 .read div{padding:16px max(2vw,16px);border-right:1px solid var(--line)}
+.source{margin:0;padding:10px max(4vw,16px);color:var(--mut);font-size:13px;border-bottom:1px solid var(--line)}
 .read b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1}
 .read span{font-size:14px;color:var(--mut)}
 .band{padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
@@ -217,7 +220,7 @@ const low=(opt("read")?34:0)+(opt("fix")&&D.fixing.length?68:0),n=Math.max(1,D.r
 if(opt("rules")){for(const r of D.rules){ctx.font="500 "+fs+"px "+font;ctx.fillStyle="#111";ctx.fillText(r[0],548,y);ctx.fillStyle=r[2]==="pass"?"#1a7f37":r[2]==="review"?"#9a6700":"#c4321f";ctx.font="700 "+fs+"px "+font;ctx.textAlign="right";ctx.fillText(r[1],1152,y);ctx.textAlign="left";ctx.fillStyle="#e6e6e6";ctx.fillRect(548,y+Math.round(pitch*.28),604,2);y+=pitch}}
 ctx.fillStyle="#111";ctx.font="500 22px "+font;let by=Math.min(Math.max(y+10,470),550-low);
 if(opt("read")){ctx.fillText(${jsText(t, "html.card.checked", { n: "D.read.videos" })}+(D.read.scripts?${jsText(t, "html.card.scripts", { n: "D.read.scripts" })}:"")+(D.read.comments?${jsText(t, "html.card.comments", { n: "D.read.comments" })}:""),548,by);by+=34}
-if(opt("fix")&&D.fixing.length){ctx.font="600 22px "+font;by+=34*(wrap(ctx,${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })},548,by,604,30,2)-1)+34}
+if(opt("fix")&&D.fixing.length){ctx.font="600 22px "+font;by+=34*(wrap(ctx,(D.improving?${jsText(t, "html.card.improving", { list: 'D.fixing.join(", ")' })}:${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })}),548,by,604,30,2)-1)+34}
 ctx.fillStyle="#666";ctx.font="400 18px "+font;ctx.fillText(${jsText(t, "html.card.footer", { date: "D.date", version: "D.version" })},548,580);ctx.fillText(${q(t("html.card.notYouTube"))},548,606)}
 `;
 }
@@ -234,8 +237,10 @@ export function reportData(r: ChannelReport, date: string, t: T = en()) {
     level: r.overall.level,
     flagged: s.rulesFlagged,
     measured: s.rulesMeasured,
-    rules: r.signals.filter((x) => isMeasured(x.level)).map((x) => [x.title, result(x.level, t)[0], x.level]),
+    // The card lists the rules it counts: a rule still being calibrated is outside every result, even when it says No flags.
+    rules: r.signals.filter((x) => isMeasured(x.level) && x.calibration !== "being-calibrated").map((x) => [x.title, result(x.level, t)[0], x.level]),
     fixing: r.topFixes.map((f) => f.title.toLowerCase()),
+    improving: onlySuggestions(r),
     fixes: r.topFixes.map((f) => `- [ ] ${f.rank}. ${f.title}: ${f.fix}\n${f.evidence.map((e) => `    - ${e.label}${videoUrl(e.ref) ? ` (${videoUrl(e.ref)})` : ""}`).join("\n")}`),
     read: { videos: s.read.videosChecked, scripts: s.read.transcripts, comments: s.read.comments },
     date,
@@ -261,10 +266,9 @@ function channelPage(r: ChannelReport, options: HtmlOptions = {}): string {
     [String(s.read.videosChecked), t("html.read.checked")],
     [String(s.read.transcripts), t("html.read.scripts")],
     ...(s.read.comments ? [[String(s.read.comments), t("html.read.comments")]] : []),
-    [s.read.apiKey ? t("html.read.key") : t("html.read.noKey"), s.read.apiKey ? "YouTube Data API" : t("html.read.publicPages")],
   ];
   const rows = creatorOrder(r.signals)
-    .map((x) => `<div class="row"><div class="lab">${esc(x.title)}<small>${esc(x.policyArea)}</small></div><span class="chip ${result(x.level, t)[1]}">${esc(chipText(x.level, t))}</span></div>`)
+    .map((x) => `<div class="row"><div class="lab">${esc(x.title)}<small>${esc(whatWeSaw(x, t))}</small></div><span class="chip ${result(x.level, t)[1]}">${esc(chipText(x.level, t))}</span></div>`)
     .join("");
   const signal = (id: string) => r.signals.find((x) => x.id === id);
   const fixNote = (id: string) => {
@@ -272,11 +276,11 @@ function channelPage(r: ChannelReport, options: HtmlOptions = {}): string {
     const note = x ? trustNote(x, t) : "";
     return note ? `<p class="trust">${esc(note)}</p>` : "";
   };
-  const { checked, total } = checkedCount(r);
+  const suggest = onlySuggestions(r);
   // The browser's print window, where "Save as PDF" is one of the printers.
   const printButton = `<button class="btn ghost" id="print" type="button">${t("html.print")}</button>`;
   const fixes = r.topFixes.length
-    ? `<h2>${r.topFixes.length === 1 ? t("html.fixOne") : t("html.fixN", { n: r.topFixes.length })}</h2><p class="lead">${t("html.fixLead")}</p><div class="fixes">${r.topFixes
+    ? `<h2>${suggest ? t("report.worthDoing") : r.topFixes.length === 1 ? t("html.fixOne") : t("html.fixN", { n: r.topFixes.length })}</h2><p class="lead">${suggest ? t("html.worthLead") : t("html.fixLead")}</p><div class="fixes">${r.topFixes
         .map(
           (f, i) =>
             `<div class="fix"><input type="checkbox" id="fix${i}" data-fix="${i}"><label for="fix${i}"><h3>${f.rank}. ${esc(f.title)} <em>${esc(chipText(f.level, t))}</em></h3></label><p>${esc(f.fix)}</p>${signal(f.signalId) ? `<p class="area">${esc(t("report.policyArea", { area: signal(f.signalId)!.policyArea }))}</p>` : ""}${fixNote(f.signalId)}<div class="vids">${f.evidence.map((e) => evidenceHtml(e, thumbs)).join("")}</div></div>`,
@@ -298,14 +302,16 @@ ${REPORT_CSS}</style></head>
 <header class="top">
 <div class="field"><div class="ch">${esc(r.channel.title)}<small>${esc(t("html.checkedOn", { date, version: r.version }))}</small></div>
 <h1>${headlineHtml(r, t)}</h1>${fixFirstHtml(r, t)}${partialHtml(r, t, level === "pass" || level === "skipped" ? r.overall.summary : "")}${level === "pass" || level === "skipped" ? `<p style="margin:0;max-width:36ch">${esc(r.overall.summary)}</p>` : ""}
-${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.card.ofRules", { n: s.rulesMeasured })}.${s.rulesFlagged ? " " + t("html.namesVideos") : ""}</span></div>` : ""}<p class="checked"><a href="#every">${esc(t("creator.checkedOf", { n: checked, m: total }))}</a></p></div>
+${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.card.ofRules", { n: s.rulesMeasured })}.${s.rulesFlagged ? " " + t("html.namesVideos") : ""}</span></div>` : ""}<p class="checked"><a href="#every">${esc(checkedLine(r, t))}</a></p></div>
 <div class="rules"><h3>${t("html.rulesHeading")}</h3>${rows}</div>
 </header>
 <section class="read" aria-label="${t("html.whatRead")}">${read.map(([a, b]) => `<div><b>${esc(a!)}</b><span>${esc(b!)}</span></div>`).join("")}</section>
+<p class="source">${s.read.apiKey ? esc(t("html.read.sourceApi", { listed: s.read.videosListed, checked: s.read.videosChecked })) : `${esc(t("html.read.sourcePublic", { listed: s.read.videosListed, checked: s.read.videosChecked }))} <a href="${API_KEY_HOW_URL}" target="_blank" rel="noopener">${esc(t("html.read.keyHow"))}</a>`}</p>
 <main>
 <section class="band"><div class="wrap">${fixes}${lookFirstHtml(r, t, thumbs)}${level === "review" || level === "fail" ? `<details class="after"><summary>${t("report.ifDemonetized")}</summary><ul>${AFTER_DEMONETIZATION_KEYS.map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul></details>` : ""}</div></section>
 <section class="band" id="every"><div class="wrap"><h2>${t("report.everyRule")}</h2><p class="lead">${t("html.everyLead")}</p>
 <div class="tbl"><table><thead><tr><th>${t("report.col.check")}</th><th>${t("report.col.status")}</th><th>${t("report.col.saw")}</th></tr></thead><tbody>${table}</tbody></table></div>
+<p class="note">${t("report.calibrationNote")}</p>
 <details><summary>${t("html.limitsSummary")}</summary><ul>${r.limits.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details></div></section>
 <section class="band share-band"><div class="wrap"><h2>${t("html.share.heading")}</h2><p class="lead">${t("html.share.lead")}</p>
 <div class="share"><canvas id="card" width="1200" height="630" aria-label="${t("html.share.preview")}"></canvas>
@@ -313,7 +319,7 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 <label class="opt"><input type="checkbox" id="o-name" checked> ${t("html.share.name")}</label>
 <label class="opt"><input type="checkbox" id="o-read" checked> ${t("html.share.read")}</label>
 <label class="opt"><input type="checkbox" id="o-rules" checked> ${t("html.share.rules")}</label>
-<label class="opt"><input type="checkbox" id="o-fix" checked> ${t("html.share.fix")}</label></fieldset>
+<label class="opt"><input type="checkbox" id="o-fix" checked> ${onlySuggestions(r) ? t("html.share.improve") : t("html.share.fix")}</label></fieldset>
 <div class="acts posts" role="group" aria-label="${t("html.share.postTo")}"><span class="postto">${t("html.share.postTo")}</span>${NETWORKS.map((n) => `<button class="btn ghost" id="post-${n}" data-net="${n}" type="button">${NETWORK_NAME[n]}</button>`).join("")}</div>
 <p class="note">${t("html.share.postHint")}</p>
 <p class="toast" id="sharetoast" role="status"></p>
@@ -348,7 +354,7 @@ ${cardJs(t)}
 const opt=k=>$("o-"+k).checked;
 const draw=()=>drawCard($("card"),D,opt);
 ["name","read","rules","fix"].forEach(k=>$("o-"+k).addEventListener("change",draw));
-const postText=()=>{const l=[(opt("name")?D.name:${q(t("html.myChannel"))})+": "+D.verdict+"."];if(opt("read"))l.push(${jsText(t, "html.card.checked", { n: "D.read.videos" })}+(D.read.scripts?${jsText(t, "html.card.scripts", { n: "D.read.scripts" })}:"")+(D.read.comments?${jsText(t, "html.post.comments", { n: "D.read.comments" })}:"")+".");if(opt("fix")&&D.fixing.length)l.push(${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })}+".");l.push(${q(t("html.post.footer"))});return l.join("\\n")};
+const postText=()=>{const l=[(opt("name")?D.name:${q(t("html.myChannel"))})+": "+D.verdict+"."];if(opt("read"))l.push(${jsText(t, "html.card.checked", { n: "D.read.videos" })}+(D.read.scripts?${jsText(t, "html.card.scripts", { n: "D.read.scripts" })}:"")+(D.read.comments?${jsText(t, "html.post.comments", { n: "D.read.comments" })}:"")+".");if(opt("fix")&&D.fixing.length)l.push((D.improving?${jsText(t, "html.card.improving", { list: 'D.fixing.join(", ")' })}:${jsText(t, "html.card.fixing", { list: 'D.fixing.join(", ")' })})+".");l.push(${q(t("html.post.footer"))});return l.join("\\n")};
 const KEY=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?"⌘V":"Ctrl+V";
 const guide=n=>{const net=NETNAME[n];$("guidetitle").textContent=${jsText(t, "html.guide.title", { net: "net" })};$("guidestep").textContent=n==="facebook"?${q(t("html.guide.fb"))}:${q(t("html.guide.box"))};const parts=(${jsText(t, "html.guide.paste", { key: '"%KEY%"' })}).split("%KEY%");const li=$("guidepaste");li.textContent=parts[0];const k=document.createElement("kbd");k.textContent=KEY;li.append(k,parts[1]||"");$("pasteguide").hidden=false};
 // When the browser did not let the tab open on its own (the pause outlasted the click), a fresh press opens it.
