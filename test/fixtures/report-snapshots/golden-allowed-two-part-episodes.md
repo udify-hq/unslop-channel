@@ -18,9 +18,11 @@ Nothing needs fixing in what was measured.
 | Mostly still images | Not measured | Being calibrated | Needs preview frames of at least 5 videos longer than a minute; read 0. |
 | Same script, new topic | No flags | Not calibrated yet | No script closely matches another one (2 compared). |
 | Mass-produced uploads | No flags | Backed by calibration | Upload timing and descriptions don't look mass-produced. |
-| Expert claims on sensitive topics | No flags | Policy rule | No video talks about a sensitive topic as if it were an expert. |
+| Expert claims on sensitive topics | No flags | Policy rule | A sensitive topic comes up in 1 of 7 videos (politics: 1); none of them talks about it as if it were an expert. |
 | Viewers complain | Not measured | Not calibrated yet | Needs at least 5 videos with 5 or more public comments; read 0. |
 | Signs of real human work | Info | - | Genre: not clear (the categories and words of the videos don't point to one genre). 7 of 7 descriptions cite sources; the About page says who makes the channel. |
+
+A calibration label only says how far to trust a flag. When a rule is not flagged, its label does not affect the result.
 
 ## Limits
 

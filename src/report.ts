@@ -1,5 +1,6 @@
 import type { ChannelReport, DraftReport, Evidence, Fix, GateReport, JudgmentItem } from "./types.ts";
 import { lookFirstTodo } from "./look-first.ts";
+import { onlySuggestions } from "./creator-view.ts";
 
 import { CALIBRATION_LABEL } from "./config.ts";
 import { bilingualPage } from "./bilingual.ts";
@@ -83,7 +84,7 @@ export function channelReportMarkdown(report: ChannelReport, lang: Lang = report
     "",
     r.overall.summary,
     "",
-    `## ${t("report.fixFirst")}`,
+    `## ${onlySuggestions(r) ? t("report.worthDoing") : t("report.fixFirst")}`,
     "",
     ...fixesMd(r.topFixes, t, new Map(r.signals.map((s) => [s.id, s.policyArea]))),
     "",
@@ -94,6 +95,8 @@ export function channelReportMarkdown(report: ChannelReport, lang: Lang = report
     `| ${t("report.col.rule")} | ${t("report.col.result")} | ${t("report.col.calibration")} | ${t("report.col.found")} |`,
     "|---|---|---|---|",
     ...r.signals.map((s) => `| ${s.title} | ${levelText(s.level, t)} | ${s.calibration ? calibrationText(s.calibration, t) : "-"} | ${s.summary} |`),
+    "",
+    t("report.calibrationNote"),
     "",
     `## ${t("report.limits")}`,
     "",

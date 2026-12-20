@@ -63,6 +63,8 @@ These are the videos the findings above point at most often. YouTube does not sa
 | Viewers complain | Not measured | Not calibrated yet | Needs at least 5 videos with 5 or more public comments; read 0. |
 | Signs of real human work | Info | - | 0 of 8 descriptions cite sources; the About page is empty or very short. A story channel doesn't need sources (words like "story" in 8 of 8 videos). |
 
+A calibration label only says how far to trust a flag. When a rule is not flagged, its label does not affect the result.
+
 ## Limits
 
 - This report shows how closely the channel lines up with YouTube's published monetization policies. It is not a prediction, and only YouTube decides monetization.

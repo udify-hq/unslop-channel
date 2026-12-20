@@ -60,7 +60,7 @@ test("no score reaches the user: report, JSON and Markdown carry no 0-100 number
   }
 });
 
-test("every measured rule says how far calibration backs it, and still frames are information only", () => {
+test("every measured rule says how far calibration backs it, and still frames never set the result", () => {
   const r = auditChannel(snap("templated-channel.json"));
   assert.equal(r.signals.find((s) => s.id === "mass-production")!.calibration, "backed");
   assert.equal(r.signals.find((s) => s.id === "script-repetition")!.calibration, "not-yet");
@@ -68,7 +68,8 @@ test("every measured rule says how far calibration backs it, and still frames ar
   const frames = Array.from({ length: 30 }, (_, k) => (k % 2 ? "0f0f0f0f0f0f0f0f" : "f0f0f0f0f0f0f0f0"));
   const withFrames = auditChannel({ channel: { id: "x", title: "F" }, source: "file", videos: plain(6).map((v) => ({ ...v, frames: { intervalSeconds: 5, hashes: frames } })) });
   const still = withFrames.signals.find((s) => s.id === "still-frames")!;
-  assert.equal(still.level, "info");
+  // No video here is a slideshow: nothing found is No flags, still outside every result while being calibrated.
+  assert.equal(still.level, "pass");
   assert.equal(still.calibration, "being-calibrated");
   // The calibration label says it is being calibrated; the summary does not repeat it (creator views add one trust sentence).
   assert.doesNotMatch(still.summary, /calibrat/i);

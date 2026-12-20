@@ -84,6 +84,10 @@ export function checkStills(videos: Video[], config: Config, genre?: string): Ch
   const found = slides.length ? t("stills.found", { k: slides.length, n: usable.length }) : t("stills.none", { n: usable.length });
   const pace = t("stills.pace", { s: Math.round(perPicture) });
   const held = (h: Held) => t("stills.held", { pct: Math.round(h.heldShare * 100), n: h.distinct });
+  // Nothing found is No flags, not a note: a note row reads as if something was found. Still outside every result (strength null).
+  if (!slides.length && (genre === "music" || !cfg.scored)) {
+    return { ...base, level: "pass", strength: null, summary: `${found}.`, evidence: [], metrics };
+  }
   if (genre === "music") {
     return { ...base, level: "info", strength: null, summary: `${found}. ${t("stills.music")}`, evidence: [], metrics };
   }

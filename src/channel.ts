@@ -59,6 +59,8 @@ export interface InternalChannelResult {
   report: ChannelReport;
   /** 0-100 per rule, higher means further from a flag. Never shown to users: it did not predict monetization on matched channels. */
   strengths: Record<string, number | null>;
+  /** The rule with the lowest strength among those that set the result, flagged or not; for calibration (the report names it only when flagged). */
+  weakest: string | null;
 }
 
 /**
@@ -271,7 +273,7 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
     dataSource: snapshot.source,
     videosAnalyzed: recent.length,
     transcriptsAnalyzed: docs.length,
-    overall: { verdict: resultOf(level), level, worstSignal: worst?.id ?? null, summary, ...(notEnough ? { notEnough } : {}) },
+    overall: { verdict: resultOf(level), level, worstSignal: level === "review" || level === "fail" ? (worst?.id ?? null) : null, summary, ...(notEnough ? { notEnough } : {}) },
     summary: summaryObj,
     signals: publicSignals,
     topFixes,
@@ -281,5 +283,5 @@ export function auditChannelInternal(input: ChannelSnapshot, config: Config = DE
     ...(lookFirst.length ? { videosToLookAt: lookFirst } : {}),
     limits,
   };
-  return { report, strengths: Object.fromEntries(signals.map((s) => [s.format === "shorts" ? `${s.id}:shorts` : s.id, s.strength])) };
+  return { report, weakest: worst?.id ?? null, strengths: Object.fromEntries(signals.map((s) => [s.format === "shorts" ? `${s.id}:shorts` : s.id, s.strength])) };
 }
