@@ -141,3 +141,13 @@ test("sensitive topics: a clean result says which topics it saw and that none sp
   assert.equal(vi.summary, "3/4 video có nhắc tới chủ đề nhạy cảm (tài chính: 2, chính trị: 1); không video nào nói như một chuyên gia.");
   assert.equal(checkPersona(videos.slice(2, 3), DEFAULT_CONFIG).summary, "No video talks about a sensitive topic as if it were an expert.");
 });
+
+test("the share card lists exactly the rules it counts, also when still frames found nothing", () => {
+  const withFrames = { ...snapshot, videos: snapshot.videos.map((v, i) => ({ ...v, frames: moving[i % moving.length]!.frames })) };
+  const r = auditChannel(withFrames);
+  assert.equal(r.signals.find((s) => s.id === "still-frames")!.level, "pass");
+  const html = renderChannelHtml(r, { lang: "en" });
+  const data = JSON.parse(html.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/)![1]!) as { rules: unknown[]; measured: number };
+  assert.equal(data.rules.length, data.measured);
+  assert.equal(data.measured, r.summary.rulesMeasured);
+});

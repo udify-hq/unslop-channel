@@ -234,7 +234,8 @@ export function reportData(r: ChannelReport, date: string, t: T = en()) {
     level: r.overall.level,
     flagged: s.rulesFlagged,
     measured: s.rulesMeasured,
-    rules: r.signals.filter((x) => isMeasured(x.level)).map((x) => [x.title, result(x.level, t)[0], x.level]),
+    // The card lists the rules it counts: a rule still being calibrated is outside every result, even when it says No flags.
+    rules: r.signals.filter((x) => isMeasured(x.level) && x.calibration !== "being-calibrated").map((x) => [x.title, result(x.level, t)[0], x.level]),
     fixing: r.topFixes.map((f) => f.title.toLowerCase()),
     improving: onlySuggestions(r),
     fixes: r.topFixes.map((f) => `- [ ] ${f.rank}. ${f.title}: ${f.fix}\n${f.evidence.map((e) => `    - ${e.label}${videoUrl(e.ref) ? ` (${videoUrl(e.ref)})` : ""}`).join("\n")}`),
