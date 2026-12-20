@@ -33,8 +33,11 @@ window.addEventListener("message", (event) => {
   if (!event.data?.unslopFrameReady) return;
   void stored.then((report) => {
     // The sandboxed frame has an opaque origin, so "*" is the only target that reaches it.
-    const lang = new URLSearchParams(location.search).get("lang");
-    if (report?.html) frame.contentWindow?.postMessage({ unslopReportHtml: report.html, unslopReportLang: lang }, "*");
+    const params = new URLSearchParams(location.search);
+    const lang = params.get("lang");
+    // ".pdf" in the panel opens this page with print=1: the frame opens the print window once the report is in.
+    const print = params.get("print") === "1";
+    if (report?.html) frame.contentWindow?.postMessage({ unslopReportHtml: report.html, unslopReportLang: lang, unslopPrint: print }, "*");
   });
 });
 

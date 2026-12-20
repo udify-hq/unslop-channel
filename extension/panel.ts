@@ -60,6 +60,7 @@ function boot(): void {
   const reportDiv = document.getElementById("report");
   const downloadMd = document.getElementById("download-md");
   const downloadJson = document.getElementById("download-json");
+  const downloadPdf = document.getElementById("download-pdf");
   const openFull = document.getElementById("open-full");
   const clearBtn = document.getElementById("clear-data");
   const channelCard = document.getElementById("channel-card");
@@ -80,6 +81,7 @@ function boot(): void {
     !reportDiv ||
     !(downloadMd instanceof HTMLButtonElement) ||
     !(downloadJson instanceof HTMLButtonElement) ||
+    !(downloadPdf instanceof HTMLButtonElement) ||
     !(openFull instanceof HTMLButtonElement) ||
     !(clearBtn instanceof HTMLButtonElement)
   ) {
@@ -184,6 +186,7 @@ function boot(): void {
     downloadMd.disabled = false;
     downloadJson.disabled = false;
     openFull.disabled = !stored.html;
+    downloadPdf.disabled = !stored.html;
   };
 
   reportDiv.addEventListener("click", (event) => {
@@ -209,6 +212,7 @@ function boot(): void {
     reportText.textContent = "";
     downloadMd.disabled = true;
     downloadJson.disabled = true;
+    downloadPdf.disabled = true;
     openFull.disabled = true;
   };
 
@@ -250,18 +254,21 @@ function boot(): void {
 
   // Chrome and Edge show the full report in a tab, inside a sandboxed frame where its own script may run.
   // Firefox has no sandboxed extension pages, so there the report is saved as an .html file to open.
-  openFull.addEventListener("click", () => {
+  // ".pdf" opens the same tab and starts the browser's print window, where "Save as PDF" is a printer.
+  const openReport = (print: boolean): void => {
     if (!current?.html) return;
     const api = extensionApi();
     if (api.runtime.getManifest?.().sandbox?.pages?.includes("report-frame.html")) {
-      void api.tabs.create({ url: runtimeUrl(`report-view.html?lang=${lang}`), active: true }).catch((err: unknown) => {
+      void api.tabs.create({ url: runtimeUrl(`report-view.html?lang=${lang}${print ? "&print=1" : ""}`), active: true }).catch((err: unknown) => {
         setStatus(err instanceof Error ? err.message : String(err), "error");
       });
       return;
     }
     downloadText(reportFile(current.ref, "html", current.html));
-    setStatus(t("panel.ui.savedHtml"), "");
-  });
+    setStatus(t(print ? "panel.ui.savedHtmlPdf" : "panel.ui.savedHtml"), "");
+  };
+  openFull.addEventListener("click", () => openReport(false));
+  downloadPdf.addEventListener("click", () => openReport(true));
 
   clearBtn.addEventListener("click", () => {
     if (!confirm(t("panel.ui.clearConfirm"))) return;

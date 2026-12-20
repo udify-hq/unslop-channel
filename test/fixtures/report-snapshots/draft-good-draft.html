@@ -75,7 +75,7 @@ footer{font-size:14px;color:var(--mut);padding-block:20px;border-top:1px solid v
 @media(max-width:860px){.top,.share{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}}
 .partial{margin:0 0 12px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.12);max-width:44ch}
-@media print{.share,[id$=copyfix],.langbar{display:none}}
+@media print{:root{color-scheme:light}.share-band,[id$=copyfix],[id$=print],.langbar{display:none}.field,.chip,.fix h3 em{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fix,.vid,.row,tr{break-inside:avoid}}
 
 .dwrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 .dhead{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:end;padding-block:clamp(24px,4vw,44px) 18px;border-bottom:1px solid var(--line)}
@@ -119,6 +119,7 @@ footer{font-size:14px;color:var(--mut);padding-block:20px;border-top:1px solid v
 .langbar{display:flex;justify-content:flex-end;gap:6px;max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 0;font:600 13px/1 system-ui,sans-serif}
 .langbar label{cursor:pointer;padding:6px 11px;border:1px solid currentColor;border-radius:999px;opacity:.55}
 .lang-r:focus-visible~.lang .langbar{outline:2px solid #3a7bff;outline-offset:2px}
+@media print{.langbar{display:none}}
 #lang-en:checked~.lang:not(.lang-en){display:none}
 #lang-en:checked~.lang-en label[for=lang-en]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
 #lang-vi:checked~.lang:not(.lang-vi){display:none}
