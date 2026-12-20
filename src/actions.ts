@@ -21,6 +21,7 @@ import { attachTranscripts, loadSnapshot, readTextDir, readTextFile, type Cue } 
 import { captionsOf, fetchWatchPage, type WatchPage } from "./ingest/watch.ts";
 import { hashJpeg, type ImageFetcher } from "./ingest/thumbnails.ts";
 import { defaultImageFetcher, thumbnailUrl } from "./ingest/thumbnails.ts";
+import { reportThumbnails as thumbnailsOf } from "./report-thumbnails.ts";
 import { attachFetchedTranscripts, cuesToText, readCaptionCues, type TranscriptOptions } from "./ingest/transcripts.ts";
 import { defaultPages, fetchChannel, type Fetcher } from "./ingest/youtube.ts";
 import { newWaitState, waitNote } from "./ingest/pages.ts";
@@ -151,24 +152,9 @@ export function compare(paths: string[], configPath?: string): { pairs: Pair[]; 
   return { pairs, thresholds: { review: cfg.review, fail: cfg.fail } };
 }
 
-/**
- * Thumbnails of the videos a report names, as JPEG data URIs, so the HTML report opens with no
- * network request. Read once, when the report is written. A thumbnail that fails is left out.
- */
-export async function reportThumbnails(report: ChannelReport, fetcher: (url: string) => Promise<Uint8Array | null> = defaultImageFetcher): Promise<Record<string, string>> {
-  const ids = [...new Set(report.topFixes.flatMap((f) => f.evidence.flatMap((e) => e.ref.split(" + "))).filter((ref) => /^[\w-]{11}$/.test(ref)))].slice(0, 12);
-  const out: Record<string, string> = {};
-  await Promise.all(
-    ids.map(async (id) => {
-      try {
-        const bytes = await fetcher(thumbnailUrl(id));
-        if (bytes && bytes.length < 200_000 && bytes[0] === 0xff && bytes[1] === 0xd8) out[id] = `data:image/jpeg;base64,${Buffer.from(bytes).toString("base64")}`;
-      } catch {
-        // Offline or blocked: the report shows a plain box instead.
-      }
-    }),
-  );
-  return out;
+/** Thumbnails of the videos a report names, as JPEG data URIs, read from YouTube's image host. */
+export function reportThumbnails(report: ChannelReport, fetcher: ImageFetcher = defaultImageFetcher): Promise<Record<string, string>> {
+  return thumbnailsOf(report, fetcher);
 }
 
 const VIDEO_LINK = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})(?![\w-])/i;

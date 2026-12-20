@@ -311,7 +311,7 @@ ${out.join("\n")}
 `;
 }
 
-export function render(built: ChannelReport | GateReport | DraftReport, format: "json" | "md" | "html", lang: Lang = reportLang(built)): string {
+export function render(built: ChannelReport | GateReport | DraftReport, format: "json" | "md" | "html", lang: Lang = reportLang(built), options: { thumbnails?: Record<string, string> } = {}): string {
   const report = inLang(built, lang);
   if (format === "json") return JSON.stringify(report, null, 2) + "\n";
   if (report.type === "video-draft") {
@@ -320,7 +320,7 @@ export function render(built: ChannelReport | GateReport | DraftReport, format: 
   }
   const md = report.type === "channel-check" ? channelReportMarkdown(report, lang) : gateReportMarkdown(report, lang);
   if (format === "md") return md;
-  if (report.type === "channel-check") return renderChannelHtml(report, { lang });
+  if (report.type === "channel-check") return renderChannelHtml(report, { lang, ...(options.thumbnails ? { thumbnails: options.thumbnails } : {}) });
   const gate = report;
   return bilingualPage((l) => markdownToHtml(gateReportMarkdown(inLang(gate, l), l), translator(l).t("gate.pageTitle", { draft: gate.draft }), l), lang);
 }

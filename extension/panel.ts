@@ -2,14 +2,14 @@
  * Panel page shared by Chrome, Edge and Firefox.
  * Browser differences go through ./browser.ts.
  */
-import { auditChannel, configurePlatform, DEFAULT_CONFIG, fetchChannel, render } from "../src/core.ts";
+import { auditChannel, configurePlatform, DEFAULT_CONFIG, fetchChannel, render, reportThumbnails } from "../src/core.ts";
 import { waitNote } from "../src/ingest/pages.ts";
 import { attachFetchedTranscripts } from "../src/ingest/transcripts.ts";
 import { API_KEY_STORAGE_KEY, readApiKey } from "./api-key.ts";
 import { activeTabAvatar } from "./channel-avatar-core.ts";
 import { activeTabUrl, extensionApi, onActiveTabChange, openOptionsPage, runtimeUrl, transcriptWay } from "./browser.ts";
 import { extractChannelRef, isYouTubePageUrl } from "./channel-ref.ts";
-import { panelFetchOptions } from "./check-options.ts";
+import { panelFetchOptions, panelImageFetcher } from "./check-options.ts";
 import { downloadText, LAST_REPORT_KEY, lastReportFromStorage, reportFile, type StoredReport } from "./report-download.ts";
 import { cacheStorageKey, cacheWriter, clearExtensionData, fillCacheMap, memoryCache } from "./storage-cache.ts";
 import { runGuard } from "./run-guard.ts";
@@ -331,12 +331,14 @@ function boot(): void {
       const before = lastChecked?.checkedAt ? parseChannelReport(lastChecked.json) : undefined;
       const delta = sinceLast(before, report);
       const since: SinceLast | undefined = delta && lastChecked?.checkedAt ? { date: lastChecked.checkedAt, ...delta } : undefined;
+      // The full report embeds the named videos' thumbnails as data URIs, as the CLI's HTML report does.
+      const thumbnails = await reportThumbnails(report, panelImageFetcher);
       const saved: StoredReport = {
         ref,
         markdown: render(report, "md"),
         json: render(report, "json"),
         views: resultViews(report, since),
-        html: render(report, "html", lang),
+        html: render(report, "html", lang, { thumbnails }),
         checkedAt: new Date().toISOString().slice(0, 10),
       };
       if (!current()) {
