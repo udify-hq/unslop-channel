@@ -13,6 +13,7 @@ export const SWITCH_CSS =
   `.lang-r{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .langbar{display:flex;justify-content:flex-end;gap:6px;max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 0;font:600 13px/1 system-ui,sans-serif}
 .langbar label{cursor:pointer;padding:6px 11px;border:1px solid currentColor;border-radius:999px;opacity:.55}
+.langbar:has(.tools){max-width:none}.langbar .langs{display:flex;gap:6px}.langbar .tools{display:flex;align-items:center;gap:10px;margin-right:6px}
 .lang-r:focus-visible~.lang .langbar{outline:2px solid #3a7bff;outline-offset:2px}
 @media print{.langbar{display:none}}
 ` +
@@ -20,7 +21,12 @@ export const SWITCH_CSS =
   "\n";
 
 const radios = (lang: Lang) => LANGS.map((l) => `<input class="lang-r" type="radio" name="lang" id="lang-${l}" aria-label="${NAME[l]}"${l === lang ? " checked" : ""}>`).join("");
-const langbar = () => `<div class="langbar" role="group" aria-label="Language / Ngôn ngữ">${LANGS.map((l) => `<label for="lang-${l}" lang="${l}">${l.toUpperCase()}</label>`).join("")}</div>`;
+const switchLabels = () => LANGS.map((l) => `<label for="lang-${l}" lang="${l}">${l.toUpperCase()}</label>`).join("");
+/** The bar above each copy: the EN | VI switch, and before it the copy's own tools (the report's Download menu), if any. */
+const langbar = (tools = "") =>
+  tools
+    ? `<div class="langbar"><div class="tools">${tools}</div><div class="langs" role="group" aria-label="Language / Ngôn ngữ">${switchLabels()}</div></div>`
+    : `<div class="langbar" role="group" aria-label="Language / Ngôn ngữ">${switchLabels()}</div>`;
 
 /**
  * Gives one language's copy its own ids, so two copies can sit in one page, and points its script at them.
@@ -40,15 +46,18 @@ export function ownIds(html: string, lang: Lang): string {
 
 const bodyOf = (doc: string) => doc.slice(doc.indexOf(">", doc.indexOf("<body")) + 1, doc.lastIndexOf("</body>"));
 
-/** A whole page in every language. Head, title and the html lang attribute come from the language shown first. */
-export function bilingualPage(render: (lang: Lang) => string, lang: Lang): string {
+/**
+ * A whole page in every language. Head, title and the html lang attribute come from the language shown first.
+ * `tools` puts a copy's own controls in the top bar, beside the switch; their ids are scoped like the copy's.
+ */
+export function bilingualPage(render: (lang: Lang) => string, lang: Lang, tools?: (lang: Lang) => string): string {
   const docs = new Map(LANGS.map((l) => [l, render(l)] as const));
   const first = docs.get(lang)!;
   const headEnd = first.indexOf("</head>");
   const styleEnd = first.lastIndexOf("</style>", headEnd);
   const head = `${first.slice(0, styleEnd)}${SWITCH_CSS}${first.slice(styleEnd, headEnd)}</head>`;
   const bodyTag = first.match(/<body[^>]*>/)![0];
-  const copies = LANGS.map((l) => `<div class="lang lang-${l}" lang="${l}">${langbar()}${ownIds(bodyOf(docs.get(l)!), l)}</div>`).join("\n");
+  const copies = LANGS.map((l) => `<div class="lang lang-${l}" lang="${l}">${langbar(tools ? ownIds(tools(l), l) : "")}${ownIds(bodyOf(docs.get(l)!), l)}</div>`).join("\n");
   return `${head}\n${bodyTag}\n${radios(lang)}\n${copies}\n</body></html>\n`;
 }
 

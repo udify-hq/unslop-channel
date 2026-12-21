@@ -22,9 +22,11 @@ test("the full report has one Download menu (.md, .json, .pdf, .html) in every l
     const html = renderChannelHtml(auditChannel(snapshot(name)), { date: "2026-01-01", lang: "vi" });
     assert.doesNotMatch(html, /id="(vi-)?print"/, "the lone print button is now a menu item");
     for (const [p, word] of [["", "Download"], ["vi-", "Tải về"]]) {
-      const menu = html.match(new RegExp(`<details class="dl" id="${p}dl"><summary class="btn ghost">${word}</summary>.*?</details>`))?.[0] ?? "";
+      const menu = html.match(new RegExp(`<details class="dl" id="${p}dl"><summary>${word}</summary>.*?</details>`))?.[0] ?? "";
       assert.deepEqual([...menu.matchAll(/data-dl="(\w+)"/g)].map((m) => m[1]), ["md", "json", "pdf", "html"], `${name} ${word}`);
     }
+    // At the top right: in the bar beside EN | VI, above the report, not under "Fix these first".
+    for (const p of ["", "vi-"]) assert.match(html, new RegExp(`<div class="langbar"><div class="tools"><details class="dl" id="${p}dl">.*?</div><div class="langs" role="group"[^>]*>.*?</div></div>\\s*<header class="top">`));
     assert.match(html, /data-dl="pdf"><b>\.pdf<\/b><small>In hoặc lưu thành PDF<\/small>/);
     const print = html.match(/@media print\{[^\n]*\}/)?.[0] ?? "";
     assert.match(print, /\.dl[,{]/, "the menu is not printed");
