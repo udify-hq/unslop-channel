@@ -184,15 +184,16 @@ a.vid:hover{background:var(--soft)}
 .btn.ghost{background:transparent;color:var(--ink)}
 button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3a7bff;outline-offset:2px}
 .toast{font-size:14px;color:var(--mut)}
-details.dl{position:relative;display:inline-block;border:0;margin:0;padding:0}
-.dl>summary{display:inline-flex;align-items:center;gap:8px;list-style:none;min-height:44px}.dl>summary::-webkit-details-marker{display:none}.dl>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.dl .menu{position:absolute;z-index:5;top:calc(100% + 6px);left:0;min-width:260px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.16)}
-.dl .menu button{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:baseline;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.dl .menu button:hover{background:var(--soft)}.dl .menu small{color:var(--mut);font-size:14px}
+details.dl{position:relative;border:0;margin:0;padding:0}
+.dl>summary{display:inline-flex;align-items:center;gap:8px;list-style:none;min-height:0;padding:6px 13px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600}.dl>summary::-webkit-details-marker{display:none}.dl>summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.dl .menu{position:absolute;z-index:5;top:calc(100% + 6px);right:0;min-width:270px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.16);font:400 15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl .menu button{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:baseline;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.dl .menu button:hover{background:var(--soft)}.dl .menu b{font-weight:700}.dl .menu small{color:var(--mut);font-size:14px}
+.langbar .toast:empty{display:none}.langbar .toast{font-weight:400}
 .share{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,36px);align-items:start}
 canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line);display:block}
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;margin-bottom:6px}
 .opt{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.opt input{width:20px;height:20px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}div.acts{margin:16px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .guide{margin-top:12px;padding:14px 16px;border:2px solid var(--ink);border-radius:10px}.guide .gt{margin:0 0 6px;font-weight:700}.guide ol{margin:0;padding-left:20px;line-height:1.6}.guide .btn{margin-top:10px}.guide kbd{font:inherit;font-weight:800;padding:1px 6px;border:1px solid currentColor;border-radius:5px}
 .posts{margin-top:18px;gap:8px}.posts .btn{padding:0 14px}.postto{flex-basis:100%;font-size:15px;font-weight:600}
 .note{font-size:14px;color:var(--mut)}
@@ -261,15 +262,19 @@ function fileStem(r: ChannelReport): string {
   return (handle ? `@${decodeURIComponent(handle)}` : r.channel.id).replace(/[^A-Za-z0-9@._-]+/g, "").replace(/^_+|_+$/g, "") || "channel";
 }
 
-/** The Download menu: .md, .json, .pdf (the print window) and .html. A details element, so it opens without the script. */
+/**
+ * The Download menu, at the top right beside EN | VI: .md, .json, .pdf (the print window, where "Save as PDF" is a
+ * printer) and .html, the same four files as the extension panel. A details element, so it opens without the script.
+ */
 function downloadMenu(t: T): string {
   const item = (f: string, label: string) => `<button type="button" role="menuitem" data-dl="${f}"><b>.${f}</b><small>${esc(label)}</small></button>`;
-  return `<details class="dl" id="dl"><summary class="btn ghost">${t("html.download")}</summary><div class="menu" role="menu">${item("md", t("html.dl.md"))}${item("json", t("html.dl.json"))}${item("pdf", t("html.print"))}${item("html", t("html.dl.html"))}</div></details><span class="toast" id="dltoast" role="status"></span>`;
+  return `<details class="dl" id="dl"><summary>${t("html.download")}</summary><div class="menu" role="menu">${item("md", t("html.dl.md"))}${item("json", t("html.dl.json"))}${item("pdf", t("html.print"))}${item("html", t("html.dl.html"))}</div></details><span class="toast" id="dltoast" role="status"></span>`;
 }
 
 /** The full channel report, in every language with a switch; options.lang (default: the report's) is shown first. */
 export function renderChannelHtml(r: ChannelReport, options: HtmlOptions = {}): string {
-  return bilingualPage((lang) => channelPage(inLang(r, lang), { ...options, lang }), options.lang ?? reportLang(r));
+  // The Download menu sits in the top bar, beside EN | VI, so it is the first thing at the top right.
+  return bilingualPage((lang) => channelPage(inLang(r, lang), { ...options, lang }), options.lang ?? reportLang(r), (lang) => downloadMenu(translator(lang).t));
 }
 
 function channelPage(r: ChannelReport, options: HtmlOptions = {}): string {
@@ -295,17 +300,14 @@ function channelPage(r: ChannelReport, options: HtmlOptions = {}): string {
     return note ? `<p class="trust">${esc(note)}</p>` : "";
   };
   const suggest = onlySuggestions(r);
-  // One Download menu with the same four files as the extension panel (a details element, so its row is a div: a <p> cannot hold one): .pdf is the browser's print window,
-  // where "Save as PDF" is one of the printers.
-  const printButton = downloadMenu(t);
   const fixes = r.topFixes.length
     ? `<h2>${suggest ? t("report.worthDoing") : r.topFixes.length === 1 ? t("html.fixOne") : t("html.fixN", { n: r.topFixes.length })}</h2><p class="lead">${suggest ? t("html.worthLead") : t("html.fixLead")}</p><div class="fixes">${r.topFixes
         .map(
           (f, i) =>
             `<div class="fix"><input type="checkbox" id="fix${i}" data-fix="${i}"><label for="fix${i}"><h3>${f.rank}. ${esc(f.title)} <em>${esc(chipText(f.level, t))}</em></h3></label><p>${esc(f.fix)}</p>${signal(f.signalId) ? `<p class="area">${esc(t("report.policyArea", { area: signal(f.signalId)!.policyArea }))}</p>` : ""}${fixNote(f.signalId)}<div class="vids">${f.evidence.map((e) => evidenceHtml(e, thumbs)).join("")}</div></div>`,
         )
-        .join("")}</div><div class="acts"><button class="btn ghost" id="copyfix" type="button">${t("html.copyChecklist")}</button>${printButton} <span class="toast" id="fixtoast" role="status"></span></div>`
-    : `<h2>${t("html.nothingFirst")}</h2><div class="calm"><b>${level === "skipped" ? t("html.tooLittle") : t("report.nothingToFix")}</b><span>${level === "skipped" ? esc(r.overall.summary) : t("html.runAgain")}</span></div><div class="acts">${printButton}</div>`;
+        .join("")}</div><p class="acts"><button class="btn ghost" id="copyfix" type="button">${t("html.copyChecklist")}</button> <span class="toast" id="fixtoast" role="status"></span></p>`
+    : `<h2>${t("html.nothingFirst")}</h2><div class="calm"><b>${level === "skipped" ? t("html.tooLittle") : t("report.nothingToFix")}</b><span>${level === "skipped" ? esc(r.overall.summary) : t("html.runAgain")}</span></div>`;
   const table = creatorOrder(r.signals)
     .map((x) => `<tr><td>${esc(x.title)}</td><td><span class="tag ${result(x.level, t)[1]}">${esc(chipText(x.level, t))}</span></td><td>${esc(whatWeSaw(x, t))}</td></tr>`)
     .join("");

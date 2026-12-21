@@ -56,15 +56,16 @@ a.vid:hover{background:var(--soft)}
 .btn.ghost{background:transparent;color:var(--ink)}
 button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3a7bff;outline-offset:2px}
 .toast{font-size:14px;color:var(--mut)}
-details.dl{position:relative;display:inline-block;border:0;margin:0;padding:0}
-.dl>summary{display:inline-flex;align-items:center;gap:8px;list-style:none;min-height:44px}.dl>summary::-webkit-details-marker{display:none}.dl>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.dl .menu{position:absolute;z-index:5;top:calc(100% + 6px);left:0;min-width:260px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.16)}
-.dl .menu button{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:baseline;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.dl .menu button:hover{background:var(--soft)}.dl .menu small{color:var(--mut);font-size:14px}
+details.dl{position:relative;border:0;margin:0;padding:0}
+.dl>summary{display:inline-flex;align-items:center;gap:8px;list-style:none;min-height:0;padding:6px 13px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600}.dl>summary::-webkit-details-marker{display:none}.dl>summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.dl .menu{position:absolute;z-index:5;top:calc(100% + 6px);right:0;min-width:270px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.16);font:400 15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl .menu button{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:baseline;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.dl .menu button:hover{background:var(--soft)}.dl .menu b{font-weight:700}.dl .menu small{color:var(--mut);font-size:14px}
+.langbar .toast:empty{display:none}.langbar .toast{font-weight:400}
 .share{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,36px);align-items:start}
 canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line);display:block}
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;margin-bottom:6px}
 .opt{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.opt input{width:20px;height:20px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}div.acts{margin:16px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .guide{margin-top:12px;padding:14px 16px;border:2px solid var(--ink);border-radius:10px}.guide .gt{margin:0 0 6px;font-weight:700}.guide ol{margin:0;padding-left:20px;line-height:1.6}.guide .btn{margin-top:10px}.guide kbd{font:inherit;font-weight:800;padding:1px 6px;border:1px solid currentColor;border-radius:5px}
 .posts{margin-top:18px;gap:8px}.posts .btn{padding:0 14px}.postto{flex-basis:100%;font-size:15px;font-weight:600}
 .note{font-size:14px;color:var(--mut)}
@@ -123,6 +124,7 @@ footer{font-size:14px;color:var(--mut);padding-block:20px;border-top:1px solid v
 .lang-r{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .langbar{display:flex;justify-content:flex-end;gap:6px;max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 0;font:600 13px/1 system-ui,sans-serif}
 .langbar label{cursor:pointer;padding:6px 11px;border:1px solid currentColor;border-radius:999px;opacity:.55}
+.langbar:has(.tools){max-width:none}.langbar .langs{display:flex;gap:6px}.langbar .tools{display:flex;align-items:center;gap:10px;margin-right:6px}
 .lang-r:focus-visible~.lang .langbar{outline:2px solid #3a7bff;outline-offset:2px}
 @media print{.langbar{display:none}}
 #lang-en:checked~.lang:not(.lang-en){display:none}
