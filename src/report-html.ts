@@ -5,6 +5,8 @@ import { inLang, reportLang, translator, type Lang, type MsgKey, type Translator
 import { checkedLine, chipText, creatorOrder, onlySuggestions, trustNote, whatWeSaw } from "./creator-view.ts";
 import { fixFirstLine, resultHeadline } from "./verdict-text.ts";
 import { COMPOSE, NETWORKS, NETWORK_NAME, OPEN_PAUSE_MS } from "./share-targets.ts";
+// report.ts imports this file too; channelReportMarkdown is only called while a page is rendered, never at load.
+import { channelReportMarkdown } from "./report.ts";
 
 /**
  * The channel report as one self-contained HTML file: system fonts, inline CSS and script,
@@ -182,11 +184,15 @@ a.vid:hover{background:var(--soft)}
 .btn.ghost{background:transparent;color:var(--ink)}
 button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3a7bff;outline-offset:2px}
 .toast{font-size:14px;color:var(--mut)}
+details.dl{position:relative;display:inline-block;border:0;margin:0;padding:0}
+.dl>summary{display:inline-flex;align-items:center;gap:8px;list-style:none;min-height:44px}.dl>summary::-webkit-details-marker{display:none}.dl>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.dl .menu{position:absolute;z-index:5;top:calc(100% + 6px);left:0;min-width:260px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.dl .menu button{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:baseline;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.dl .menu button:hover{background:var(--soft)}.dl .menu small{color:var(--mut);font-size:14px}
 .share{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,36px);align-items:start}
 canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line);display:block}
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;margin-bottom:6px}
 .opt{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.opt input{width:20px;height:20px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}div.acts{margin:16px 0}
 .guide{margin-top:12px;padding:14px 16px;border:2px solid var(--ink);border-radius:10px}.guide .gt{margin:0 0 6px;font-weight:700}.guide ol{margin:0;padding-left:20px;line-height:1.6}.guide .btn{margin-top:10px}.guide kbd{font:inherit;font-weight:800;padding:1px 6px;border:1px solid currentColor;border-radius:5px}
 .posts{margin-top:18px;gap:8px}.posts .btn{padding:0 14px}.postto{flex-basis:100%;font-size:15px;font-weight:600}
 .note{font-size:14px;color:var(--mut)}
@@ -202,7 +208,7 @@ footer{font-size:14px;color:var(--mut);padding-block:20px;border-top:1px solid v
 @media(max-width:860px){.top,.share{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}}
 .partial{margin:0 0 12px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.12);max-width:44ch}
-@media print{:root{color-scheme:light}.share-band,[id$=copyfix],[id$=print],.langbar{display:none}.field,.chip,.fix h3 em{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fix,.vid,.row,tr{break-inside:avoid}}
+@media print{:root{color-scheme:light}.share-band,[id$=copyfix],[id$=print],details.dl,.langbar{display:none}.field,.chip,.fix h3 em{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fix,.vid,.row,tr{break-inside:avoid}}
 `;
 
 /** Draws the 1200 x 630 share card on a canvas. Browser code, kept as text so the report and the agent view share it. */
@@ -249,6 +255,18 @@ export function reportData(r: ChannelReport, date: string, t: T = en()) {
   };
 }
 
+/** The file name after "unslop-": the channel's handle or id, as the extension names its downloads. */
+function fileStem(r: ChannelReport): string {
+  const handle = r.channel.url?.match(/\/@([^/?#]+)/)?.[1];
+  return (handle ? `@${decodeURIComponent(handle)}` : r.channel.id).replace(/[^A-Za-z0-9@._-]+/g, "").replace(/^_+|_+$/g, "") || "channel";
+}
+
+/** The Download menu: .md, .json, .pdf (the print window) and .html. A details element, so it opens without the script. */
+function downloadMenu(t: T): string {
+  const item = (f: string, label: string) => `<button type="button" role="menuitem" data-dl="${f}"><b>.${f}</b><small>${esc(label)}</small></button>`;
+  return `<details class="dl" id="dl"><summary class="btn ghost">${t("html.download")}</summary><div class="menu" role="menu">${item("md", t("html.dl.md"))}${item("json", t("html.dl.json"))}${item("pdf", t("html.print"))}${item("html", t("html.dl.html"))}</div></details><span class="toast" id="dltoast" role="status"></span>`;
+}
+
 /** The full channel report, in every language with a switch; options.lang (default: the report's) is shown first. */
 export function renderChannelHtml(r: ChannelReport, options: HtmlOptions = {}): string {
   return bilingualPage((lang) => channelPage(inLang(r, lang), { ...options, lang }), options.lang ?? reportLang(r));
@@ -277,22 +295,25 @@ function channelPage(r: ChannelReport, options: HtmlOptions = {}): string {
     return note ? `<p class="trust">${esc(note)}</p>` : "";
   };
   const suggest = onlySuggestions(r);
-  // The browser's print window, where "Save as PDF" is one of the printers.
-  const printButton = `<button class="btn ghost" id="print" type="button">${t("html.print")}</button>`;
+  // One Download menu with the same four files as the extension panel (a details element, so its row is a div: a <p> cannot hold one): .pdf is the browser's print window,
+  // where "Save as PDF" is one of the printers.
+  const printButton = downloadMenu(t);
   const fixes = r.topFixes.length
     ? `<h2>${suggest ? t("report.worthDoing") : r.topFixes.length === 1 ? t("html.fixOne") : t("html.fixN", { n: r.topFixes.length })}</h2><p class="lead">${suggest ? t("html.worthLead") : t("html.fixLead")}</p><div class="fixes">${r.topFixes
         .map(
           (f, i) =>
             `<div class="fix"><input type="checkbox" id="fix${i}" data-fix="${i}"><label for="fix${i}"><h3>${f.rank}. ${esc(f.title)} <em>${esc(chipText(f.level, t))}</em></h3></label><p>${esc(f.fix)}</p>${signal(f.signalId) ? `<p class="area">${esc(t("report.policyArea", { area: signal(f.signalId)!.policyArea }))}</p>` : ""}${fixNote(f.signalId)}<div class="vids">${f.evidence.map((e) => evidenceHtml(e, thumbs)).join("")}</div></div>`,
         )
-        .join("")}</div><p class="acts"><button class="btn ghost" id="copyfix" type="button">${t("html.copyChecklist")}</button>${printButton} <span class="toast" id="fixtoast" role="status"></span></p>`
-    : `<h2>${t("html.nothingFirst")}</h2><div class="calm"><b>${level === "skipped" ? t("html.tooLittle") : t("report.nothingToFix")}</b><span>${level === "skipped" ? esc(r.overall.summary) : t("html.runAgain")}</span></div><p class="acts">${printButton}</p>`;
+        .join("")}</div><div class="acts"><button class="btn ghost" id="copyfix" type="button">${t("html.copyChecklist")}</button>${printButton} <span class="toast" id="fixtoast" role="status"></span></div>`
+    : `<h2>${t("html.nothingFirst")}</h2><div class="calm"><b>${level === "skipped" ? t("html.tooLittle") : t("report.nothingToFix")}</b><span>${level === "skipped" ? esc(r.overall.summary) : t("html.runAgain")}</span></div><div class="acts">${printButton}</div>`;
   const table = creatorOrder(r.signals)
     .map((x) => `<tr><td>${esc(x.title)}</td><td><span class="tag ${result(x.level, t)[1]}">${esc(chipText(x.level, t))}</span></td><td>${esc(whatWeSaw(x, t))}</td></tr>`)
     .join("");
   const data = reportData(r, date, t);
   // Inside a <script> block only "<" can end it early, so it is escaped as <.
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  // What .md and .json save: the same files as `--format md` and `--format json`, in this copy's language.
+  const files = JSON.stringify({ name: fileStem(r), md: channelReportMarkdown(r, lang), json: r }).replace(/</g, "\\u003c");
   return `<!DOCTYPE html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t("html.pageTitle", { title: r.channel.title }))}</title>
@@ -328,6 +349,7 @@ ${s.rulesMeasured ? `<div class="count"><b>${s.rulesFlagged}</b><span>${t("html.
 </main>
 <footer><div class="wrap">${esc(t("html.footer", { version: r.version }))} · <a href="${HOW_WE_CHECK_URL}" target="_blank" rel="noopener">${esc(t("html.howWeCheck"))}</a></div></footer>
 <script type="application/json" id="data">${json}</script>
+<script type="application/json" id="files">${files}</script>
 <script>
 {
 const D=JSON.parse(document.getElementById("data").textContent);
@@ -346,7 +368,13 @@ const postLocal=async(n,b,txt,name)=>{let copied=false;try{await navigator.clipb
 const POSTED=(r,n)=>{const net=NETNAME[n];return r==="posted"?${jsText(t, "html.js.posted", { net: "net" })}:r==="saved-opened"?${jsText(t, "html.js.savedOpened", { net: "net" })}:r==="opened"?${jsText(t, "html.js.openedOnly", { net: "net" })}:r==="blocked"?${jsText(t, "html.js.popupBlocked", { net: "net" })}:""};
 document.querySelectorAll("[data-fix]").forEach(b=>{const k=D.key+":fix"+b.dataset.fix;b.checked=store.get(k)==="1";b.closest(".fix").classList.toggle("done",b.checked);b.addEventListener("change",()=>{store.set(k,b.checked?"1":"");b.closest(".fix").classList.toggle("done",b.checked)})});
 if($("copyfix"))$("copyfix").addEventListener("click",()=>copy(D.fixes.join("\\n"),$("fixtoast")));
-if($("print"))$("print").addEventListener("click",()=>window.print());
+// Download: .md and .json are the CLI's files, .html is this page, .pdf is the print window.
+// In the extension's sandboxed frame the page asks the extension to save the file; opened as a file, it saves it itself.
+const MIME={md:"text/markdown",json:"application/json",html:"text/html"};
+const fileBody=f=>{const F=JSON.parse($("files").textContent);return f==="md"?F.md:f==="json"?JSON.stringify(F.json,null,2)+"\\n":"<!DOCTYPE html>\\n"+document.documentElement.outerHTML};
+const saveLocal=(f,body)=>{try{const F=JSON.parse($("files").textContent),u=URL.createObjectURL(new Blob([body],{type:MIME[f]+";charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="unslop-"+F.name+"."+f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return"saved"}catch(e){return"failed"}};
+if($("dl")){const dl=$("dl");dl.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.dl;dl.open=false;$("dltoast").textContent="";if(f==="pdf"){window.print();return}const body=f==="html"?null:fileBody(f);viaParent({save:{format:f,body}}).then(r=>r===null?saveLocal(f,body===null?fileBody(f):body):r).then(r=>{if(r==="failed")$("dltoast").textContent=${q(t("html.dl.failed"))}})}));
+document.addEventListener("click",e=>{if(dl.open&&!dl.contains(e.target))dl.open=false});dl.addEventListener("keydown",e=>{if(e.key==="Escape"&&dl.open){dl.open=false;dl.querySelector("summary").focus()}})}
 // On paper the folded sections are open, so the PDF holds everything; they fold again after.
 addEventListener("beforeprint",()=>document.querySelectorAll("details:not([open])").forEach(d=>{d.open=true;d.dataset.printOpened="1"}));
 addEventListener("afterprint",()=>document.querySelectorAll("details[data-print-opened]").forEach(d=>{d.open=false;delete d.dataset.printOpened}));

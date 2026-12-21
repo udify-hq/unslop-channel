@@ -149,8 +149,8 @@ test("download names match the CLI formats and do not use the downloads permissi
   const manifest = JSON.parse(readFileSync("extension/manifest.json", "utf-8"));
   assert.ok(!manifest.permissions.includes("downloads"));
   const html = readFileSync("extension/panel.html", "utf-8");
-  assert.match(html, /id="download-md"/);
-  assert.match(html, /id="download-json"/);
+  assert.match(html, /<details id="download" class="dl" hidden>/);
+  for (const f of ["md", "json", "pdf", "html"]) assert.match(html, new RegExp(`data-dl="${f}"><b>\\.${f}</b>`));
   assert.match(html, /id="clear-data"/);
   assert.match(html, /id="status-line"/);
   assert.match(html, /<script type="module" src="panel\.js"><\/script>/);

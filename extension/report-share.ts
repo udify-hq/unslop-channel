@@ -10,7 +10,17 @@ import { composeUrl, isNetwork, type Network } from "../src/share-targets.ts";
 export type FrameAsk =
   | { id: string; copy: string }
   | { id: string; post: { net: Network; png: Blob; text: string; filename: string } }
-  | { id: string; open: { net: Network; text: string } };
+  | { id: string; open: { net: Network; text: string } }
+  | { id: string; save: SaveAsk };
+
+/**
+ * A file from the report's Download menu. .md and .json carry the text of the language on screen; .html carries
+ * none, and the extension saves the report it stored. The extension picks the file name, never the frame.
+ */
+export type SaveAsk = { format: "md" | "json"; body: string } | { format: "html" };
+
+/** Larger than any report: a body past it is not a report's text. */
+const MAX_SAVE = 8 * 1024 * 1024;
 
 const FILENAME = /^unslop-\d{4}-\d{2}-\d{2}\.png$/;
 
@@ -23,6 +33,10 @@ export function frameAsk(data: unknown): FrameAsk | undefined {
   if (typeof d.copy === "string") return { id, copy: d.copy };
   const o = d.open as Record<string, unknown> | undefined;
   if (o && isNetwork(o.net) && typeof o.text === "string") return { id, open: { net: o.net, text: o.text } };
+  const sv = d.save as Record<string, unknown> | undefined;
+  if (sv && sv.format === "html") return { id, save: { format: "html" } };
+  if (sv && (sv.format === "md" || sv.format === "json") && typeof sv.body === "string" && sv.body && sv.body.length <= MAX_SAVE)
+    return { id, save: { format: sv.format, body: sv.body } };
   const p = d.post as Record<string, unknown> | undefined;
   if (p && isNetwork(p.net) && isPng(p.png) && typeof p.text === "string")
     return { id, post: { net: p.net, png: p.png, text: p.text, filename: safeName(p.filename) } };
