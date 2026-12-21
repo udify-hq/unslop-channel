@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { API_KEY_STORAGE_KEY } from "../extension/api-key.ts";
-import { LAST_REPORT_KEY, lastReportFromStorage, reportFile } from "../extension/report-download.ts";
+import { LAST_REPORT_KEY, lastReportFromStorage, reportBody, reportFile } from "../extension/report-download.ts";
 import { cacheStorageKey, cacheWriter, clearExtensionData, fillCacheMap, memoryCache } from "../extension/storage-cache.ts";
 import type { ExtensionApi } from "../extension/browser.ts";
 
@@ -154,4 +154,25 @@ test("download names match the CLI formats and do not use the downloads permissi
   assert.match(html, /id="clear-data"/);
   assert.match(html, /id="status-line"/);
   assert.match(html, /<script type="module" src="panel\.js"><\/script>/);
+});
+
+test("the panel's .md and .json downloads follow the language the panel shows (#258)", () => {
+  const all = {
+    [LAST_REPORT_KEY]: {
+      ref: "@x",
+      markdown: "# en",
+      json: "{\"en\":1}",
+      files: { en: { md: "# en", json: "{\"en\":1}" }, vi: { md: "# vi", json: "{\"vi\":1}" } },
+    },
+  };
+  const stored = lastReportFromStorage(all)!;
+  assert.equal(reportBody(stored, "md", "vi"), "# vi");
+  assert.equal(reportBody(stored, "json", "vi"), "{\"vi\":1}");
+  assert.equal(reportBody(stored, "md", "en"), "# en");
+  // A report saved by an earlier version has only the English files.
+  const old = lastReportFromStorage({ [LAST_REPORT_KEY]: { ref: "@x", markdown: "# en", json: "{}" } })!;
+  assert.equal(reportBody(old, "md", "vi"), "# en");
+  // Anything but text in the stored files is ignored.
+  const odd = lastReportFromStorage({ [LAST_REPORT_KEY]: { ref: "@x", markdown: "# en", json: "{}", files: { vi: { md: 1 } } } })!;
+  assert.equal(reportBody(odd, "md", "vi"), "# en");
 });
