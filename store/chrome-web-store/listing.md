@@ -182,10 +182,11 @@ Cách dùng
 • Bảng trả lời trước, bằng lời dễ hiểu: kênh có cần sửa không, và nên sửa gì trước.
 • Mỗi quy tắc có một nhãn trạng thái, ví dụ "Rủi ro cao · Sửa trước", "Rủi ro thấp · Nên sửa" hoặc "Chưa kiểm được · Thử lại". Mục nào còn mới thì ghi rõ.
 • Mỗi phát hiện kèm các video làm căn cứ và cách sửa bằng lời dễ hiểu.
-• Chuyển kết quả giữa tiếng Anh và tiếng Việt. Tải về dạng Markdown hoặc JSON, hoặc mở báo cáo đầy đủ trong một tab.
+• "Video nên xem trước" liệt kê tối đa 5 video mà các phát hiện chỉ tới nhiều nhất, mỗi video có vấn đề gì và nên làm gì. YouTube không cho biết họ đã xem video nào; danh sách này là nơi các tín hiệu Unslop đo được chỉ tới.
+• Chuyển kết quả giữa tiếng Anh và tiếng Việt. Tải về dạng Markdown, JSON hoặc PDF, hoặc mở báo cáo đầy đủ trong một tab.
 
 Tiện ích kiểm tra gì
-Tiêu đề theo khuôn, hình thu nhỏ na ná nhau, kịch bản lặp lại, dấu hiệu sản xuất hàng loạt (đăng dồn dập, thiếu mô tả), nhân vật chuyên gia ở chủ đề nhạy cảm, và dấu hiệu công sức thật của con người. Kết quả do mã tính, không phải do mô hình AI đoán, và giống công cụ dòng lệnh mã nguồn mở với cùng dữ liệu.
+Tiêu đề theo khuôn, hình thu nhỏ na ná nhau, cảnh quay dùng lại, video toàn ảnh tĩnh, kịch bản lặp lại, dấu hiệu sản xuất hàng loạt (đăng dồn dập, thiếu mô tả), nhân vật chuyên gia ở chủ đề nhạy cảm, khán giả phàn nàn, và dấu hiệu công sức thật của con người. Kết quả do mã tính, không phải do mô hình AI đoán, và giống công cụ dòng lệnh mã nguồn mở với cùng dữ liệu.
 
 Riêng tư ngay từ thiết kế
 • Không tài khoản, không máy chủ, không thu thập số liệu sử dụng. Không gửi gì cho nhà phát triển.
