@@ -239,6 +239,7 @@ export const vi: Catalog = {
   "note.tr.session": "(nếu bạn đang đăng nhập YouTube, các video này có thể hiện trong lịch sử xem, như mọi video bạn mở)",
   "note.tr.hintExtension": "Hãy chạy lại sau, hoặc kiểm tra kênh bằng công cụ dòng lệnh với file transcript của riêng bạn.",
   "note.notRetried": "Không thử lại.",
+  "note.feedDown": "Nguồn tin công khai (feed) của YouTube không phản hồi (HTTP {status}), nên danh sách video được lấy từ lịch sử tải lên của kênh.",
   "note.framesCache": "Khung hình xem trước của {n} video lấy từ bộ nhớ đệm trên máy này; chạy với --no-cache để đọc lại.",
   "note.commentsCache": "Bình luận của {n} video lấy từ bộ nhớ đệm trên máy này (đã đọc trong {days} ngày qua); chạy với --no-cache để đọc lại.",
   "report.fixFirst": "Sửa những điều này trước",

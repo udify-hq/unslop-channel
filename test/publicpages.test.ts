@@ -477,3 +477,35 @@ test("a partial check for another reason still says to run again later, in every
   assert.doesNotMatch(channelReportMarkdown(blocked), /Run again later/);
   assert.match(partialHtml(blocked), /home connection/);
 });
+
+test("when YouTube's public feed is down, the channel is read from its page and upload history instead (#247)", async () => {
+  const channelPage = page({ metadata: { channelMetadataRenderer: { title: "Tidepool Atlas", description: "Harbour stories." } } });
+  const down = () => ({ status: 503, body: "" });
+  const { fetcher, calls } = stub({ "feeds/videos.xml": down, [`/channel/${CH}`]: () => ({ status: 200, body: channelPage }) });
+  const snap = await fetchChannel(CH, { fetcher, history: true, frames: true, comments: false, recentVideos: 6, mostViewedVideos: 2, imageFetcher: async () => null });
+  assert.equal(snap.source, "public-pages");
+  assert.equal(snap.channel.title, "Tidepool Atlas");
+  assert.equal(snap.channel.about, "Harbour stories.");
+  assert.equal(snap.videos.length, 25);
+  // The newest videos' dates come from their own pages, as for any sampled video.
+  assert.ok(snap.videos.slice(0, 6).every((v) => v.publishedAt));
+  assert.match(snap.notes!.join(" "), /YouTube's public feed did not answer \(HTTP 503\)/);
+  assert.ok(calls.includes(`https://www.youtube.com/channel/${CH}`));
+
+  // A handle: the page already read to find the channel ID gives the title, with no extra request.
+  const byHandle = stub({ "feeds/videos.xml": down, "/@tidepool": () => ({ status: 200, body: channelPage.replace("<html>", `<html><link rel="canonical" href="https://www.youtube.com/channel/${CH}">`) }) });
+  const h = await fetchChannel("@tidepool", { fetcher: byHandle.fetcher, history: true, frames: false, comments: false, imageFetcher: null });
+  assert.equal(h.channel.id, CH);
+  assert.equal(h.channel.title, "Tidepool Atlas");
+  assert.equal(h.videos.length, 25);
+  assert.ok(!byHandle.calls.includes(`https://www.youtube.com/channel/${CH}`));
+
+  // A channel ID that does not exist: the feed and the channel page both answer 404.
+  const gone = stub({ "feeds/videos.xml": () => ({ status: 404, body: "" }) });
+  await assert.rejects(fetchChannel(CH, { fetcher: gone.fetcher, history: true, frames: false, comments: false, imageFetcher: null }), /No YouTube channel found with the ID/);
+
+  // With the history reader off, or the history refused too, there is nothing to check: the error says why.
+  await assert.rejects(fetchChannel(CH, { fetcher, history: false, frames: false, comments: false, imageFetcher: null }), /public channel feed failed with HTTP 503/);
+  const both = stub({ "feeds/videos.xml": down, [`/channel/${CH}`]: () => ({ status: 200, body: channelPage }), "/playlist": () => ({ status: 403, body: "" }) });
+  await assert.rejects(fetchChannel(CH, { fetcher: both.fetcher, history: true, frames: false, comments: false, imageFetcher: null }), /public channel feed failed with HTTP 503.*upload history could not be read either/);
+});

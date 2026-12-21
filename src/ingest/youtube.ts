@@ -88,14 +88,31 @@ export function parseFeed(xml: string): ChannelSnapshot {
 
 async function get(fetcher: Fetcher, url: string, what: string): Promise<string> {
   const res = await fetcher(url);
-  if (!res.ok) throw new Error(`${what} failed with HTTP ${res.status}.`);
+  if (!res.ok) throw new FeedUnavailable(`${what} failed with HTTP ${res.status}.`, res.status);
   return res.text();
+}
+
+/** YouTube's public feed did not answer. It goes down for every channel at times (HTTP 503 or 404), so the channel is then read from its pages. */
+export class FeedUnavailable extends Error {
+  readonly status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
 }
 
 function notFound(ref: ChannelRef): string {
   if (ref.videoId) return `No YouTube video found with the ID "${ref.videoId}". Check the link, or pass the channel's @handle or channel ID (UC...).`;
   if (ref.handle) return `No YouTube channel found for @${ref.handle}. Check the spelling: handles have no spaces and often no hyphens (for example @MyChannel, not @my-channel). Open youtube.com/@${ref.handle} in a browser to confirm, or pass the channel ID (UC...) or a link to one of its videos.`;
   return `No YouTube channel found at ${ref.pageUrl}. Check the link, or pass the @handle, the channel ID (UC...) or a link to one of its videos.`;
+}
+
+/** The channel's name from a public channel page, or undefined when the page does not carry it. */
+export function parseChannelTitle(html: string): string | undefined {
+  const meta = jsonAfter(html, '"channelMetadataRenderer":') as { title?: unknown } | undefined;
+  if (typeof meta?.title === "string" && meta.title) return meta.title;
+  const og = html.match(/<meta property="og:title" content="([^"]*)"/);
+  return og?.[1] ? decodeXml(og[1]) : undefined;
 }
 
 /** The channel's own description (its About text) from a public channel page, or undefined when the page does not carry it. */
@@ -127,12 +144,17 @@ async function readRefPage(ref: ChannelRef, fetcher: Fetcher): Promise<{ id: str
  * that page, so its About text comes free; for a channel ID or a video link the channel page is read only when
  * `about` is asked for. A page that is refused or unreadable leaves the About text unknown.
  */
-export async function fetchFromFeed(ref: ChannelRef, fetcher: Fetcher, opts: { about?: boolean } = {}): Promise<ChannelSnapshot> {
+export async function fetchFromFeed(ref: ChannelRef, fetcher: Fetcher, opts: { about?: boolean; withoutFeed?: boolean } = {}): Promise<ChannelSnapshot & { feedDown?: string }> {
   // A channel ID needs no lookup: the feed is read directly.
   const looked = ref.id ? undefined : await readRefPage(ref, fetcher);
   const id = ref.id ?? looked!.id;
-  const xml = await get(fetcher, `https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, "Reading the public channel feed");
-  const snapshot = parseFeed(xml);
+  let snapshot: ChannelSnapshot;
+  try {
+    snapshot = parseFeed(await get(fetcher, `https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, "Reading the public channel feed"));
+  } catch (err) {
+    if (!opts.withoutFeed || !(err instanceof FeedUnavailable)) throw err;
+    return channelWithoutFeed(ref, id, looked?.html, fetcher, err);
+  }
   let about = looked && !ref.videoId ? parseChannelAbout(looked.html) : undefined;
   if (about === undefined && opts.about) {
     try {
@@ -142,6 +164,28 @@ export async function fetchFromFeed(ref: ChannelRef, fetcher: Fetcher, opts: { a
     }
   }
   return about === undefined ? snapshot : { ...snapshot, channel: { ...snapshot.channel, about } };
+}
+
+/**
+ * The channel without its feed: name and About text from the channel page, no videos yet. The caller lists the videos
+ * from the upload history, and each sampled video's page gives its date. `feedDown` is kept so that the caller can say
+ * why nothing could be read if the history is refused too.
+ */
+async function channelWithoutFeed(ref: ChannelRef, id: string, html: string | undefined, fetcher: Fetcher, err: FeedUnavailable): Promise<ChannelSnapshot & { feedDown: string }> {
+  let page = ref.videoId ? undefined : html;
+  if (page === undefined) {
+    const res = await fetcher(`https://www.youtube.com/channel/${id}`);
+    if (res.status === 404) throw new Error(ref.id ? `No YouTube channel found with the ID ${id}. Check the ID, or pass the @handle or a link to one of its videos.` : notFound(ref));
+    page = res.ok ? await res.text() : "";
+  }
+  const about = parseChannelAbout(page);
+  return {
+    channel: { id, title: parseChannelTitle(page) ?? id, url: `https://www.youtube.com/channel/${id}`, ...(about === undefined ? {} : { about }) },
+    source: "public-pages",
+    videos: [],
+    notes: [`YouTube's public feed did not answer (HTTP ${err.status}), so the videos were listed from the channel's upload history instead.`],
+    feedDown: err.message,
+  };
 }
 
 export function parseIsoDuration(d: string): number | undefined {
@@ -264,7 +308,10 @@ export async function fetchChannel(input: string, opts: FetchOptions = {}): Prom
   // With a stand-in page fetcher (tests, adapters) the extra reads are opt-in, so that an old stub is never asked for pages it does not know.
   const wants = (flag: boolean | undefined) => flag ?? !standIn;
   // With or without a key, the whole upload history is listed (up to 2000 videos): a key must not see less of the channel (#196).
-  let snapshot = opts.apiKey ? await fetchFromApi(ref, opts.apiKey, opts.maxVideos ?? MAX_HISTORY, fetcher) : await fetchFromFeed(ref, fetcher, { about: wants(opts.about) });
+  // When YouTube's feed is down the upload history is the only list of videos, so it can stand in only when it is read (#247).
+  const listed: ChannelSnapshot & { feedDown?: string } = opts.apiKey ? await fetchFromApi(ref, opts.apiKey, opts.maxVideos ?? MAX_HISTORY, fetcher) : await fetchFromFeed(ref, fetcher, { about: wants(opts.about), withoutFeed: wants(opts.history) });
+  const { feedDown, ...rest } = listed;
+  let snapshot: ChannelSnapshot = rest;
   if (!opts.apiKey && wants(opts.history)) {
     try {
       opts.onProgress?.("Reading the upload history");
@@ -273,6 +320,7 @@ export async function fetchChannel(input: string, opts: FetchOptions = {}): Prom
       if (history.note) snapshot = { ...snapshot, notes: [...(snapshot.notes ?? []), history.note] };
     } catch (err) {
       if (!(err instanceof Refused)) throw err;
+      if (feedDown !== undefined) throw new Error(`${feedDown} The upload history could not be read either (${err.message}) Run the check again in a few minutes.`);
       snapshot = {
         ...snapshot,
         notes: [...(snapshot.notes ?? []), `The upload history could not be read (${err.message}) Only the newest videos from the public feed were checked.`],

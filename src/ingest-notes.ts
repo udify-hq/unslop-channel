@@ -65,6 +65,10 @@ function transcripts(note: string, t: Translator["t"]): string | undefined {
 
 const FORMATS: { re: RegExp; say: (m: RegExpExecArray, t: Translator["t"]) => string }[] = [
   {
+    re: /^YouTube's public feed did not answer \(HTTP (\d+)\), so the videos were listed from the channel's upload history instead\.$/,
+    say: (m, t) => t("note.feedDown", { status: m[1]! }),
+  },
+  {
     re: /^Sampled videos: (\d+) of (\d+) video pages showed YouTube's "confirm you're not a bot" check, so their dates and preview frames were not read(; their comments were)?\. YouTube shows this check to many cloud servers and VPNs, so running again from the same place rarely helps: run it from a computer on a home connection, or in the browser extension\.$/,
     say: (m, t) => `${t(m[3] ? "partial.reason.botCheckComments" : "partial.reason.botCheck", { k: m[1]!, n: m[2]! })} ${t("partial.advice.botCheck")}`,
   },
