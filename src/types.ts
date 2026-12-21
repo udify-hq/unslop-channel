@@ -113,6 +113,8 @@ export interface Video {
   publishedAt?: string;
   description?: string;
   durationSeconds?: number;
+  /** The public feed links the video as a Short (/shorts/). Used only while its length is not known. */
+  short?: boolean;
   views?: number;
   /** Narration text, supplied by the channel owner or an adapter. */
   transcript?: string;

@@ -45,7 +45,9 @@ export function sampleVideos(videos: Video[], config: Pick<Config, "recentVideos
 
 /** A Short is a video of at most maxSeconds. A video of unknown length counts as long. */
 export function formatOf(v: Video, shorts: ShortsConfig = DEFAULT_SHORTS): VideoFormat {
-  return typeof v.durationSeconds === "number" && v.durationSeconds <= shorts.maxSeconds ? "shorts" : "long";
+  // A known length decides. Without one, the feed's /shorts/ link does.
+  if (typeof v.durationSeconds === "number") return v.durationSeconds <= shorts.maxSeconds ? "shorts" : "long";
+  return v.short ? "shorts" : "long";
 }
 
 /** The videos a check looks at: every upload, or only the long ones when Shorts are not checked. */
