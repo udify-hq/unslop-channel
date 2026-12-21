@@ -31,6 +31,7 @@ Last updated: 2026-12-19. There are no dates here on purpose: items ship when th
 | 0.6.12 | Extension: the full report shows the video thumbnails (#238) and can be saved as a PDF (#240). A clean report says what each rule found, and suggestions on a clean result are optional, not "fix first" (#242) |
 | 0.6.13 | Checks without an API key keep working when YouTube's public feed is down: the videos are listed from the channel's upload history instead (#247) |
 | 0.6.14 | One Download menu for the report (.md, .json, .pdf and .html) in the extension panel and the full report, which now carries its own Markdown and JSON (#251) |
+| 0.6.15 | Extension: the full report's Download menu sits at the top right, beside EN \| VI (#255). Shorts from the public feed are no longer checked as long videos when the upload history could not be read (#257). Clearer partial-check wording, panel downloads follow the panel's language, and correct plurals (#258) |
 
 ## Now
 

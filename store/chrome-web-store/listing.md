@@ -1,12 +1,28 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.14. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.15. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.14 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.14) (`manifest.json` at the zip root). 0.6.14 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.15 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.15) (`manifest.json` at the zip root). 0.6.15 asks for no new permission.
 
-## What's new in 0.6.14
+## What's new in 0.6.15
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.15
+• The full report's Download menu is at the top right, beside EN | VI.
+• Shorts are no longer checked as long videos when YouTube's upload history could not be read.
+• Clearer notes when a check is partial, and Download .md / .json from the panel follow the panel's language.
+```
+
+```
+Có gì mới ở 0.6.15
+• Nút Tải về của báo cáo đầy đủ nằm ở góc trên bên phải, cạnh EN | VI.
+• Video Shorts không còn bị tính là video dài khi không đọc được lịch sử tải lên của YouTube.
+• Ghi chú rõ hơn khi chỉ kiểm được một phần, và nút Tải về .md / .json ở bảng bên theo đúng ngôn ngữ đang chọn.
+```
+
+### 0.6.14
 
 ```
 New in 0.6.14
