@@ -17,9 +17,10 @@ const STORED = [
   "the upload history: HTTP 403 Forbidden Only the newest videos from the public feed were read.",
 ];
 
-test("English reasons are shown exactly as stored", () => {
+test("English reasons are shown as stored, with only the stopped read's sentence closed before the next (#258)", () => {
   const { t } = translator("en");
-  for (const r of STORED) assert.equal(partialReason(r, t), r);
+  for (const r of STORED.slice(1)) assert.equal(partialReason(r, t), r);
+  assert.equal(partialReason(STORED[0]!, t), STORED[0]!.replace(") Dates", "). Dates"));
 });
 
 test("Vietnamese reports say each known reason in Vietnamese, keeping numbers and error details", () => {
@@ -51,4 +52,45 @@ test("a partial Vietnamese report has no English reason in it", () => {
   assert.doesNotMatch(md, /sampled videos|were not read/);
   const en = render(auditChannel(partial, DEFAULT_CONFIG), "md");
   assert.ok(en.includes(STORED[2]!));
+});
+
+test("a refusal already named is not repeated in brackets (#258)", () => {
+  const stored = "transcripts: 12 of 12 could not be read (2: YouTube showed a consent or verification page instead of the video page.; 10: reading stopped after YouTube refused (YouTube showed a consent or verification page instead of the video page.)).";
+  for (const lang of ["en", "vi"] as const) {
+    const s = partialReason(stored, translator(lang).t);
+    assert.equal(s.match(/consent or verification/g)?.length, 1, s);
+    assert.doesNotMatch(s, /\)\)/, s);
+  }
+});
+
+test("the error of a stopped read sits in one pair of brackets, and the sentence ends before the next (#258)", () => {
+  const stored = "sampled videos: YouTube stopped answering after 6 of 30 (YouTube answered HTTP 429.) Dates, frames and comments of the rest were not read.";
+  const en = partialReason(stored, translator("en").t);
+  assert.equal(en, "sampled videos: YouTube stopped answering after 6 of 30 (HTTP 429). Dates, frames and comments of the rest were not read.");
+  const vi = partialReason(stored, translator("vi").t);
+  assert.match(vi, /\(HTTP 429\)\./);
+  assert.doesNotMatch(vi, /YouTube answered/);
+});
+
+test("no youtube.com tab is said as such, in the report's language, not as YouTube stopping (#258)", () => {
+  const tab = "Open any youtube.com page so the extension can read the channel's history and comments.";
+  const stopped = `sampled videos: YouTube stopped answering after 0 of 15 (${tab}) Dates, frames and comments of the rest were not read.`;
+  const history = `the upload history: ${tab} Only the newest videos from the public feed were read.`;
+  for (const lang of ["en", "vi"] as const) {
+    const { t } = translator(lang);
+    const s = partialReason(stopped, t);
+    assert.doesNotMatch(s, /stopped answering|ngừng trả lời/, s);
+    assert.match(s, /youtube\.com/, s);
+    if (lang === "vi") {
+      assert.doesNotMatch(s, /Open any/, s);
+      assert.doesNotMatch(partialReason(history, t), /Open any/);
+    }
+  }
+});
+
+test("the extension's transcript refusal is said in Vietnamese too (#258)", () => {
+  const stored = "transcripts: 6 of 6 could not be read (YouTube showed a consent or verification page instead of the video; reading stopped after YouTube refused (YouTube showed a consent or verification page instead of the video)).";
+  const vi = partialReason(stored, translator("vi").t);
+  assert.doesNotMatch(vi, /YouTube showed/, vi);
+  assert.equal(partialReason(stored, translator("en").t), "transcripts: 6 of 6 could not be read (YouTube showed a consent or verification page instead of the video; the rest were not tried after that).");
 });

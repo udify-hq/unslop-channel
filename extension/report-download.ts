@@ -15,6 +15,13 @@ export interface StoredReport {
   html?: string;
   /** When the check ran, YYYY-MM-DD: the date in "Since your last check on ..." (#148). */
   checkedAt?: string;
+  /** The .md and .json files by language, so a download follows the panel's language (#258). Missing in earlier reports. */
+  files?: Record<string, { md: string; json: string }>;
+}
+
+/** The .md or .json file in the panel's language, or the English file of a report saved by an earlier version. */
+export function reportBody(stored: StoredReport, format: "md" | "json", lang: string): string {
+  return stored.files?.[lang]?.[format] ?? (format === "md" ? stored.markdown : stored.json);
 }
 
 export interface ReportFile {
@@ -50,6 +57,14 @@ export function lastReportFromStorage(all: Record<string, unknown>): StoredRepor
   if (views && typeof views === "object" && Object.values(views).every((v) => typeof v === "string")) stored.views = { ...views };
   if (typeof report.html === "string" && report.html) stored.html = report.html;
   if (typeof report.checkedAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(report.checkedAt)) stored.checkedAt = report.checkedAt;
+  const files = report.files;
+  if (files && typeof files === "object") {
+    const kept: Record<string, { md: string; json: string }> = {};
+    for (const [lang, f] of Object.entries(files)) {
+      if (f && typeof f === "object" && typeof f.md === "string" && typeof f.json === "string") kept[lang] = { md: f.md, json: f.json };
+    }
+    if (Object.keys(kept).length) stored.files = kept;
+  }
   return stored;
 }
 

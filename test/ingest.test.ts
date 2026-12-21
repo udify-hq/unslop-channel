@@ -42,6 +42,24 @@ test("the public feed is parsed without a key", () => {
   assert.match(s.videos[0]!.description!, /Sources:/);
 });
 
+test("a Short in the public feed is known as a Short even without its length", () => {
+  // The feed gives no lengths. When the upload history cannot be read, the feed's /shorts/ link is the only sign.
+  const feed = FEED.replace(
+    "</feed>",
+    ` <entry>
+  <yt:videoId>shortvideo1</yt:videoId>
+  <title>Could You Have Two Hearts?</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/shortvideo1"/>
+  <published>2026-08-04T15:00:00+00:00</published>
+  <media:group><media:description>#shorts</media:description></media:group>
+ </entry>
+</feed>`,
+  ).replace("<published>2026-08-03", '<link rel="alternate" href="https://www.youtube.com/watch?v=abcdefghijk"/>\n  <published>2026-08-03');
+  const s = parseFeed(feed);
+  assert.equal(s.videos[0]!.short, undefined);
+  assert.equal(s.videos[1]!.short, true);
+});
+
 test("no-key mode reads only the feed; key mode reads only the official API", async () => {
   const seen: string[] = [];
   const feedFetcher = async (url: string) => (seen.push(url), { ok: true, status: 200, text: async () => FEED });

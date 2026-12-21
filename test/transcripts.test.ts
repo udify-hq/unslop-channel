@@ -85,7 +85,7 @@ test("when nothing can be read the script check says not measured, with the reas
   const report = auditChannel(noChrome);
   const scripts = report.signals.find((s) => s.id === "script-repetition")!;
   assert.equal(scripts.verdict, "Not measured");
-  assert.match(scripts.summary, /not measured: 0 usable transcript\(s\) were found.*6 could not be read.*not a "No flags"/);
+  assert.match(scripts.summary, /not measured: 0 usable transcripts were found.*6 could not be read.*not a "No flags"/);
   assert.ok(report.limits.some((l) => /Script repetition was not measured/.test(l)));
 
   // The browser route turned off: nothing is started.
@@ -290,7 +290,7 @@ test("transcripts too short to compare are counted apart, so the not-measured li
   snap.videos = snap.videos.map((v, i) => (i === 0 ? { ...v, transcript: script(0), transcriptSource: "captions" as const } : i < 3 ? { ...v, transcript: short, transcriptSource: "captions" as const } : { ...v, transcriptStatus: "no-captions" as const }));
   const scripts = auditChannel(snap).signals.find((s) => s.id === "script-repetition")!;
   assert.equal(scripts.verdict, "Not measured");
-  assert.match(scripts.summary, /not measured: 1 usable transcript\(s\) were found and at least 2 are needed\. 2 more were too short to compare \(under 50 words\)\./);
+  assert.match(scripts.summary, /not measured: 1 usable transcript was found and at least 2 are needed\. 2 more were too short to compare \(under 50 words\)\./);
   assert.doesNotMatch(scripts.summary, /3 usable/);
 });
 

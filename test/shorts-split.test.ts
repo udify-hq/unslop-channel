@@ -156,3 +156,11 @@ test("a channel of only Shorts has nothing to check and says why", () => {
   assert.equal(r.overall.notEnough, "few-videos");
   assert.ok(r.limits.some((l) => /Shorts are not checked: 30 Shorts/.test(l)));
 });
+
+test("a Short known only from the feed link is left out like any other Short", () => {
+  // No length (the upload history was not read), but the feed linked it as /shorts/.
+  assert.equal(formatOf({ id: "s1", title: "Short", short: true }), "shorts");
+  // A known length wins over the link.
+  assert.equal(formatOf({ id: "s2", title: "Long", short: true, durationSeconds: 600 }), "long");
+  assert.equal(formatOf({ id: "s3", title: "Unknown" }), "long");
+});

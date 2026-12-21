@@ -7,8 +7,10 @@
 import { Refused, type PageResponse } from "../src/ingest/pages.ts";
 import type { ExtensionApi } from "./browser.ts";
 import { RELAY_TYPE, type RelayAnswer } from "./page-relay-core.ts";
+import { NO_YOUTUBE_TAB } from "../src/partial-reasons.ts";
 
-export const NO_YOUTUBE_TAB = "Open any youtube.com page so the extension can read the channel's history and comments.";
+// The report recognises this sentence in its partial-check reasons, so it lives with them.
+export { NO_YOUTUBE_TAB };
 export const TAB_REQUEST_FAILED = "The YouTube tab could not send the request (network error).";
 export const RELOAD_YOUTUBE_TAB = "Reload the YouTube tab once, then check again.";
 

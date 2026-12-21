@@ -10,7 +10,7 @@ import { activeTabAvatar } from "./channel-avatar-core.ts";
 import { activeTabUrl, extensionApi, onActiveTabChange, openOptionsPage, runtimeUrl, transcriptWay } from "./browser.ts";
 import { extractChannelRef, isYouTubePageUrl } from "./channel-ref.ts";
 import { panelFetchOptions, panelImageFetcher } from "./check-options.ts";
-import { downloadText, LAST_REPORT_KEY, lastReportFromStorage, reportFile, type StoredReport } from "./report-download.ts";
+import { downloadText, LAST_REPORT_KEY, lastReportFromStorage, reportBody, reportFile, type StoredReport } from "./report-download.ts";
 import { cacheStorageKey, cacheWriter, clearExtensionData, fillCacheMap, memoryCache } from "./storage-cache.ts";
 import { runGuard } from "./run-guard.ts";
 import { openTabReader, tabTranscriptOptions, transcriptNote } from "./transcript-tab.ts";
@@ -260,8 +260,7 @@ function boot(): void {
       download.open = false;
       if (!current) return;
       const format = item.dataset.dl;
-      if (format === "md") downloadText(reportFile(current.ref, "md", current.markdown));
-      else if (format === "json") downloadText(reportFile(current.ref, "json", current.json));
+      if (format === "md" || format === "json") downloadText(reportFile(current.ref, format, reportBody(current, format, lang)));
       else if (format === "pdf") openReport(true);
       else if (format === "html" && current.html) downloadText(reportFile(current.ref, "html", current.html));
     });
@@ -351,6 +350,7 @@ function boot(): void {
         json: render(report, "json"),
         views: resultViews(report, since),
         html: render(report, "html", lang, { thumbnails }),
+        files: Object.fromEntries(LANGS.map((l) => [l, { md: render(report, "md", l), json: render(report, "json", l) }])),
         checkedAt: new Date().toISOString().slice(0, 10),
       };
       if (!current()) {

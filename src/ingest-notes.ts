@@ -15,17 +15,26 @@ export function whyText(why: string, t: Translator["t"]): string {
     "the transcript is too short to be a script": "why.tooShort",
     "no transcript came back": "why.noneBack",
     "YouTube serves these captions only to a browser, and the browser route is turned off": "why.browserOff",
+    // The extension's transcript tab (extension/transcript-tab.ts TAB_REFUSAL).
+    "YouTube showed a consent or verification page instead of the video": "why.tabRefused",
   };
   return known[why] ? t(known[why]!) : why;
 }
 
 /** "5: reason; 7: reason" or "reason; reason", with each reason translated. */
 export function whyList(list: string, t: Translator["t"]): string {
-  return list
-    .split("; ")
-    .map((part) => {
-      const m = /^(\d+): (.*)$/.exec(part);
-      return m ? `${m[1]}: ${whyText(m[2]!, t)}` : whyText(part, t);
+  const parts = list.split("; ").map((part) => {
+    const m = /^(\d+): (.*)$/.exec(part);
+    return m ? { n: m[1], why: m[2]! } : { why: part };
+  });
+  // "reading stopped after YouTube refused (X)" next to X itself says X twice: the refusal is already named (#258).
+  const bare = (s: string) => s.trim().replace(/\.$/, "");
+  const named = new Set(parts.map((p) => bare(p.why)));
+  return parts
+    .map(({ n, why }) => {
+      const refused = /^reading stopped after YouTube refused \((.*)\)$/.exec(why);
+      const text = refused && named.has(bare(refused[1]!)) ? t("why.refusedSame") : whyText(why, t);
+      return n ? `${n}: ${text}` : text;
     })
     .join("; ");
 }
