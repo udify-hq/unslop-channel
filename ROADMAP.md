@@ -29,6 +29,7 @@ Last updated: 2026-12-19. There are no dates here on purpose: items ship when th
 | 0.6.10 | Videos to look at first: each report lists up to 5 videos the findings point at most, what each one shows and what to do, with a note that YouTube does not say which videos it looked at (#203). The reason a check is partial is given in the report's language (#210), and the extension panel's buttons follow the panel language (#217). A fix no longer says to run again with transcripts when the scripts were already compared (#220). With an API key the whole upload history is read (#196); a channel with no public uploads gives Not enough data (#198); a dropped connection says "could not reach YouTube" (#194); the bot check says where to run (#190); a slow transcript answer is no longer missed (#200) |
 | 0.6.11 | Clearer reports: the fix for missing sources lists the videos without them (#224); a lone weak note asks to check the videos first instead of rewriting titles (#228); a partial check gives its advice once (#230, #234); the About page limit is shown only when it was not read (#226); Vietnamese reports translate the read notes and transcript failure reasons (#232) |
 | 0.6.12 | Extension: the full report shows the video thumbnails (#238) and can be saved as a PDF (#240). A clean report says what each rule found, and suggestions on a clean result are optional, not "fix first" (#242) |
+| 0.6.13 | Checks without an API key keep working when YouTube's public feed is down: the videos are listed from the channel's upload history instead (#247) |
 
 ## Now
 
