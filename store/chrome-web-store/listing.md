@@ -1,12 +1,24 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.12. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.13. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.12 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.12) (`manifest.json` at the zip root). 0.6.12 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.13 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.13) (`manifest.json` at the zip root). 0.6.13 asks for no new permission.
 
-## What's new in 0.6.12
+## What's new in 0.6.13
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.13
+• Checks keep working when YouTube's public channel feed is down (it was answering "HTTP 503" for every channel). The videos are listed from the channel's upload history instead.
+```
+
+```
+Có gì mới ở 0.6.13
+• Vẫn kiểm tra được khi nguồn tin (feed) công khai của YouTube bị sập (lỗi "HTTP 503" với mọi kênh). Danh sách video được lấy từ lịch sử tải lên của kênh.
+```
+
+### 0.6.12
 
 ```
 New in 0.6.12
