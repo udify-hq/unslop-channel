@@ -15,6 +15,7 @@ const NOTES = [
   "Sampled videos: 30 of 30 video pages showed YouTube's \"confirm you're not a bot\" check, so their dates and preview frames were not read; their comments were. YouTube shows this check to many cloud servers and VPNs, so running again from the same place rarely helps: run it from a computer on a home connection, or in the browser extension.",
   "Sampled videos: 2 of 10 video pages could not be loaded (the request failed before YouTube answered). Their dates, frames and comments were not read. Nothing was retried.",
   "Preview frames of 3 videos came from this machine's cache; run with --no-cache to read them again.",
+  "YouTube's public feed did not answer (HTTP 503), so the videos were listed from the channel's upload history and the newest videos' dates were read from their own pages.",
   "Comments of 1 video came from this machine's cache (read within the last 7 days); run with --no-cache to read them again.",
 ];
 
