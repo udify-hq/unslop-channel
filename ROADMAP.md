@@ -30,6 +30,7 @@ Last updated: 2026-12-19. There are no dates here on purpose: items ship when th
 | 0.6.11 | Clearer reports: the fix for missing sources lists the videos without them (#224); a lone weak note asks to check the videos first instead of rewriting titles (#228); a partial check gives its advice once (#230, #234); the About page limit is shown only when it was not read (#226); Vietnamese reports translate the read notes and transcript failure reasons (#232) |
 | 0.6.12 | Extension: the full report shows the video thumbnails (#238) and can be saved as a PDF (#240). A clean report says what each rule found, and suggestions on a clean result are optional, not "fix first" (#242) |
 | 0.6.13 | Checks without an API key keep working when YouTube's public feed is down: the videos are listed from the channel's upload history instead (#247) |
+| 0.6.14 | One Download menu for the report (.md, .json, .pdf and .html) in the extension panel and the full report, which now carries its own Markdown and JSON (#251) |
 
 ## Now
 
