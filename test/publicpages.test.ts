@@ -500,6 +500,10 @@ test("when YouTube's public feed is down, the channel is read from its page and 
   assert.equal(h.videos.length, 25);
   assert.ok(!byHandle.calls.includes(`https://www.youtube.com/channel/${CH}`));
 
+  // A channel ID that does not exist: the feed and the channel page both answer 404.
+  const gone = stub({ "feeds/videos.xml": () => ({ status: 404, body: "" }) });
+  await assert.rejects(fetchChannel(CH, { fetcher: gone.fetcher, history: true, frames: false, comments: false, imageFetcher: null }), /No YouTube channel found with the ID/);
+
   // With the history reader off, or the history refused too, there is nothing to check: the error says why.
   await assert.rejects(fetchChannel(CH, { fetcher, history: false, frames: false, comments: false, imageFetcher: null }), /public channel feed failed with HTTP 503/);
   const both = stub({ "feeds/videos.xml": down, [`/channel/${CH}`]: () => ({ status: 200, body: channelPage }), "/playlist": () => ({ status: 403, body: "" }) });

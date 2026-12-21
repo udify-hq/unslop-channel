@@ -183,7 +183,7 @@ async function channelWithoutFeed(ref: ChannelRef, id: string, html: string | un
     channel: { id, title: parseChannelTitle(page) ?? id, url: `https://www.youtube.com/channel/${id}`, ...(about === undefined ? {} : { about }) },
     source: "public-pages",
     videos: [],
-    notes: [`YouTube's public feed did not answer (HTTP ${err.status}), so the videos were listed from the channel's upload history and the newest videos' dates were read from their own pages.`],
+    notes: [`YouTube's public feed did not answer (HTTP ${err.status}), so the videos were listed from the channel's upload history instead.`],
     feedDown: err.message,
   };
 }

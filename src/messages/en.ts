@@ -234,7 +234,7 @@ export const en = {
   "note.tr.session": "(if you are signed in to YouTube, these videos may show up in your watch history, as any video you open does)",
   "note.tr.hintExtension": "Run the check again later, or check the channel with the command line tool and your own transcript files.",
   "note.notRetried": "Nothing was retried.",
-  "note.feedDown": "YouTube's public feed did not answer (HTTP {status}), so the videos were listed from the channel's upload history and the newest videos' dates were read from their own pages.",
+  "note.feedDown": "YouTube's public feed did not answer (HTTP {status}), so the videos were listed from the channel's upload history instead.",
   "note.framesCache": "Preview frames of {n} videos came from this machine's cache; run with --no-cache to read them again.",
   "note.commentsCache": "Comments of {n} videos came from this machine's cache (read within the last {days} days); run with --no-cache to read them again.",
   "report.fixFirst": "Fix these first",
