@@ -4,7 +4,7 @@
  * has no extension APIs and a unique origin, so that script cannot reach the extension or its storage.
  */
 import { extensionApi } from "./browser.ts";
-import { LAST_REPORT_KEY, lastReportFromStorage } from "./report-download.ts";
+import { LAST_REPORT_KEY, lastReportFromStorage, reportFile } from "./report-download.ts";
 import { OPEN_PAUSE_MS, composeUrl } from "../src/share-targets.ts";
 import { anchorSave, clipboardImage, copyText, frameAsk, openTab, postTo, textareaCopy } from "./report-share.ts";
 
@@ -23,7 +23,21 @@ window.addEventListener("message", (event) => {
     reply("pending");
     const env = { navigator, save: anchorSave(document), legacyCopy: textareaCopy(document) };
     if ("copy" in ask) void copyText(ask.copy, env).then((ok) => reply(ok ? "copied" : "failed"));
-    else if ("open" in ask) reply(openTab(window)(composeUrl(ask.open.net, ask.open.text)) ? "opened" : "blocked");
+    else if ("save" in ask) {
+      // The Download menu: the file is named from the stored report, and .html is the stored report itself.
+      const { save } = ask;
+      void stored.then((report) => {
+        const body = save.format === "html" ? report?.html : save.body;
+        if (!report || !body) return reply("failed");
+        const file = reportFile(report.ref, save.format, body);
+        try {
+          env.save(new Blob([file.body], { type: file.mime }), file.filename);
+          reply("saved");
+        } catch {
+          reply("failed");
+        }
+      });
+    } else if ("open" in ask) reply(openTab(window)(composeUrl(ask.open.net, ask.open.text)) ? "opened" : "blocked");
     else {
       const { net, png, text, filename } = ask.post;
       void postTo(net, png, text, filename, { save: env.save, copyImage: clipboardImage(document, navigator), pause: () => new Promise((r) => setTimeout(r, OPEN_PAUSE_MS)), open: openTab(window) }).then(reply);

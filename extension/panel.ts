@@ -58,9 +58,7 @@ function boot(): void {
   const checkBtn = document.getElementById("check-btn");
   const optionsBtn = document.getElementById("options-btn");
   const reportDiv = document.getElementById("report");
-  const downloadMd = document.getElementById("download-md");
-  const downloadJson = document.getElementById("download-json");
-  const downloadPdf = document.getElementById("download-pdf");
+  const download = document.getElementById("download");
   const openFull = document.getElementById("open-full");
   const clearBtn = document.getElementById("clear-data");
   const channelCard = document.getElementById("channel-card");
@@ -79,9 +77,7 @@ function boot(): void {
     !(checkBtn instanceof HTMLButtonElement) ||
     !(optionsBtn instanceof HTMLButtonElement) ||
     !reportDiv ||
-    !(downloadMd instanceof HTMLButtonElement) ||
-    !(downloadJson instanceof HTMLButtonElement) ||
-    !(downloadPdf instanceof HTMLButtonElement) ||
+    !(download instanceof HTMLDetailsElement) ||
     !(openFull instanceof HTMLButtonElement) ||
     !(clearBtn instanceof HTMLButtonElement)
   ) {
@@ -183,10 +179,10 @@ function boot(): void {
       reportDiv.textContent = "";
       reportText.textContent = stored.markdown;
     }
-    downloadMd.disabled = false;
-    downloadJson.disabled = false;
+    download.hidden = false;
     openFull.disabled = !stored.html;
-    downloadPdf.disabled = !stored.html;
+    // .pdf and .html come from the full report, which reports saved by an earlier version do not have.
+    download.querySelectorAll<HTMLButtonElement>('[data-dl="pdf"], [data-dl="html"]').forEach((b) => (b.disabled = !stored.html));
   };
 
   reportDiv.addEventListener("click", (event) => {
@@ -210,9 +206,8 @@ function boot(): void {
     current = undefined;
     reportDiv.textContent = "";
     reportText.textContent = "";
-    downloadMd.disabled = true;
-    downloadJson.disabled = true;
-    downloadPdf.disabled = true;
+    download.open = false;
+    download.hidden = true;
     openFull.disabled = true;
   };
 
@@ -242,16 +237,6 @@ function boot(): void {
     });
   });
 
-  downloadMd.addEventListener("click", () => {
-    if (!current) return;
-    downloadText(reportFile(current.ref, "md", current.markdown));
-  });
-
-  downloadJson.addEventListener("click", () => {
-    if (!current) return;
-    downloadText(reportFile(current.ref, "json", current.json));
-  });
-
   // Chrome and Edge show the full report in a tab, inside a sandboxed frame where its own script may run.
   // Firefox has no sandboxed extension pages, so there the report is saved as an .html file to open.
   // ".pdf" opens the same tab and starts the browser's print window, where "Save as PDF" is a printer.
@@ -268,7 +253,27 @@ function boot(): void {
     setStatus(t(print ? "panel.ui.savedHtmlPdf" : "panel.ui.savedHtml"), "");
   };
   openFull.addEventListener("click", () => openReport(false));
-  downloadPdf.addEventListener("click", () => openReport(true));
+
+  // One Download menu: .md and .json as the CLI writes them, .pdf through the print window, .html the full report.
+  download.querySelectorAll<HTMLButtonElement>("[data-dl]").forEach((item) => {
+    item.addEventListener("click", () => {
+      download.open = false;
+      if (!current) return;
+      const format = item.dataset.dl;
+      if (format === "md") downloadText(reportFile(current.ref, "md", current.markdown));
+      else if (format === "json") downloadText(reportFile(current.ref, "json", current.json));
+      else if (format === "pdf") openReport(true);
+      else if (format === "html" && current.html) downloadText(reportFile(current.ref, "html", current.html));
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (download.open && !download.contains(event.target as Node)) download.open = false;
+  });
+  download.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !download.open) return;
+    download.open = false;
+    download.querySelector("summary")?.focus();
+  });
 
   clearBtn.addEventListener("click", () => {
     if (!confirm(t("panel.ui.clearConfirm"))) return;

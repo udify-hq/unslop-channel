@@ -90,6 +90,16 @@ test("the extension page takes only a well-formed ask from the report frame", ()
   assert.equal(frameAsk("x"), undefined);
 });
 
+test("the report's Download menu may ask the extension to save .md, .json or .html, never another kind or name", () => {
+  assert.deepEqual(frameAsk({ unslopAsk: "4", save: { format: "md", body: "# x" } }), { id: "4", save: { format: "md", body: "# x" } });
+  assert.deepEqual(frameAsk({ unslopAsk: "4", save: { format: "json", body: "{}", filename: "../../evil.exe" } }), { id: "4", save: { format: "json", body: "{}" } });
+  // .html saves the stored report, so the frame's own body is dropped.
+  assert.deepEqual(frameAsk({ unslopAsk: "4", save: { format: "html", body: "<script>evil</script>" } }), { id: "4", save: { format: "html" } });
+  assert.equal(frameAsk({ unslopAsk: "4", save: { format: "exe", body: "x" } }), undefined);
+  assert.equal(frameAsk({ unslopAsk: "4", save: { format: "md" } }), undefined);
+  assert.equal(frameAsk({ unslopAsk: "4", save: { format: "md", body: "x".repeat(8 * 1024 * 1024 + 1) } }), undefined);
+});
+
 test("when the clipboard API refuses (the press was in the frame), the copy goes through a focused text box", async () => {
   const { env: e } = env({ clip: false });
   const copied: string[] = [];

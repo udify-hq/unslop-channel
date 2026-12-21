@@ -58,8 +58,8 @@ test("report data embedded in the page cannot close its script block", () => {
   const s = snap("templated-channel.json");
   const r = auditChannel({ ...s, channel: { ...s.channel, title: "</script><script>alert(1)</script>" } });
   const html = renderChannelHtml(r);
-  // Two script blocks per language copy (#98): the data and the page script.
-  assert.equal(html.split("</script>").length - 1, 2 * LANGS.length);
+  // Three script blocks per language copy (#98): the data, the Download menu's files and the page script.
+  assert.equal(html.split("</script>").length - 1, 3 * LANGS.length);
   assert.match(html, /&lt;\/script&gt;/);
 });
 

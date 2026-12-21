@@ -135,6 +135,16 @@
     .lk { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-weight: 600; }
     .lk:hover { background: var(--soft); }
     .lk:disabled { display: none; }
+    .dl { position: relative; }
+    .dl > summary { display: inline-flex; align-items: center; gap: 7px; list-style: none; cursor: pointer; }
+    .dl > summary::-webkit-details-marker { display: none; }
+    .dl > summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
+    .dl[open] > summary { background: var(--soft); }
+    .dl .menu { position: absolute; z-index: 5; bottom: calc(100% + 6px); right: 0; min-width: 230px; padding: 5px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+    .dl .menu button { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 8px; align-items: baseline; width: 100%; padding: 8px 10px; border: 0; border-radius: 7px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .dl .menu button:hover, .dl .menu button:focus-visible { background: var(--soft); }
+    .dl .menu button:disabled { display: none; }
+    .dl .menu small { color: var(--mut); font-size: 12px; }
     .text-btn { border: 0; background: none; padding: 6px 4px; color: var(--mut); }
     .text-btn:hover { color: var(--h); }
   </style>
@@ -170,9 +180,15 @@
   </main>
   <footer class="ft">
     <button id="open-full" class="lk" type="button" disabled data-i18n="html.openFull">Open full report</button>
-    <button id="download-md" class="lk" type="button" title="Download Markdown" data-i18n-title="panel.ui.downloadMd" disabled>.md</button>
-    <button id="download-json" class="lk" type="button" title="Download JSON" data-i18n-title="panel.ui.downloadJson" disabled>.json</button>
-    <button id="download-pdf" class="lk" type="button" title="Save as PDF" data-i18n-title="panel.ui.downloadPdf" disabled>.pdf</button>
+    <details id="download" class="dl" hidden>
+      <summary class="lk" title="Download the report as .md, .json, .pdf or .html" data-i18n-title="panel.ui.download"><span data-i18n="html.download">Download</span></summary>
+      <div class="menu" role="menu">
+        <button type="button" role="menuitem" data-dl="md"><b>.md</b><small data-i18n="html.dl.md">Markdown text</small></button>
+        <button type="button" role="menuitem" data-dl="json"><b>.json</b><small data-i18n="html.dl.json">Data for tools and agents</small></button>
+        <button type="button" role="menuitem" data-dl="pdf"><b>.pdf</b><small data-i18n="html.print">Print or save as PDF</small></button>
+        <button type="button" role="menuitem" data-dl="html"><b>.html</b><small data-i18n="html.dl.html">This report as a web page</small></button>
+      </div>
+    </details>
     <span class="sp"></span>
     <button id="clear-data" class="text-btn" type="button" data-i18n="panel.ui.clearData">Clear data</button>
   </footer>
