@@ -1,12 +1,28 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.11. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.12. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.11 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.11) (`manifest.json` at the zip root). 0.6.11 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.12 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.12) (`manifest.json` at the zip root). 0.6.12 asks for no new permission.
 
-## What's new in 0.6.11
+## What's new in 0.6.12
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.12
+• The full report now shows each video's thumbnail.
+• Save the full report as a PDF.
+• A clean result says what each rule found, and suggestions on it are optional, not "fix first".
+```
+
+```
+Có gì mới ở 0.6.12
+• Báo cáo đầy đủ giờ hiện ảnh thu nhỏ của từng video.
+• Lưu báo cáo đầy đủ thành file PDF.
+• Kết quả sạch nói rõ mỗi quy tắc tìm thấy gì, và các gợi ý chỉ là nên làm thêm, không phải "sửa trước".
+```
+
+### 0.6.11
 
 ```
 New in 0.6.11
@@ -138,10 +154,11 @@ How it works
 • The panel answers first, in plain words: whether the channel needs fixing, and what to fix first.
 • Each rule gets one status, such as "High risk · Fix first", "Low risk · Worth fixing" or "Not checked · Try again". A check that is still new says so.
 • Every finding names the videos behind it, with a plain-language fix.
-• Switch the result between English and Vietnamese. Download it as Markdown or JSON, or open the full report in a tab.
+• "Videos to look at first" lists up to 5 videos the findings point at most, what each one shows and what to do. YouTube does not say which videos it looked at; this list is where Unslop's measured signals point.
+• Switch the result between English and Vietnamese. Download it as Markdown, JSON or PDF, or open the full report in a tab.
 
 What it checks
-Title templating, look-alike thumbnails, script repetition, mass-production patterns (upload bursts, missing descriptions), expert personas on sensitive topics, and signs of real human work. Results are computed by code, not by an AI model, and are the same as the open-source command line tool for the same data.
+Title templating, look-alike thumbnails, reused shots, mostly-still videos, script repetition, mass-production patterns (upload bursts, missing descriptions), expert personas on sensitive topics, viewer complaints, and signs of real human work. Results are computed by code, not by an AI model, and are the same as the open-source command line tool for the same data.
 
 Private by design
 • No account, no server, no telemetry. Nothing is uploaded to the developer.
