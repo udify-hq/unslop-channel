@@ -1,6 +1,7 @@
 import type { Config } from "../config.ts";
 import type { Evidence, CheckResult, Video } from "../types.ts";
 import { round } from "../text.ts";
+import type { Genre } from "../genre.ts";
 
 import { tr, type MsgKey } from "../i18n.ts";
 
@@ -35,7 +36,7 @@ export function sensitiveTopicsIn(text: string): string[] {
  * On a story channel the transcript is characters' dialogue ("my clients" said by a lawyer in the plot),
  * so expert wording is looked for in the title and description only (#261).
  */
-export function checkPersona(videos: Video[], config: Config, genre?: string): CheckResult {
+export function checkPersona(videos: Video[], config: Config, genre?: Genre | "unknown"): CheckResult {
   const { t } = tr(config);
   const base = {
     id: SENSITIVE_PERSONA_ID,
