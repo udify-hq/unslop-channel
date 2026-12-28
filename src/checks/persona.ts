@@ -32,8 +32,10 @@ export function sensitiveTopicsIn(text: string): string[] {
  * Hard rule: an AI presenter must not pose as a professional on health, legal,
  * financial or political topics. The engine can only see the wording; whether
  * the presenter is a real, credentialed person is a judgment item.
+ * On a story channel the transcript is characters' dialogue ("my clients" said by a lawyer in the plot),
+ * so expert wording is looked for in the title and description only (#261).
  */
-export function checkPersona(videos: Video[], config: Config): CheckResult {
+export function checkPersona(videos: Video[], config: Config, genre?: string): CheckResult {
   const { t } = tr(config);
   const base = {
     id: SENSITIVE_PERSONA_ID,
@@ -54,7 +56,7 @@ export function checkPersona(videos: Video[], config: Config): CheckResult {
     const topics = sensitiveTopicsIn(text);
     if (topics.length) sensitive++;
     for (const k of topics) seen.set(k, (seen.get(k) ?? 0) + 1);
-    const claim = text.match(EXPERT_CLAIM);
+    const claim = (genre === "story" ? `${v.title}\n${v.description ?? ""}` : text).match(EXPERT_CLAIM);
     if (topics.length && claim) {
       hits++;
       const hit = { ref: v.id, label: v.title, detail: t("persona.detail", { topics: topics.map((k) => t(`persona.topic.${k}` as MsgKey)).join(", "), wording: claim[0].trim() }) };
