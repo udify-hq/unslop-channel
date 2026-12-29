@@ -126,7 +126,7 @@ function checkPart(snapshot: ChannelSnapshot, videos: Video[], sample: Sample, c
   const thumbnails = checkThumbnails(recent, config, scripts.level === "skipped" ? undefined : scripts.level);
   const genre = detectGenre(recent, config.channel.genre, config.lang);
   const footage = creditHint(checkFootage(recent, config), recent, genre.genre, config.lang);
-  const signals: CheckResult[] = [titles, thumbnails, footage, checkStills(recent, config, genre.genre), scripts, checkProduction(recent, config), checkPersona(recent, config), checkComments(recent, config), checkHumanSignals(scoped, config, genre)].map((s) => capUncalibrated(s, t)).map((s) => ({ ...s, verdict: verdictOf(s.level), ...(severityOf(s.level) ? { severity: severityOf(s.level) } : {}), ...(CALIBRATION[s.id] ? { calibration: CALIBRATION[s.id]!.label } : {}) }));
+  const signals: CheckResult[] = [titles, thumbnails, footage, checkStills(recent, config, genre.genre), scripts, checkProduction(recent, config), checkPersona(recent, config, genre.genre), checkComments(recent, config), checkHumanSignals(scoped, config, genre)].map((s) => capUncalibrated(s, t)).map((s) => ({ ...s, verdict: verdictOf(s.level), ...(severityOf(s.level) ? { severity: severityOf(s.level) } : {}), ...(CALIBRATION[s.id] ? { calibration: CALIBRATION[s.id]!.label } : {}) }));
 
   // A hint in the title finding, never a result: code cannot tell whether a video keeps its promise.
   const promises = recent.filter((v) => STRONG_PROMISE.test(v.title));
