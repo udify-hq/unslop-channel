@@ -1,12 +1,24 @@
 # Chrome Web Store listing: Unslop Channel Check
 
-Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.15. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
+Everything to paste into the Chrome Web Store Developer Dashboard for version 0.6.16. The images in this folder are made from the built extension by `scripts/store-shots.mjs`; the reports in them come from the two fictional example channels in `examples/channels/`.
 
-Package to upload: `unslop-channel-chromium.zip` from the [v0.6.15 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.15) (`manifest.json` at the zip root). 0.6.15 asks for no new permission.
+Package to upload: `unslop-channel-chromium.zip` from the [v0.6.16 release](https://github.com/udify-hq/unslop-channel/releases/tag/v0.6.16) (`manifest.json` at the zip root). 0.6.16 asks for no new permission.
 
-## What's new in 0.6.15
+## What's new in 0.6.16
 
 The store has no release-notes field; paste this at the top of the description for a few weeks if you want users to see it.
+
+```
+New in 0.6.16
+• Drama and story channels are no longer flagged as "posing as an expert" because a character in the story is a lawyer or a doctor.
+```
+
+```
+Có gì mới ở 0.6.16
+• Kênh phim truyện, kể chuyện không còn bị báo "tự nhận là chuyên gia" chỉ vì một nhân vật trong truyện là luật sư hay bác sĩ.
+```
+
+### 0.6.15
 
 ```
 New in 0.6.15
