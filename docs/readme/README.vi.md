@@ -2,7 +2,7 @@
 
 [English](../../README.md)
 
-[![Available in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/eahlahhpecnhpkpndoepdiffhmiondaj?style=flat-square&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) [![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udify-hq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udify-hq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](../../LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
+[![Available in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/eahlahhpecnhpkpndoepdiffhmiondaj?style=flat-square&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) [![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udifyhq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udifyhq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](../../LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
 
 **Biết ngay video nào có thể khiến kênh YouTube của bạn bị tắt kiếm tiền, và nên sửa gì trước.**
 
@@ -10,7 +10,7 @@ Công cụ kiểm tra miễn phí cho kênh faceless và kênh có dùng AI. M�
 
 **[➜ Thêm vào Chrome, miễn phí](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)** · Dùng được cả trên Edge · [Firefox](../extension.md#firefox)
 
-[![Unslop kiểm tra một kênh hư cấu: bấm Kiểm tra kênh này trên trang kênh, side panel hiện Cần sửa, Sửa trước: Kịch bản lặp lại, cùng hai video dùng chung kịch bản](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/demo.vi.gif)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)
+[![Unslop kiểm tra một kênh hư cấu: bấm Kiểm tra kênh này trên trang kênh, side panel hiện Cần sửa, Sửa trước: Kịch bản lặp lại, cùng hai video dùng chung kịch bản](https://raw.githubusercontent.com/udifyhq/unslop-channel/main/assets/demo.vi.gif)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)
 
 ## YouTube không cấm AI. YouTube tắt kiếm tiền vì nội dung lặp lại, và không nói video nào.
 
@@ -27,7 +27,7 @@ Unslop nói cho bạn biết. Nó đối chiếu kênh của bạn với chính 
 - **Kiểm tra video tiếp theo trước khi đăng.** Đưa vào một kịch bản hay bản nháp để xem nó có lặp lại video cũ của bạn hoặc của đối thủ không (qua AI agent hoặc dòng lệnh).
 - **Tiếng Việt hoặc tiếng Anh,** kết quả như nhau ở cả hai.
 
-![Ba side panel của Unslop bằng tiếng Việt: Cần sửa trên một kênh hư cấu dùng khuôn mẫu, Chưa thấy lỗi trên một kênh hư cấu làm nội dung riêng, và kết quả Cần sửa ở chế độ tối](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-states.vi.png)
+![Ba side panel của Unslop bằng tiếng Việt: Cần sửa trên một kênh hư cấu dùng khuôn mẫu, Chưa thấy lỗi trên một kênh hư cấu làm nội dung riêng, và kết quả Cần sửa ở chế độ tối](https://raw.githubusercontent.com/udifyhq/unslop-channel/main/assets/extension-states.vi.png)
 
 ## Bắt đầu trong 30 giây
 
@@ -36,7 +36,7 @@ Unslop nói cho bạn biết. Nó đối chiếu kênh của bạn với chính 
 **2. Nhờ AI agent** (nếu bạn dùng Claude Code, Codex hay Cursor). Dán câu này vào Claude Code, Codex, Cursor hoặc agent bất kỳ:
 
 ```text
-Install the channel-check and video-gate skills from https://github.com/udify-hq/unslop-channel, then check my channel @yourchannel and reply in Vietnamese.
+Install the channel-check and video-gate skills from https://github.com/udifyhq/unslop-channel, then check my channel @yourchannel and reply in Vietnamese.
 ```
 
 **3. Trong terminal** (cho developer). Một lệnh, báo cáo tự mở trong trình duyệt:
@@ -128,14 +128,14 @@ Không. Mọi gợi ý sửa đều thêm giá trị thật: một nguồn, mộ
 Claude Code:
 
 ```text
-/plugin marketplace add udify-hq/unslop-channel
+/plugin marketplace add udifyhq/unslop-channel
 /plugin install unslop-channel@unslop
 ```
 
 Agent đọc được Agent Skills (Codex, Grok, Cursor, Gemini CLI và các agent khác):
 
 ```bash
-npx skills@latest add udify-hq/unslop-channel
+npx skills@latest add udifyhq/unslop-channel
 ```
 
 Mọi MCP client:
@@ -159,6 +159,6 @@ Tài liệu chi tiết (tiếng Anh):
 - [Bản đồ chính sách](../policy-map.md): mỗi mục kiểm tra ứng với chính sách YouTube nào
 - [Lộ trình](../../ROADMAP.md) · [Đóng góp](../../CONTRIBUTING.md)
 
-Thấy Unslop báo sai? [Báo cho chúng tôi](https://github.com/udify-hq/unslop-channel/issues/new?template=wrong-call.md). Mỗi lần báo sai được xác nhận sẽ thành một ca kiểm thử.
+Thấy Unslop báo sai? [Báo cho chúng tôi](https://github.com/udifyhq/unslop-channel/issues/new?template=wrong-call.md). Mỗi lần báo sai được xác nhận sẽ thành một ca kiểm thử.
 
 Mã nguồn: [Apache-2.0](../../LICENSE). Bộ tiêu chí trong `skills/*/references/`: CC BY 4.0. Không liên kết, không được YouTube hay Google bảo trợ hoặc tài trợ. Các kênh, video và nguồn ví dụ trong repo này đều là hư cấu.

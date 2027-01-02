@@ -2,7 +2,7 @@
 
 [Tiếng Việt](docs/readme/README.vi.md)
 
-[![Available in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/eahlahhpecnhpkpndoepdiffhmiondaj?style=flat-square&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) [![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udify-hq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udify-hq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
+[![Available in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/eahlahhpecnhpkpndoepdiffhmiondaj?style=flat-square&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj) [![npm version](https://img.shields.io/npm/v/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![npm downloads](https://img.shields.io/npm/dm/unslop-channel?style=flat-square)](https://www.npmjs.com/package/unslop-channel) [![CI](https://img.shields.io/github/actions/workflow/status/udifyhq/unslop-channel/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/udifyhq/unslop-channel/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE) [![unslop-channel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/udify-hq/unslop-channel/badges/score.svg)](https://glama.ai/mcp/servers/udify-hq/unslop-channel)
 
 **Find out which videos could cost your YouTube channel its monetization, and what to fix first.**
 
@@ -10,7 +10,7 @@ A free check for faceless and AI-assisted channels. One click, no sign-up. It re
 
 **[➜ Add to Chrome, it's free](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)** · Edge works too · [Firefox](docs/extension.md#firefox)
 
-[![Unslop checking a fictional channel: click Check this channel on the channel page, and the side panel shows Needs fixing, Fix first: Same script, new topic, with the two videos that share their script](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/demo.gif)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)
+[![Unslop checking a fictional channel: click Check this channel on the channel page, and the side panel shows Needs fixing, Fix first: Same script, new topic, with the two videos that share their script](https://raw.githubusercontent.com/udifyhq/unslop-channel/main/assets/demo.gif)](https://chromewebstore.google.com/detail/unslop-channel-check/eahlahhpecnhpkpndoepdiffhmiondaj)
 
 ## YouTube doesn't ban AI. It demonetizes repetition, and it won't tell you which video.
 
@@ -27,7 +27,7 @@ Unslop does. It checks your channel against YouTube's published policies and poi
 - **A check for your next video before you publish it.** Give it a script or draft and see whether it repeats your past videos or a competitor's (with your AI agent or the command line).
 - **English or Vietnamese,** with the same result in both.
 
-![Three Unslop side panels: Needs fixing on a fictional templated channel, No flags on a fictional original channel, and the same Needs fixing result in dark mode](https://raw.githubusercontent.com/udify-hq/unslop-channel/main/assets/extension-states.png)
+![Three Unslop side panels: Needs fixing on a fictional templated channel, No flags on a fictional original channel, and the same Needs fixing result in dark mode](https://raw.githubusercontent.com/udifyhq/unslop-channel/main/assets/extension-states.png)
 
 ## Start in 30 seconds
 
@@ -36,7 +36,7 @@ Unslop does. It checks your channel against YouTube's published policies and poi
 **2. With your AI agent** (if you use Claude Code, Codex or Cursor). Paste this into Claude Code, Codex, Cursor or any agent:
 
 ```text
-Install the channel-check and video-gate skills from https://github.com/udify-hq/unslop-channel, then check my channel @yourchannel.
+Install the channel-check and video-gate skills from https://github.com/udifyhq/unslop-channel, then check my channel @yourchannel.
 ```
 
 **3. In a terminal** (for developers). One command, and the report opens in your browser:
@@ -128,14 +128,14 @@ No. Every fix adds real value: a source, a new angle, your own footage, an hones
 Claude Code:
 
 ```text
-/plugin marketplace add udify-hq/unslop-channel
+/plugin marketplace add udifyhq/unslop-channel
 /plugin install unslop-channel@unslop
 ```
 
 Agents that read Agent Skills (Codex, Grok, Cursor, Gemini CLI and others):
 
 ```bash
-npx skills@latest add udify-hq/unslop-channel
+npx skills@latest add udifyhq/unslop-channel
 ```
 
 Any MCP client:
@@ -157,6 +157,6 @@ Tools: `audit_channel`, `check_video_draft`, `compare_scripts`, `explain_signal`
 - [Policy map](docs/policy-map.md): every check mapped to a published YouTube policy
 - [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-Got a flag you think is wrong? [Tell us](https://github.com/udify-hq/unslop-channel/issues/new?template=wrong-call.md). Confirmed wrong calls become test cases.
+Got a flag you think is wrong? [Tell us](https://github.com/udifyhq/unslop-channel/issues/new?template=wrong-call.md). Confirmed wrong calls become test cases.
 
 Code: [Apache-2.0](LICENSE). Rubrics in `skills/*/references/`: CC BY 4.0. Not affiliated with, endorsed by or sponsored by YouTube or Google. The example channels, videos and sources in this repository are fictional.

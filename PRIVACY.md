@@ -52,4 +52,4 @@ A change to this policy is made in this file, in the public repository, with its
 
 ## Contact
 
-Open an issue at https://github.com/udify-hq/unslop-channel/issues.
+Open an issue at https://github.com/udifyhq/unslop-channel/issues.
