@@ -2,7 +2,7 @@
   "name": "unslop",
   "owner": {
     "name": "Udify LLC",
-    "url": "https://github.com/udify-hq"
+    "url": "https://github.com/udifyhq"
   },
   "description": "Unslop: AI Channel Check, as an installable Claude Code plugin.",
   "plugins": [

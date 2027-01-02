@@ -160,7 +160,7 @@ for (const lang of ["en", "vi"] as const) {
     assert.doesNotMatch(tiles, lang === "en" ? /No key/ : /Không có API key/);
     assert.match(html, lang === "en" ? /Read from the channel&#39;s public pages/ : /Đọc từ trang công khai của kênh/);
     assert.match(html, lang === "en" ? /free YouTube API key/ : /YouTube API key miễn phí/);
-    assert.match(html, /href="https:\/\/github\.com\/udify-hq\/unslop-channel\/blob\/main\/docs\/api-key\.md"/);
+    assert.match(html, /href="https:\/\/github\.com\/udifyhq\/unslop-channel\/blob\/main\/docs\/api-key\.md"/);
     const keyed = page({ ...r, summary: { ...r.summary, read: { ...r.summary.read, apiKey: true } } }, lang);
     assert.match(keyed, lang === "en" ? /YouTube Data API/ : /YouTube Data API/);
     assert.doesNotMatch(keyed, /docs\/api-key\.md/);
